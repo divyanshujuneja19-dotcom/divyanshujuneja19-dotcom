@@ -130,6 +130,24 @@ Hi, I'm **Divyanshu Juneja** — a technology enthusiast who enjoys learning how
 
 ---
 
+## 💻 LeetCode Solutions Repository
+
+I use this repository to keep my accepted LeetCode solutions organised by problem and programming language. New accepted submissions can be synced here using a GitHub-connected browser extension such as LeetHub (after you finish its setup).
+
+<div align="center">
+
+<a href="https://github.com/divyanshujuneja19-dotcom/LeetCode-Solutions">
+  <img src="https://img.shields.io/badge/LeetCode%20Solutions-Explore%20Repository-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Explore LeetCode solutions repository"/>
+</a>
+
+<br/><br/>
+
+<a href="https://leetcode.com/u/MR-JUNEJA/">LeetCode Profile: MR-JUNEJA ↗</a>
+
+</div>
+
+---
+
 ## 🏆 Achievements
 
 <div align="center">
