@@ -128,7 +128,7 @@ Explore my repositories to see what I'm building and learning.
 <div align="center">
 
 <a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-<a href="https://www.linkedin.com/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn — replace with your profile"/></a>
+<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 
 </div>
 
