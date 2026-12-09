@@ -1,149 +1,216 @@
-<div align="center">
-
-<img src="./unified_3d_github_profile.svg" width="100%" alt="Divyanshu Juneja — futuristic 3D glassmorphism GitHub profile design"/>
-
-<p>
-  <a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"/></a>
-  <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/LeetCode-MR--JUNEJA-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
-</p>
-
-</div>
-
-> **About this profile:** The SVG above is the visual design. The links and project details below remain real, clickable Markdown. The contribution figures shown inside the artwork are illustrative and do not update live.
-
----
-
-## ✦ About
-
-I'm **Divyanshu Juneja** — a developer who turns ideas into practical digital products, sharpens problem-solving through consistent practice, and learns by building things people can actually use.
-
-> *Build with purpose. Learn by doing. Improve every release.*
-
-## 🚀 Featured Work
-
-### 🌌 StudyVerse — Focus & Productivity
-
-**Turn browsing activity into a more intentional study experience.**
-
-A Chrome extension built around **study missions**. It records tab activity during a mission, classifies visits as productive, distracting or neutral, calculates a focus score, and replays the session as an attention timeline.
-
-- Mission tracking, focus scoring and custom website classification rules
-- Distraction Replay timeline, weekly analytics and mission history
-- Focus Lab with study timer, daily planner, project tracking and study stats
-- Optional cloud and AI-powered study tools
-
-**Stack:** JavaScript · HTML5 · CSS3 · Chrome Extension MV3
-
-[Explore my GitHub repositories](https://github.com/divyanshujuneja19-dotcom?tab=repositories)
-
-### 🏡 TrustNest — Real Estate & Trust
-
-**Discover property. Build confidence. Connect with clarity.**
-
-An India-focused hybrid real-estate marketplace concept that brings property discovery and trust-oriented connections together for buyers, tenants, owners, brokers, agents and builders.
-
-- Buy, rent, commercial, land and new-project categories
-- Search, property filters, profiles, enquiries, chat and appointments
-- Layered identity and listing verification concepts
-- Reporting, moderation and dashboards for marketplace participants
-
-**Planned stack:** React · TypeScript · Node.js · PostgreSQL
-
-[Explore TrustNest](https://rajgahoi.github.io/trustnest/)
-
-*Verification workflows, marketplace tools and the technical stack describe the product vision and planned direction, not capabilities that are all live today.*
-
-### 🧠 LeetCode Solutions
-
-**Practice. Solve. Refine. Repeat.**
-
-A growing repository of coding-practice submissions synced from LeetCode to GitHub.
-
-- C++ solutions across common problem patterns
-- Data structures and algorithms
-- An organised record of practice
-
-[Open LeetCode Solutions repository](https://github.com/divyanshujuneja19-dotcom/LeetCode-Solutions) · [LeetCode profile](https://leetcode.com/u/MR-JUNEJA/)
-
-### ✨ More in Progress
-
-Side projects are where I explore ideas, learn unfamiliar concepts and turn small experiments into useful features.
-
----
-
-## 🧰 Tech Stack
+<!--
+  divyanshujuneja19-dotcom — GitHub Profile README
+  Create a PUBLIC repository named exactly: divyanshujuneja19-dotcom
+  Replace the optional placeholders marked [ADD ...] before publishing.
+-->
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,python,cpp,java,git,github,vscode&theme=dark&perline=12" alt="Technology icons"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:12002F,35:4B0082,70:8A2BE2,100:D946EF&text=Divyanshu%20Juneja&fontColor=FFFFFF&fontSize=52&fontAlignY=38&desc=Building%20ideas%20into%20useful%20digital%20experiences&descAlignY=60&descSize=16&animation=fadeIn" width="100%" alt="Purple neon banner" />
 
-</div>
+  <br/>
 
-<details>
-<summary><b>Additional tools</b></summary>
-<br/>
-<div align="center">
-<img src="https://skillicons.dev/icons?i=tailwind,nextjs,express,mongodb,mysql,firebase,vercel,linux,postman,figma&theme=dark&perline=10" alt="Additional technology icons"/>
-</div>
-</details>
+  <a href="https://github.com/divyanshujuneja19-dotcom">
+    <img src="https://img.shields.io/badge/GitHub-divyanshujuneja19-dotcom-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"/>
+  </a>
+  <a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories">
+    <img src="https://img.shields.io/badge/Explore-My%20Repositories-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Repositories"/>
+  </a>
 
----
+  <br/><br/>
 
-## 📈 Developer Dashboard
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=2800&pause=900&color=C084FC&center=true&vCenter=true&width=650&lines=Curious+Mind.+Builder's+Mindset.;Exploring+Software+%26+Problem+Solving;Learning%2C+Building%2C+Improving+Every+Day." alt="Typing introduction" />
 
-<div align="center">
+  <br/>
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0D1117&title_color=C4B5FD&icon_color=A78BFA&text_color=E5E7EB&rank_icon=github" alt="GitHub statistics"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0D1117&title_color=C4B5FD&text_color=E5E7EB" alt="Most used languages"/>
-
-<img src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0D1117&ring=A78BFA&fire=C084FC&currStreakLabel=E5E7EB&sideLabels=C4B5FD&dates=9CA3AF" alt="GitHub streak"/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=divyanshujuneja19-dotcom&bg_color=0D1117&color=C4B5FD&line=8B5CF6&point=FFFFFF&area=true&area_color=7C3AED&hide_border=true" width="96%" alt="GitHub activity graph"/>
+  <img src="https://komarev.com/ghpvc/?username=divyanshujuneja19-dotcom&style=flat-square&color=8B5CF6&label=PROFILE+VIEWS" alt="Profile views"/>
 
 </div>
 
 ---
 
-## 🧩 Problem-Solving Journey
+## ✦ About Me
+
+Hi, I'm **Divyanshu Juneja** — a technology enthusiast who enjoys learning how things work, solving problems, and turning ideas into practical projects.
+
+- 💻 Interested in software development and problem solving.
+- 🧩 Practising data structures, algorithms, and coding challenges.
+- 🚀 Exploring how to build useful, user-focused digital products.
+- 🌱 Always learning, experimenting, and improving.
+- 🤝 Open to collaborating on interesting learning and development projects.
+
+> **My approach:** Stay curious, build consistently, and make every project a learning experience.
+
+---
+
+## ⚡ What I'm Working On
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🏡 TrustNest</h3>
+      Exploring a real-estate platform concept focused on making property discovery and connections more useful and transparent.
+
+      <a href="https://rajgahoi.github.io/trustnest/">View the TrustNest website</a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧠 Problem Solving</h3>
+      Strengthening programming fundamentals through algorithmic challenges, data structures, and regular practice.
+
+      <a href="https://leetcode.com/">Explore LeetCode</a>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🧰 Tech & Tools
+
+*The badges below are a starter set. Keep only the technologies you actively use, and add your own as you learn.*
 
 <div align="center">
 
-<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://leetcard.jacoblin.cool/MR-JUNEJA?theme=dark&font=JetBrains%20Mono&ext=heatmap" width="92%" alt="LeetCode stats"/></a>
+  <img src="https://skillicons.dev/icons?i=html,css,js,python,java,cpp,git,github,vscode&theme=dark" alt="Technology icons"/>
+
+  <br/><br/>
+
+  ![HTML5](https://img.shields.io/badge/HTML5-111827?style=for-the-badge&logo=html5&logoColor=E34F26)
+  ![CSS3](https://img.shields.io/badge/CSS3-111827?style=for-the-badge&logo=css3&logoColor=1572B6)
+  ![JavaScript](https://img.shields.io/badge/JavaScript-111827?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+  ![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge&logo=python&logoColor=3776AB)
+  ![Git](https://img.shields.io/badge/Git-111827?style=for-the-badge&logo=git&logoColor=F05032)
+  ![GitHub](https://img.shields.io/badge/GitHub-111827?style=for-the-badge&logo=github&logoColor=FFFFFF)
 
 </div>
 
 ---
 
-## 🐍 Contribution Graph
+## 📊 GitHub Analytics
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/divyanshujueja19-dotcom/divyanshujueja19-dotcom/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution snake"/>
+
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0D1117&title_color=C084FC&icon_color=A78BFA&text_color=E5E7EB&ring_color=C084FC&include_all_commits=true" alt="GitHub statistics"/>
+
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0D1117&title_color=C084FC&text_color=E5E7EB&langs_count=8" alt="Most used languages"/>
+
+  <br/>
+
+  <img width="70%" src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0D1117&ring=C084FC&fire=E879F9&currStreakLabel=C084FC&sideLabels=E5E7EB&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9CA3AF" alt="GitHub contribution streak"/>
+
+</div>
+
+
+## 🧩 LeetCode Progress
+
+<div align="center">
+
+  <a href="https://leetcode.com/u/MR-JUNEJA/">
+    <img src="https://img.shields.io/badge/LeetCode-MR--JUNEJA-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode profile"/>
+  </a>
+
+  <br/><br/>
+
+  <a href="https://leetcode.com/u/MR-JUNEJA/">
+    <img src="https://leetcard.jacoblin.cool/MR-JUNEJA?theme=dark&font=Fira_Code&colors=0D1117,161B22,E5E7EB,C084FC,8B5CF6,A78BFA,D946EF,E879F9&cache=60" width="500" alt="LeetCode problem-solving statistics"/>
+  </a>
+
+  <br/><br/>
+
+  <a href="https://leetcode.com/u/MR-JUNEJA/">
+    <img src="https://leetcard.jacoblin.cool/MR-JUNEJA?ext=heatmap&theme=dark&font=Fira_Code&colors=0D1117,161B22,E5E7EB,C084FC,8B5CF6,A78BFA,D946EF,E879F9&cache=60" width="500" alt="LeetCode activity heatmap"/>
+  </a>
+
+  <br/>
+
+  <a href="https://leetcode.com/u/MR-JUNEJA/">View my LeetCode profile ↗</a>
+
+</div>
+
+> LeetCode cards are generated by the community-built LeetCode Stats Card service. Stats refresh through that service and may be cached briefly; this is an embedded display, not a direct account sync.
+
+---
+
+## 💻 LeetCode Solutions Repository
+
+I use this repository to keep my accepted LeetCode solutions organised by problem and programming language. New accepted submissions can be synced here using a GitHub-connected browser extension such as LeetHub (after you finish its setup).
+
+<div align="center">
+
+<a href="https://github.com/divyanshujuneja19-dotcom/LeetCode-Solutions">
+  <img src="https://img.shields.io/badge/LeetCode%20Solutions-Explore%20Repository-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Explore LeetCode solutions repository"/>
+</a>
+
+<br/><br/>
+
+<a href="https://leetcode.com/u/MR-JUNEJA/">LeetCode Profile: MR-JUNEJA ↗</a>
+
 </div>
 
 ---
 
-## 🎯 2026 — Current Goals
-
-- [ ] Keep improving and shipping **StudyVerse**
-- [ ] Develop **TrustNest** into a more complete product
-- [ ] Strengthen data structures and algorithms
-- [ ] Build and publish more practical projects
-- [ ] Learn through collaboration and open-source contributions
-
----
-
-## 🤝 Let's Connect
+## 🏆 Achievements
 
 <div align="center">
 
-**Have an idea, feedback or an interesting project? Let's talk.**
+  <img src="https://github-profile-trophy.vercel.app/?username=divyanshujuneja19-dotcom&theme=discord&no-frame=true&no-bg=true&margin-w=8&row=1&column=6" width="100%" alt="GitHub profile trophies"/>
 
-<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+</div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,55:2e1065,100:080011&height=110&section=footer" width="100%" alt="Footer"/>
+---
 
-<sub>Designed with focus · Built with curiosity · Improved one commit at a time</sub>
+## 🐍 Contribution Journey
+
+<div align="center">
+
+  <!-- This image is generated by the GitHub Actions workflow in .github/workflows/snake.yml.
+       Follow the setup instructions below to enable it. -->
+  <img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake animation"/>
+
+</div>
+
+---
+
+## 📌 Featured Work
+
+Explore my repositories to see what I'm building and learning.
+
+<div align="center">
+
+  <a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories">
+    <img src="https://img.shields.io/badge/VIEW%20ALL%20PROJECTS-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="View all repositories"/>
+  </a>
+
+</div>
+
+> **Tip:** Pin your best 4–6 repositories on your GitHub profile. Add a clear README, screenshots, features, tech stack, and setup instructions to each project.
+
+---
+
+## 🤝 Connect
+
+<div align="center">
+
+  <a href="https://github.com/divyanshujuneja19-dotcom">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  </a>
+  <!-- Replace the placeholders below with your real profile links. -->
+  <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+  </a>
+  <a href="mailto:ADD_YOUR_EMAIL">
+    <img src="https://img.shields.io/badge/Email-6D28D9?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+  </a>
+
+</div>
+
+<div align="center">
+
+  <br/>
+
+  ### ✨ Thanks for stopping by!
+
+  *Keep creating. Keep exploring. Keep growing.*
+
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:D946EF,50:6D28D9,100:12002F&height=100&section=footer" width="100%" alt="Purple footer"/>
 
 </div>
