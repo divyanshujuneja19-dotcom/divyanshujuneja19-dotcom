@@ -1,0 +1,494 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2620" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Unified Deep Space / Obsidian Background -->
+    <linearGradient id="bg-deep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05050A" />
+      <stop offset="50%" stop-color="#0F0B1E" />
+      <stop offset="100%" stop-color="#190E36" />
+    </linearGradient>
+
+    <!-- Ambient Glows -->
+    <radialGradient id="horizon-glow" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45" />
+      <stop offset="40%" stop-color="#6366F1" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="center-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="emerald-glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="amber-glow" cx="25%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Metallic Holographic Text Gradients -->
+    <linearGradient id="holo-text" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="35%" stop-color="#E2E8F0" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="65%" stop-color="#C084FC" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+      <animate attributeName="x1" values="-100%;100%" dur="4.5s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="100%;300%" dur="4.5s" repeatCount="indefinite" />
+    </linearGradient>
+
+    <linearGradient id="holo-emerald" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#E2E8F0" />
+      <stop offset="55%" stop-color="#34D399" />
+      <stop offset="70%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+      <animate attributeName="x1" values="-100%;100%" dur="4.5s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="100%;300%" dur="4.5s" repeatCount="indefinite" />
+    </linearGradient>
+
+    <!-- 3D Ring Gradients -->
+    <linearGradient id="ring-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="ring-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.1" />
+    </linearGradient>
+
+    <!-- Glassmorphic Card & Borders -->
+    <linearGradient id="glass-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.07" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.06" />
+    </linearGradient>
+    <linearGradient id="glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="active-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id="emerald-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="amber-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.25" />
+    </linearGradient>
+
+    <!-- Badge Gradients -->
+    <linearGradient id="badge-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="badge-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Scanlines -->
+    <linearGradient id="scan-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scan-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0" />
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scan-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0" />
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scan-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0" />
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Floor Fade Mask -->
+    <linearGradient id="floor-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05050A" stop-opacity="1" />
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+    </linearGradient>
+    <mask id="grid-mask">
+      <rect x="0" y="210" width="1200" height="150" fill="url(#floor-fade)" />
+    </mask>
+
+    <!-- Outer Clip -->
+    <clipPath id="profile-clip">
+      <rect width="1200" height="2620" rx="24" ry="24" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .name-shadow { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 54px; letter-spacing: 6px; fill: #000000; opacity: 0.45; }
+    .name-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 54px; letter-spacing: 6px; fill: url(#holo-text); }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 3px; fill: #CBD5E1; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 600; letter-spacing: 1.8px; fill: #94A3B8; }
+    .live-badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; fill: #34D399; }
+    .stat-shadow { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 56px; fill: #000000; opacity: 0.5; }
+    .stat-num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 56px; fill: url(#holo-text); }
+    .stat-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1.5px; fill: #C084FC; }
+    .stat-date { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 500; letter-spacing: 1px; fill: #94A3B8; }
+    .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: #FFFFFF; }
+    .title-shadow { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 38px; letter-spacing: 1.5px; fill: #000000; opacity: 0.5; }
+    .title-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 38px; letter-spacing: 1.5px; fill: url(#holo-text); }
+    .title-emerald { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 38px; letter-spacing: 1.5px; fill: url(#holo-emerald); }
+    .tagline { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 600; font-size: 16px; fill: #E2E8F0; }
+    .desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 400; font-size: 13.5px; fill: #94A3B8; }
+    .col-header { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1.2px; fill: #C084FC; }
+    .feature-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 13.5px; fill: #E2E8F0; }
+    .stack-label { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #94A3B8; }
+    .stack-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+    .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 900; font-size: 28px; letter-spacing: 0.8px; fill: #FFFFFF; }
+    .card-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 600; font-size: 14.5px; fill: #CBD5E1; }
+    .pill-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; fill: #FFFFFF; }
+    .footer-note { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; fill: #94A3B8; }
+  </style>
+
+  <g clip-path="url(#profile-clip)">
+    <!-- Unified Background -->
+    <rect width="1200" height="2620" fill="url(#bg-deep)" />
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: 3D ANIMATED INTRO BANNER (y = 0)               -->
+    <!-- ========================================================= -->
+    <g transform="translate(0, 0)">
+      <ellipse cx="600" cy="230" rx="650" ry="180" fill="url(#horizon-glow)" />
+      <circle cx="960" cy="140" r="240" fill="url(#orb-glow)">
+        <animate attributeName="r" values="230;260;230" dur="6s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- 3D Perspective Floor Grid -->
+      <g mask="url(#grid-mask)" stroke="#8B5CF6" stroke-opacity="0.32" stroke-width="1">
+        <line x1="600" y1="190" x2="-200" y2="360" />
+        <line x1="600" y1="190" x2="0" y2="360" />
+        <line x1="600" y1="190" x2="180" y2="360" />
+        <line x1="600" y1="190" x2="340" y2="360" />
+        <line x1="600" y1="190" x2="480" y2="360" />
+        <line x1="600" y1="190" x2="600" y2="360" />
+        <line x1="600" y1="190" x2="720" y2="360" />
+        <line x1="600" y1="190" x2="860" y2="360" />
+        <line x1="600" y1="190" x2="1020" y2="360" />
+        <line x1="600" y1="190" x2="1200" y2="360" />
+        <line x1="600" y1="190" x2="1400" y2="360" />
+        <line x1="0" y1="220" x2="1200" y2="220">
+          <animate attributeName="y1" values="210;360" dur="2.8s" repeatCount="indefinite" />
+          <animate attributeName="y2" values="210;360" dur="2.8s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.05;0.5;0.1" dur="2.8s" repeatCount="indefinite" />
+        </line>
+        <line x1="0" y1="220" x2="1200" y2="220">
+          <animate attributeName="y1" values="210;360" dur="2.8s" begin="0.7s" repeatCount="indefinite" />
+          <animate attributeName="y2" values="210;360" dur="2.8s" begin="0.7s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.05;0.5;0.1" dur="2.8s" begin="0.7s" repeatCount="indefinite" />
+        </line>
+        <line x1="0" y1="220" x2="1200" y2="220">
+          <animate attributeName="y1" values="210;360" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+          <animate attributeName="y2" values="210;360" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.05;0.5;0.1" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+        </line>
+        <line x1="0" y1="220" x2="1200" y2="220">
+          <animate attributeName="y1" values="210;360" dur="2.8s" begin="2.1s" repeatCount="indefinite" />
+          <animate attributeName="y2" values="210;360" dur="2.8s" begin="2.1s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.05;0.5;0.1" dur="2.8s" begin="2.1s" repeatCount="indefinite" />
+        </line>
+      </g>
+
+      <!-- 3D Gyroscopic Orbital Sphere -->
+      <g transform="translate(1010, 175)">
+        <ellipse cx="0" cy="0" rx="85" ry="28" stroke="url(#ring-grad-1)" stroke-width="1.5" fill="none">
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="12s" repeatCount="indefinite" />
+        </ellipse>
+        <ellipse cx="0" cy="0" rx="85" ry="28" stroke="url(#ring-grad-2)" stroke-width="1.5" fill="none" transform="rotate(60)">
+          <animateTransform attributeName="transform" type="rotate" from="60 0 0" to="-300 0 0" dur="9s" repeatCount="indefinite" />
+        </ellipse>
+        <ellipse cx="0" cy="0" rx="85" ry="28" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1" fill="none" transform="rotate(-60)">
+          <animateTransform attributeName="transform" type="rotate" from="-60 0 0" to="300 0 0" dur="15s" repeatCount="indefinite" />
+        </ellipse>
+        <circle cx="0" cy="0" r="14" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5">
+          <animate attributeName="r" values="12;16;12" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="0" cy="0" r="5" fill="#FFFFFF" />
+      </g>
+
+      <!-- Glassmorphic Centerpiece Card -->
+      <g transform="translate(110, 62)">
+        <rect x="0" y="0" width="760" height="225" rx="16" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.2" />
+        <rect x="0" y="0" width="760" height="2" fill="url(#scan-cyan)">
+          <animate attributeName="y" values="0;223;0" dur="5s" repeatCount="indefinite" />
+        </rect>
+        <g transform="translate(28, 32)">
+          <circle cx="6" cy="0" r="4" fill="#34D399">
+            <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+          </circle>
+          <text x="18" y="4" class="live-badge">LIVE // BUILDING</text>
+          <g transform="translate(650, -6)" fill="#A855F7">
+            <rect x="0" y="4" width="3" height="8" rx="1"><animate attributeName="height" values="4;12;4" dur="0.9s" repeatCount="indefinite" /><animate attributeName="y" values="8;0;8" dur="0.9s" repeatCount="indefinite" /></rect>
+            <rect x="6" y="0" width="3" height="12" rx="1" fill="#38BDF8"><animate attributeName="height" values="12;5;12" dur="0.7s" repeatCount="indefinite" /><animate attributeName="y" values="0;7;0" dur="0.7s" repeatCount="indefinite" /></rect>
+            <rect x="12" y="3" width="3" height="9" rx="1"><animate attributeName="height" values="6;12;6" dur="1.1s" repeatCount="indefinite" /><animate attributeName="y" values="6;0;6" dur="1.1s" repeatCount="indefinite" /></rect>
+            <rect x="18" y="5" width="3" height="7" rx="1" fill="#38BDF8"><animate attributeName="height" values="10;4;10" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="2;8;2" dur="0.8s" repeatCount="indefinite" /></rect>
+          </g>
+        </g>
+        <text x="28" y="114" class="name-shadow">DIVYANSHU JUNEJA</text>
+        <text x="26" y="110" class="name-main">DIVYANSHU JUNEJA</text>
+        <text x="28" y="152" class="subtitle">Developer  ·  Problem Solver  ·  Product Builder</text>
+        <g transform="translate(28, 192)">
+          <text x="0" y="0" class="mono">~/github/divyanshu-juneja</text>
+          <rect x="188" y="-10" width="7" height="12" fill="#38BDF8">
+            <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+          </rect>
+        </g>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: STUDYVERSE (y = 390)                           -->
+    <!-- ========================================================= -->
+    <g transform="translate(0, 390)">
+      <ellipse cx="600" cy="140" rx="600" ry="200" fill="url(#center-glow)" />
+      <g transform="translate(460, 20)">
+        <rect width="280" height="28" rx="14" fill="url(#badge-violet)" opacity="0.9" />
+        <text x="140" y="18" text-anchor="middle" class="badge-text">01 // FOCUS &amp; PRODUCTIVITY</text>
+      </g>
+      <g transform="translate(600, 92)">
+        <text x="2" y="3" text-anchor="middle" class="title-shadow">StudyVerse</text>
+        <text x="0" y="0" text-anchor="middle" class="title-main">StudyVerse</text>
+      </g>
+      <text x="600" y="124" text-anchor="middle" class="tagline">Turn browsing activity into a more intentional study experience.</text>
+      <text x="600" y="150" text-anchor="middle" class="desc">Chrome extension built around study missions — records tab activity, classifies visits, calculates a focus score, and builds a replayable attention timeline.</text>
+
+      <g transform="translate(50, 178)">
+        <rect width="530" height="215" rx="16" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.2" />
+        <rect x="0" y="0" width="530" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;213;0" dur="5.5s" repeatCount="indefinite" /></rect>
+        <text x="28" y="36" class="col-header">✦ CORE EXPERIENCE</text>
+        <line x1="28" y1="48" x2="502" y2="48" stroke="#FFFFFF" stroke-opacity="0.1" />
+        <g transform="translate(28, 78)">
+          <circle cx="5" cy="-4" r="3" fill="#38BDF8" /><text x="20" y="0" class="feature-text">Mission tracking and focus scoring</text>
+          <circle cx="5" cy="30" r="3" fill="#A855F7" /><text x="20" y="34" class="feature-text">Custom website classification rules</text>
+          <circle cx="5" cy="64" r="3" fill="#38BDF8" /><text x="20" y="68" class="feature-text">Distraction Replay timeline</text>
+          <circle cx="5" cy="98" r="3" fill="#A855F7" /><text x="20" y="102" class="feature-text">Weekly analytics and mission history</text>
+        </g>
+      </g>
+
+      <g transform="translate(620, 178)">
+        <rect width="530" height="215" rx="16" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.2" />
+        <rect x="0" y="0" width="530" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;213;0" dur="5.5s" begin="1.5s" repeatCount="indefinite" /></rect>
+        <text x="28" y="36" class="col-header" style="fill: #38BDF8;">✦ FOCUS LAB</text>
+        <line x1="28" y1="48" x2="502" y2="48" stroke="#FFFFFF" stroke-opacity="0.1" />
+        <g transform="translate(28, 78)">
+          <circle cx="5" cy="-4" r="3" fill="#C084FC" /><text x="20" y="0" class="feature-text">Study timer and daily planner</text>
+          <circle cx="5" cy="30" r="3" fill="#34D399" /><text x="20" y="34" class="feature-text">Project tracking and study stats</text>
+          <circle cx="5" cy="64" r="3" fill="#C084FC" /><text x="20" y="68" class="feature-text">Rank, points, and achievements</text>
+          <circle cx="5" cy="98" r="3" fill="#34D399" /><text x="20" y="102" class="feature-text">Optional cloud and AI-powered study tools</text>
+        </g>
+      </g>
+
+      <g transform="translate(335, 416)">
+        <rect x="0" y="0" width="250" height="30" rx="8" fill="#1E1B4B" stroke="#FACC15" stroke-opacity="0.5" stroke-width="1" />
+        <text x="16" y="19" class="stack-label">STACK</text><text x="68" y="19" class="stack-val" style="fill: #FACC15;">JavaScript | HTML | CSS</text>
+        <rect x="270" y="0" width="260" height="30" rx="8" fill="#1E1B4B" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1" />
+        <text x="286" y="19" class="stack-label">PLATFORM</text><text x="358" y="19" class="stack-val" style="fill: #38BDF8;">Chrome Extension MV3</text>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: TRUSTNEST (y = 880)                            -->
+    <!-- ========================================================= -->
+    <g transform="translate(0, 880)">
+      <ellipse cx="600" cy="140" rx="600" ry="200" fill="url(#emerald-glow)" />
+      <g transform="translate(460, 20)">
+        <rect width="280" height="28" rx="14" fill="url(#badge-emerald)" opacity="0.92" />
+        <text x="140" y="18" text-anchor="middle" class="badge-text">02 // REAL ESTATE &amp; TRUST</text>
+      </g>
+      <g transform="translate(600, 92)">
+        <text x="2" y="3" text-anchor="middle" class="title-shadow">TrustNest</text>
+        <text x="0" y="0" text-anchor="middle" class="title-emerald">TrustNest</text>
+      </g>
+      <text x="600" y="124" text-anchor="middle" class="tagline">Discover property. Build confidence. Connect with clarity.</text>
+      <text x="600" y="150" text-anchor="middle" class="desc">India-focused hybrid real-estate marketplace concept bringing property discovery and trust-oriented connections together.</text>
+
+      <g transform="translate(50, 178)">
+        <rect width="530" height="215" rx="16" fill="url(#glass-card)" stroke="url(#emerald-border)" stroke-width="1.2" />
+        <rect x="0" y="0" width="530" height="2" fill="url(#scan-emerald)"><animate attributeName="y" values="0;213;0" dur="5.5s" repeatCount="indefinite" /></rect>
+        <text x="28" y="36" class="col-header" style="fill: #34D399;">✦ DISCOVERY &amp; CONNECTIONS</text>
+        <line x1="28" y1="48" x2="502" y2="48" stroke="#FFFFFF" stroke-opacity="0.1" />
+        <g transform="translate(28, 78)">
+          <circle cx="5" cy="-4" r="3" fill="#34D399" /><text x="20" y="0" class="feature-text">Buy, rent, commercial, land &amp; new-project categories</text>
+          <circle cx="5" cy="30" r="3" fill="#38BDF8" /><text x="20" y="34" class="feature-text">Search and property filters</text>
+          <circle cx="5" cy="64" r="3" fill="#34D399" /><text x="20" y="68" class="feature-text">Profiles, enquiries, chat, and appointments</text>
+          <circle cx="5" cy="98" r="3" fill="#38BDF8" /><text x="20" y="102" class="feature-text">Dashboards for marketplace participants</text>
+        </g>
+      </g>
+
+      <g transform="translate(620, 178)">
+        <rect width="530" height="215" rx="16" fill="url(#glass-card)" stroke="url(#emerald-border)" stroke-width="1.2" />
+        <rect x="0" y="0" width="530" height="2" fill="url(#scan-emerald)"><animate attributeName="y" values="0;213;0" dur="5.5s" begin="1.5s" repeatCount="indefinite" /></rect>
+        <text x="28" y="36" class="col-header" style="fill: #38BDF8;">✦ TRUST &amp; PLATFORM INTEGRITY</text>
+        <line x1="28" y1="48" x2="502" y2="48" stroke="#FFFFFF" stroke-opacity="0.1" />
+        <g transform="translate(28, 78)">
+          <circle cx="5" cy="-4" r="3" fill="#38BDF8" /><text x="20" y="0" class="feature-text">Layered identity and listing verification</text>
+          <circle cx="5" cy="30" r="3" fill="#34D399" /><text x="20" y="34" class="feature-text">Location and relevant document checks</text>
+          <circle cx="5" cy="64" r="3" fill="#38BDF8" /><text x="20" y="68" class="feature-text">Clear verification status and review context</text>
+          <circle cx="5" cy="98" r="3" fill="#34D399" /><text x="20" y="102" class="feature-text">Reporting and moderation workflows</text>
+        </g>
+      </g>
+
+      <g transform="translate(220, 416)">
+        <rect x="0" y="0" width="320" height="32" rx="8" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1" />
+        <text x="16" y="20" class="stack-label">DIRECTION</text><text x="102" y="20" class="stack-val" style="fill: #34D399;">India Real Estate</text>
+        <rect x="340" y="0" width="420" height="32" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1" />
+        <text x="356" y="20" class="stack-label">PLANNED STACK</text><text x="468" y="20" class="stack-val" style="fill: #38BDF8;">React | TypeScript | Node.js | PostgreSQL</text>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: LEETCODE & MORE IN PROGRESS (y = 1380)         -->
+    <!-- ========================================================= -->
+    <g transform="translate(0, 1380)">
+      <ellipse cx="300" cy="180" rx="350" ry="180" fill="url(#amber-glow)" />
+      <g transform="translate(40, 20)">
+        <rect width="540" height="356" rx="18" fill="url(#glass-card)" stroke="url(#amber-border)" stroke-width="1.3" />
+        <rect x="0" y="0" width="540" height="2" fill="url(#scan-amber)"><animate attributeName="y" values="0;354;0" dur="5s" repeatCount="indefinite" /></rect>
+        <g transform="translate(135, 24)"><rect width="270" height="26" rx="13" fill="#D97706" opacity="0.9" /><text x="135" y="17" text-anchor="middle" class="badge-text">03 // ALGORITHMS &amp; DSA</text></g>
+        <text x="270" y="90" text-anchor="middle" class="card-title">LeetCode Solutions</text>
+        <text x="270" y="118" text-anchor="middle" class="card-sub" style="fill: #FBBF24;">Practice. Solve. Refine. Repeat.</text>
+        <text x="270" y="146" text-anchor="middle" class="desc">Accepted coding-practice submissions synced from LeetCode to GitHub.</text>
+        <g transform="translate(48, 184)">
+          <circle cx="5" cy="-4" r="3" fill="#F59E0B" /><text x="20" y="0" class="feature-text">C++ problem solutions</text>
+          <circle cx="5" cy="28" r="3" fill="#F59E0B" /><text x="20" y="32" class="feature-text">Data structures and algorithms</text>
+          <circle cx="5" cy="60" r="3" fill="#F59E0B" /><text x="20" y="64" class="feature-text">Pattern recognition and logical thinking</text>
+          <circle cx="5" cy="92" r="3" fill="#F59E0B" /><text x="20" y="96" class="feature-text">An organised record of practice</text>
+        </g>
+        <g transform="translate(185, 306)"><rect width="170" height="28" rx="8" fill="#1E1B4B" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1" /><text x="85" y="18" text-anchor="middle" class="pill-text" style="fill: #FBBF24;">LANGUAGE // C++</text></g>
+      </g>
+
+      <g transform="translate(620, 20)">
+        <rect width="540" height="356" rx="18" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.3" />
+        <rect x="0" y="0" width="540" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;354;0" dur="5s" begin="1.5s" repeatCount="indefinite" /></rect>
+        <g transform="translate(120, 24)"><rect width="300" height="26" rx="13" fill="#0284C7" opacity="0.9" /><text x="150" y="17" text-anchor="middle" class="badge-text">04 // EXPERIMENTS &amp; NEXT</text></g>
+        <text x="270" y="90" text-anchor="middle" class="card-title">More in Progress</text>
+        <text x="270" y="118" text-anchor="middle" class="card-sub" style="fill: #38BDF8;">Curiosity today. A new build tomorrow.</text>
+        <text x="270" y="146" text-anchor="middle" class="desc">Side projects to explore ideas and turn experiments into useful features.</text>
+        <g transform="translate(48, 184)">
+          <circle cx="5" cy="-4" r="3" fill="#38BDF8" /><text x="20" y="0" class="feature-text">Exploring new product ideas</text>
+          <circle cx="5" cy="28" r="3" fill="#38BDF8" /><text x="20" y="32" class="feature-text">Learning tools and technologies</text>
+          <circle cx="5" cy="60" r="3" fill="#38BDF8" /><text x="20" y="64" class="feature-text">Improving existing projects</text>
+          <circle cx="5" cy="92" r="3" fill="#38BDF8" /><text x="20" y="96" class="feature-text">Preparing future builds for release</text>
+        </g>
+        <g transform="translate(155, 306)"><rect width="230" height="28" rx="8" fill="#1E1B4B" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1" /><text x="115" y="18" text-anchor="middle" class="pill-text" style="fill: #38BDF8;">STATUS // ACTIVE LAB</text></g>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: GITHUB OVERVIEW / CONTRIBUTIONS (y = 1800)     -->
+    <!-- ========================================================= -->
+    <g transform="translate(0, 1800)">
+      <ellipse cx="600" cy="170" rx="580" ry="160" fill="url(#center-glow)" />
+      <g transform="translate(40, 26)">
+        <circle cx="6" cy="-4" r="4" fill="#34D399"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" /></circle>
+        <text x="20" y="0" class="live-badge">TELEMETRY // GITHUB OVERVIEW</text>
+        <text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED LIVE</text>
+      </g>
+
+      <!-- Card 1: Total Contributions -->
+      <g transform="translate(40, 52)">
+        <rect width="340" height="225" rx="16" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.2" />
+        <rect x="0" y="0" width="340" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;223;0" dur="6s" repeatCount="indefinite" /></rect>
+        <text x="172" y="104" text-anchor="middle" class="stat-shadow">31</text>
+        <text x="170" y="100" text-anchor="middle" class="stat-num">31</text>
+        <text x="170" y="142" text-anchor="middle" class="stat-label">TOTAL CONTRIBUTIONS</text>
+        <text x="170" y="168" text-anchor="middle" class="stat-date">Sep 14, 2025 - Present</text>
+      </g>
+
+      <!-- Card 2: Current Streak -->
+      <g transform="translate(410, 42)">
+        <rect width="380" height="245" rx="18" fill="url(#glass-card)" stroke="url(#active-border)" stroke-width="1.6" />
+        <rect x="0" y="0" width="380" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;243;0" dur="4.5s" repeatCount="indefinite" /></rect>
+        <g transform="translate(190, 95)">
+          <ellipse cx="0" cy="0" rx="68" ry="22" stroke="url(#ring-grad-1)" stroke-width="1.5" fill="none" opacity="0.75"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="10s" repeatCount="indefinite" /></ellipse>
+          <ellipse cx="0" cy="0" rx="68" ry="22" stroke="#38BDF8" stroke-width="1.2" fill="none" opacity="0.5" transform="rotate(60)"><animateTransform attributeName="transform" type="rotate" from="60 0 0" to="-300 0 0" dur="8s" repeatCount="indefinite" /></ellipse>
+          <circle cx="0" cy="0" r="48" stroke="url(#ring-grad-1)" stroke-width="3" stroke-dasharray="220 80" fill="none"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite" /></circle>
+          <text x="2" y="20" text-anchor="middle" class="stat-shadow">2</text>
+          <text x="0" y="16" text-anchor="middle" class="stat-num">2</text>
+        </g>
+        <text x="190" y="182" text-anchor="middle" class="stat-label" style="fill: #FFFFFF;">CURRENT STREAK</text>
+        <text x="190" y="208" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>
+      </g>
+
+      <!-- Card 3: Longest Streak -->
+      <g transform="translate(820, 52)">
+        <rect width="340" height="225" rx="16" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.2" />
+        <rect x="0" y="0" width="340" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;223;0" dur="6s" begin="1.5s" repeatCount="indefinite" /></rect>
+        <text x="172" y="104" text-anchor="middle" class="stat-shadow">2</text>
+        <text x="170" y="100" text-anchor="middle" class="stat-num">2</text>
+        <text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK</text>
+        <text x="170" y="168" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: 2026 GOALS & LET'S CONNECT (y = 2140)          -->
+    <!-- ========================================================= -->
+    <g transform="translate(0, 2140)">
+      <g transform="translate(40, 20)">
+        <rect width="620" height="360" rx="18" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.3" />
+        <rect x="0" y="0" width="620" height="2" fill="url(#scan-violet)"><animate attributeName="y" values="0;358;0" dur="5.5s" repeatCount="indefinite" /></rect>
+        <g transform="translate(32, 26)">
+          <rect width="230" height="26" rx="13" fill="#7C3AED" opacity="0.9" />
+          <circle cx="16" cy="13" r="3.5" fill="#34D399"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" /></circle>
+          <text x="122" y="17" text-anchor="middle" class="badge-text">2026 // ROADMAP</text>
+        </g>
+        <text x="32" y="88" class="card-title">Current Goals</text>
+        <line x1="32" y1="106" x2="588" y2="106" stroke="#FFFFFF" stroke-opacity="0.1" />
+        <g transform="translate(36, 142)">
+          <rect x="0" y="-11" width="14" height="14" rx="4" fill="#1E1B4B" stroke="#A855F7" stroke-width="1.5" /><circle cx="7" cy="-4" r="3" fill="#34D399" /><text x="28" y="0" class="feature-text">Keep improving and shipping StudyVerse</text>
+          <rect x="0" y="29" width="14" height="14" rx="4" fill="#1E1B4B" stroke="#38BDF8" stroke-width="1.5" /><circle cx="7" cy="36" r="3" fill="#38BDF8" /><text x="28" y="40" class="feature-text">Develop TrustNest into a more complete product</text>
+          <rect x="0" y="69" width="14" height="14" rx="4" fill="#1E1B4B" stroke="#A855F7" stroke-width="1.5" /><circle cx="7" cy="76" r="3" fill="#A855F7" /><text x="28" y="80" class="feature-text">Strengthen data structures and algorithms</text>
+          <rect x="0" y="109" width="14" height="14" rx="4" fill="#1E1B4B" stroke="#38BDF8" stroke-width="1.5" /><circle cx="7" cy="116" r="3" fill="#38BDF8" /><text x="28" y="120" class="feature-text">Build and publish more practical projects</text>
+          <rect x="0" y="149" width="14" height="14" rx="4" fill="#1E1B4B" stroke="#34D399" stroke-width="1.5" /><circle cx="7" cy="156" r="3" fill="#34D399" /><text x="28" y="160" class="feature-text">Learn through collaboration and open-source contributions</text>
+        </g>
+      </g>
+
+      <g transform="translate(690, 20)">
+        <rect width="470" height="360" rx="18" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.3" />
+        <rect x="0" y="0" width="470" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;358;0" dur="5.5s" begin="1.5s" repeatCount="indefinite" /></rect>
+        <g transform="translate(235, 70)">
+          <ellipse cx="0" cy="0" rx="42" ry="14" stroke="#38BDF8" stroke-width="1.2" fill="none" opacity="0.7"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="10s" repeatCount="indefinite" /></ellipse>
+          <ellipse cx="0" cy="0" rx="42" ry="14" stroke="#A855F7" stroke-width="1.2" fill="none" opacity="0.55" transform="rotate(60)"><animateTransform attributeName="transform" type="rotate" from="60 0 0" to="-300 0 0" dur="8s" repeatCount="indefinite" /></ellipse>
+          <circle cx="0" cy="0" r="7" fill="#34D399"><animate attributeName="r" values="6;9;6" dur="2.5s" repeatCount="indefinite" /></circle>
+        </g>
+        <text x="235" y="132" text-anchor="middle" class="card-title">Let's Connect</text>
+        <text x="235" y="160" text-anchor="middle" class="card-sub">Have an idea, feedback, or an interesting project?</text>
+        <g transform="translate(75, 192)">
+          <rect x="0" y="0" width="320" height="36" rx="10" fill="#1E1B4B" stroke="#A855F7" stroke-opacity="0.6" stroke-width="1.2" /><text x="160" y="22" text-anchor="middle" class="pill-text">GITHUB  //  FOLLOW</text>
+          <rect x="0" y="48" width="320" height="36" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.2" /><text x="160" y="70" text-anchor="middle" class="pill-text" style="fill: #38BDF8;">LINKEDIN  //  CONNECT</text>
+          <rect x="0" y="96" width="320" height="36" rx="10" fill="#1E1B4B" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1.2" /><text x="160" y="118" text-anchor="middle" class="pill-text" style="fill: #FBBF24;">LEETCODE  //  VISIT</text>
+        </g>
+      </g>
+
+      <text x="600" y="438" text-anchor="middle" class="footer-note">Designed with focus. Built with curiosity. Improved one commit at a time.</text>
+    </g>
+
+    <!-- Outer Crisp Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="2618.5" rx="23.5" ry="23.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" />
+  </g>
+</svg>
