@@ -104,8 +104,8 @@
       <circle cx="6" cy="-4" r="4" fill="#38BDF8">
         <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" />
       </circle>
-      <text x="20" y="0" class="live-badge" style="fill: #38BDF8;">CONTRIBUTION MATRIX // 3D SPACE INVADERS</text>
-      <text x="1088" y="0" text-anchor="end" class="mono-dim">STATUS: DEFENDING REPO</text>
+      <text x="20" y="0" class="live-badge" style="fill: #38BDF8;">CONTRIBUTION MATRIX // LIVE 12-MONTH DATA</text>
+      <text x="1088" y="0" text-anchor="end" class="mono-dim">47 CONTRIBUTIONS // 10 DEC 2026</text>
     </g>
 
     <!-- 4. 3D Isometric Contribution Grid -->
