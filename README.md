@@ -12,8 +12,6 @@
 
 </div>
 
-> **About this profile:** The SVG above is the exact visual design you selected. The links and project details below remain real, clickable Markdown so visitors can navigate your work. The visual's GitHub telemetry is an illustration and may not update live.
-
 ---
 
 ## ✦ About
