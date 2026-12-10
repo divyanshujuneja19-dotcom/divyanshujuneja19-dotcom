@@ -10,6 +10,18 @@
 
 </div>
 
+<div align="center">
+
+# Hi, I'm Divyanshu Juneja 👋
+
+### Developer · Problem Solver · Product Builder
+
+**Building ideas into useful digital experiences.**
+
+I enjoy turning curiosity into practical projects, solving problems with code, and continuously learning by building.
+
+</div>
+
 > **About this profile:** The SVG above is the exact visual design you selected. The links and project details below remain real, clickable Markdown so visitors can navigate your work. The visual's GitHub telemetry is an illustration and may not update live.
 
 ---
