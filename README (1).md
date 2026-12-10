@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg" width="100%" alt="Divyanshu Juneja — futuristic 3D glassmorphism GitHub profile design"/>
+<img src="./3d_animated_contribution_space_invaders.svg" width="100%" alt="Divyanshu Juneja — futuristic 3D glassmorphism GitHub profile design"/>
 
 <p>
   <a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"/></a>
