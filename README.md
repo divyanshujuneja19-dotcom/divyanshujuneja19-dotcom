@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg" width="100%" alt="Divyanshu Juneja — unified 3D animated GitHub profile"/>
+<img src="./unified_3d_github_profile.svg?v=20261210-white-stats" width="100%" alt="Divyanshu Juneja — unified 3D animated GitHub profile"/>
 
 <img src="./3d_animated_contribution_space_invaders.svg" width="100%" alt="Divyanshu Juneja — 3D animated contribution Space Invaders banner"/>
 
