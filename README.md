@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg?v=20261210-white-stats" width="100%" alt="Divyanshu Juneja — unified 3D animated GitHub profile"/>
-
-<img src="./3d_animated_contribution_space_invaders.svg" width="100%" alt="Divyanshu Juneja — 3D animated contribution Space Invaders banner"/>
+<img src="./3d_animated_contribution_space_invaders.svg" width="100%" alt="Divyanshu Juneja — futuristic 3D glassmorphism GitHub profile design"/>
 
 <p>
   <a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"/></a>
@@ -12,13 +10,23 @@
 
 </div>
 
+> **About this profile:** The SVG above is the exact visual design you selected. The links and project details below remain real, clickable Markdown so visitors can navigate your work. The visual's GitHub telemetry is an illustration and may not update live.
+
 ---
 
 ## ✦ About
 
-I'm **Divyanshu Juneja** — a developer who turns ideas into practical digital products, sharpens problem-solving through consistent practice, and learns by building things people can actually use.
+<div align="center">
 
-> *Build with purpose. Learn by doing. Improve every release.*
+<img src="./about-3d-animation.svg" width="100%" alt="Animated 3D holographic identity — Ideas into Impact"/>
+
+</div>
+
+I'm **Divyanshu Juneja** — a developer driven by curiosity, creative problem-solving, and the challenge of turning ambitious ideas into useful digital experiences.
+
+I enjoy building products, exploring new technologies, and sharpening my skills through consistent problem-solving. I believe the best way to learn is to build, test, improve, and keep moving forward.
+
+> *Think beyond the obvious. Build beyond the expected.*
 
 ## 🚀 Featured Work
 
@@ -185,12 +193,12 @@ Side projects are where I explore ideas, learn unfamiliar concepts and turn smal
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=60A5FA&text_color=DBEAFE&rank_icon=github" alt="GitHub statistics"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0D1117&title_color=C4B5FD&text_color=E5E7EB" alt="Most used languages"/>
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=60A5FA&text_color=FFFFFF&rank_icon=github" alt="GitHub statistics"/>
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0D1117&title_color=38BDF8&text_color=FFFFFF" alt="Most used languages"/>
 
-<img src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0D1117&ring=3B82F6&fire=38BDF8&currStreakLabel=E0F2FE&sideLabels=93C5FD&dates=93A4B8" alt="GitHub streak"/>
+<img src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0D1117&ring=3B82F6&fire=38BDF8&currStreakLabel=E0F2FE&currStreakNum=FFFFFF&sideLabels=93C5FD&sideNums=FFFFFF&dates=FFFFFF" alt="GitHub streak"/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=divyanshujuneja19-dotcom&bg_color=0D1117&color=93C5FD&line=3B82F6&point=FFFFFF&area=true&area_color=1D4ED8&hide_border=true" width="96%" alt="GitHub activity graph"/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=divyanshujuneja19-dotcom&bg_color=0D1117&color=C4B5FD&line=8B5CF6&point=FFFFFF&area=true&area_color=7C3AED&hide_border=true" width="96%" alt="GitHub activity graph"/>
 
 </div>
 
@@ -209,7 +217,7 @@ Side projects are where I explore ideas, learn unfamiliar concepts and turn smal
 ## 🐍 Contribution Graph
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution snake"/>
+<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-snake-dark.svg" width="100%" alt="Contribution snake"/>
 </div>
 
 <br/>
