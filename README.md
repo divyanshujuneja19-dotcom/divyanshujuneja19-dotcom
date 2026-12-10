@@ -209,7 +209,7 @@ Side projects are where I explore ideas, learn unfamiliar concepts and turn smal
 ## 🐍 Contribution Graph
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-snake-dark.svg" width="100%" alt="Contribution snake"/>
+<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution snake"/>
 </div>
 
 <br/>
