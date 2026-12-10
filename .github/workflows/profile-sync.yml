@@ -1,6 +1,10 @@
 name: Sync Live GitHub Profile Stats
 
 on:
+  push:
+    paths:
+      - '.github/workflows/profile-sync.yml'
+      - 'scripts/sync_profile_stats.py'
   schedule:
     - cron: "23 18 * * *"
   workflow_dispatch:
