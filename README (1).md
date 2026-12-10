@@ -16,9 +16,17 @@
 
 ## ✦ About
 
-I'm **Divyanshu Juneja** — a developer who turns ideas into practical digital products, sharpens problem-solving through consistent practice, and learns by building things people can actually use.
+<div align="center">
 
-> *Build with purpose. Learn by doing. Improve every release.*
+<img src="./about-3d-animation.svg" width="100%" alt="Animated 3D holographic identity — Ideas into Impact"/>
+
+</div>
+
+I'm **Divyanshu Juneja** — a developer driven by curiosity, creative problem-solving, and the challenge of turning ambitious ideas into useful digital experiences.
+
+I enjoy building products, exploring new technologies, and sharpening my skills through consistent problem-solving. I believe the best way to learn is to build, test, improve, and keep moving forward.
+
+> *Think beyond the obvious. Build beyond the expected.*
 
 ## 🚀 Featured Work
 
