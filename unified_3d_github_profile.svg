@@ -406,17 +406,17 @@
       <g transform="translate(40, 26)">
         <circle cx="6" cy="-4" r="4" fill="#34D399"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" /></circle>
         <text x="20" y="0" class="live-badge">TELEMETRY // GITHUB OVERVIEW</text>
-        <text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED LIVE</text>
+        <text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED 11 DEC 2026</text>
       </g>
 
       <!-- Card 1: Total Contributions -->
       <g transform="translate(40, 52)">
         <rect width="340" height="225" rx="16" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.2" />
         <rect x="0" y="0" width="340" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;223;0" dur="6s" repeatCount="indefinite" /></rect>
-        <text x="172" y="104" text-anchor="middle" class="stat-shadow">31</text>
-        <text x="170" y="100" text-anchor="middle" class="stat-num">31</text>
-        <text x="170" y="142" text-anchor="middle" class="stat-label">TOTAL CONTRIBUTIONS</text>
-        <text x="170" y="168" text-anchor="middle" class="stat-date">Sep 14, 2025 - Present</text>
+        <text x="172" y="104" text-anchor="middle" class="stat-shadow">67</text>
+        <text x="170" y="100" text-anchor="middle" class="stat-num">67</text>
+        <text x="170" y="142" text-anchor="middle" class="stat-label">CONTRIBUTIONS · LAST 12 MONTHS</text>
+        <text x="170" y="168" text-anchor="middle" class="stat-date">AS OF 11 DEC 2026</text>
       </g>
 
       <!-- Card 2: Current Streak -->
@@ -427,21 +427,21 @@
           <ellipse cx="0" cy="0" rx="68" ry="22" stroke="url(#ring-grad-1)" stroke-width="1.5" fill="none" opacity="0.75"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="10s" repeatCount="indefinite" /></ellipse>
           <ellipse cx="0" cy="0" rx="68" ry="22" stroke="#38BDF8" stroke-width="1.2" fill="none" opacity="0.5" transform="rotate(60)"><animateTransform attributeName="transform" type="rotate" from="60 0 0" to="-300 0 0" dur="8s" repeatCount="indefinite" /></ellipse>
           <circle cx="0" cy="0" r="48" stroke="url(#ring-grad-1)" stroke-width="3" stroke-dasharray="220 80" fill="none"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite" /></circle>
-          <text x="2" y="20" text-anchor="middle" class="stat-shadow">2</text>
-          <text x="0" y="16" text-anchor="middle" class="stat-num">2</text>
+          <text x="2" y="20" text-anchor="middle" class="stat-shadow">3</text>
+          <text x="0" y="16" text-anchor="middle" class="stat-num">3</text>
         </g>
         <text x="190" y="182" text-anchor="middle" class="stat-label" style="fill: #FFFFFF;">CURRENT STREAK</text>
-        <text x="190" y="208" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>
+        <text x="190" y="208" text-anchor="middle" class="stat-date">AS OF 11 DEC 2026</text>
       </g>
 
       <!-- Card 3: Longest Streak -->
       <g transform="translate(820, 52)">
         <rect width="340" height="225" rx="16" fill="url(#glass-card)" stroke="url(#glass-border)" stroke-width="1.2" />
         <rect x="0" y="0" width="340" height="2" fill="url(#scan-cyan)"><animate attributeName="y" values="0;223;0" dur="6s" begin="1.5s" repeatCount="indefinite" /></rect>
-        <text x="172" y="104" text-anchor="middle" class="stat-shadow">2</text>
-        <text x="170" y="100" text-anchor="middle" class="stat-num">2</text>
-        <text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK</text>
-        <text x="170" y="168" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>
+        <text x="172" y="104" text-anchor="middle" class="stat-shadow">3</text>
+        <text x="170" y="100" text-anchor="middle" class="stat-num">3</text>
+        <text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK · LAST 12 MONTHS</text>
+        <text x="170" y="168" text-anchor="middle" class="stat-date">AS OF 11 DEC 2026</text>
       </g>
     </g>
 
