@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the live GitHub contribution figures embedded in the profile SVGs."""
+"""Sync live GitHub contribution metrics into the profile's SVG assets."""
 import json
 import os
 import re
@@ -10,33 +10,31 @@ from pathlib import Path
 USERNAME = os.environ.get("GITHUB_USERNAME", "divyanshujuneja19-dotcom")
 TOKEN = os.environ["GITHUB_TOKEN"]
 TODAY = datetime.now(timezone.utc).date()
-FROM = TODAY - timedelta(days=364)
+START = TODAY - timedelta(days=364)
 
-query = """
+QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
-        weeks {
-          contributionDays { date contributionCount }
-        }
+        weeks { contributionDays { date contributionCount } }
       }
     }
   }
 }
 """
 payload = {
-    "query": query,
+    "query": QUERY,
     "variables": {
         "login": USERNAME,
-        "from": FROM.isoformat() + "T00:00:00Z",
+        "from": START.isoformat() + "T00:00:00Z",
         "to": TODAY.isoformat() + "T23:59:59Z",
     },
 }
 request = urllib.request.Request(
     "https://api.github.com/graphql",
-    data=json.dumps(payload).encode("utf-8"),
+    data=json.dumps(payload).encode(),
     headers={
         "Authorization": f"Bearer {TOKEN}",
         "Content-Type": "application/json",
@@ -50,88 +48,85 @@ if result.get("errors"):
     raise RuntimeError("GitHub GraphQL error: " + json.dumps(result["errors"]))
 user = result.get("data", {}).get("user")
 if not user:
-    raise RuntimeError(f"GitHub user {USERNAME!r} was not found or is not accessible.")
+    raise RuntimeError(f"GitHub user {USERNAME!r} was not found.")
 
 calendar = user["contributionsCollection"]["contributionCalendar"]
-days = {}
-for week in calendar["weeks"]:
-    for item in week["contributionDays"]:
-        days[date.fromisoformat(item["date"])] = int(item["contributionCount"])
-
+days = {
+    date.fromisoformat(day["date"]): int(day["contributionCount"])
+    for week in calendar["weeks"]
+    for day in week["contributionDays"]
+}
 total = int(calendar["totalContributions"])
-# GitHub streak convention: a streak may still be current if the latest
-# contribution was yesterday and today's contribution has not happened yet.
-anchor = TODAY if days.get(TODAY, 0) > 0 else TODAY - timedelta(days=1)
-current_streak = 0
+anchor = TODAY if days.get(TODAY, 0) else TODAY - timedelta(days=1)
+current = 0
 cursor = anchor
 while days.get(cursor, 0) > 0:
-    current_streak += 1
+    current += 1
     cursor -= timedelta(days=1)
 
-longest_streak = 0
+longest = 0
 running = 0
 previous = None
 for day in sorted(days):
     if days[day] > 0:
         running = running + 1 if previous == day - timedelta(days=1) else 1
-        longest_streak = max(longest_streak, running)
-        previous = day
+        longest = max(longest, running)
     else:
         running = 0
-        previous = day
+    previous = day
 
-date_label = TODAY.strftime("%d %b %Y").upper()
-main_path = Path("unified_3d_github_profile.svg")
-main_svg = main_path.read_text(encoding="utf-8")
+stamp = TODAY.strftime("%d %b %Y").upper()
+svg_path = Path("unified_3d_github_profile.svg")
+svg = svg_path.read_text(encoding="utf-8")
 
-replacements = {
-    '<text x="172" y="104" text-anchor="middle" class="stat-shadow">31</text>':
-        f'<text x="172" y="104" text-anchor="middle" class="stat-shadow">{total}</text>',
-    '<text x="170" y="100" text-anchor="middle" class="stat-num">31</text>':
-        f'<text x="170" y="100" text-anchor="middle" class="stat-num">{total}</text>',
-    '<text x="170" y="142" text-anchor="middle" class="stat-label">TOTAL CONTRIBUTIONS</text>':
-        '<text x="170" y="142" text-anchor="middle" class="stat-label">CONTRIBUTIONS (12 MO.)</text>',
-    '<text x="170" y="168" text-anchor="middle" class="stat-date">Sep 14, 2025 - Present</text>':
-        f'<text x="170" y="168" text-anchor="middle" class="stat-date">LAST 12 MONTHS · {date_label}</text>',
-    '<text x="2" y="20" text-anchor="middle" class="stat-shadow">2</text>':
-        f'<text x="2" y="20" text-anchor="middle" class="stat-shadow">{current_streak}</text>',
-    '<text x="0" y="16" text-anchor="middle" class="stat-num">2</text>':
-        f'<text x="0" y="16" text-anchor="middle" class="stat-num">{current_streak}</text>',
-    '<text x="190" y="208" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>':
-        f'<text x="190" y="208" text-anchor="middle" class="stat-date">AS OF {date_label}</text>',
-    '<text x="172" y="104" text-anchor="middle" class="stat-shadow">2</text>':
-        f'<text x="172" y="104" text-anchor="middle" class="stat-shadow">{longest_streak}</text>',
-    '<text x="170" y="100" text-anchor="middle" class="stat-num">2</text>':
-        f'<text x="170" y="100" text-anchor="middle" class="stat-num">{longest_streak}</text>',
-    '<text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK</text>':
-        '<text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK (12 MO.)</text>',
-    '<text x="170" y="168" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>':
-        f'<text x="170" y="168" text-anchor="middle" class="stat-date">LAST 12 MONTHS · {date_label}</text>',
-    '<text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED LIVE</text>':
-        f'<text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED {date_label}</text>',
-}
-for old, new in replacements.items():
-    count = main_svg.count(old)
+def replace_once(old, new):
+    global svg
+    count = svg.count(old)
     if count != 1:
-        raise RuntimeError(f"Expected one occurrence of SVG marker ({count} found): {old}")
-    main_svg = main_svg.replace(old, new, 1)
-main_path.write_text(main_svg, encoding="utf-8")
+        raise RuntimeError(f"Expected one SVG marker, found {count}: {old}")
+    svg = svg.replace(old, new, 1)
 
-arcade_path = Path("3d_animated_contribution_space_invaders.svg")
-arcade_svg = arcade_path.read_text(encoding="utf-8")
-arcade_replacements = {
-    "CONTRIBUTION MATRIX // 3D SPACE INVADERS":
-        "CONTRIBUTION MATRIX // LIVE 12-MONTH DATA",
-    "STATUS: DEFENDING REPO":
-        f"{total} CONTRIBUTIONS // {date_label}",
-}
-for old, new in arcade_replacements.items():
-    if arcade_svg.count(old) != 1:
-        raise RuntimeError(f"Expected one arcade SVG marker: {old}")
-    arcade_svg = arcade_svg.replace(old, new, 1)
-arcade_path.write_text(arcade_svg, encoding="utf-8")
+replace_once('<text x="172" y="104" text-anchor="middle" class="stat-shadow">31</text>',
+             f'<text x="172" y="104" text-anchor="middle" class="stat-shadow">{total}</text>')
+replace_once('<text x="170" y="100" text-anchor="middle" class="stat-num">31</text>',
+             f'<text x="170" y="100" text-anchor="middle" class="stat-num">{total}</text>')
+replace_once('<text x="170" y="142" text-anchor="middle" class="stat-label">TOTAL CONTRIBUTIONS</text>',
+             '<text x="170" y="142" text-anchor="middle" class="stat-label">CONTRIBUTIONS · LAST 12 MONTHS</text>')
+replace_once('<text x="170" y="168" text-anchor="middle" class="stat-date">Sep 14, 2025 - Present</text>',
+             f'<text x="170" y="168" text-anchor="middle" class="stat-date">AS OF {stamp}</text>')
+replace_once('<text x="2" y="20" text-anchor="middle" class="stat-shadow">2</text>',
+             f'<text x="2" y="20" text-anchor="middle" class="stat-shadow">{current}</text>')
+replace_once('<text x="0" y="16" text-anchor="middle" class="stat-num">2</text>',
+             f'<text x="0" y="16" text-anchor="middle" class="stat-num">{current}</text>')
+replace_once('<text x="190" y="208" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>',
+             f'<text x="190" y="208" text-anchor="middle" class="stat-date">AS OF {stamp}</text>')
+replace_once('<text x="172" y="104" text-anchor="middle" class="stat-shadow">2</text>',
+             f'<text x="172" y="104" text-anchor="middle" class="stat-shadow">{longest}</text>')
+replace_once('<text x="170" y="100" text-anchor="middle" class="stat-num">2</text>',
+             f'<text x="170" y="100" text-anchor="middle" class="stat-num">{longest}</text>')
+replace_once('<text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK</text>',
+             '<text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK · LAST 12 MONTHS</text>')
+replace_once('<text x="170" y="168" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>',
+             f'<text x="170" y="168" text-anchor="middle" class="stat-date">AS OF {stamp}</text>')
+replace_once('<text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED LIVE</text>',
+             f'<text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED {stamp}</text>')
+svg_path.write_text(svg, encoding="utf-8")
 
-print(
-    f"Synced {USERNAME}: {total} contributions in the last 12 months, "
-    f"current streak {current_streak}, longest streak {longest_streak}."
-)
+# A compact live card for the Markdown Developer Dashboard.
+dashboard = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="250" viewBox="0 0 1050 250">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090D18"/><stop offset="1" stop-color="#21113F"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="1046" height="246" rx="22" fill="url(#bg)" stroke="url(#edge)" stroke-width="2"/>
+<text x="35" y="42" fill="#67E8F9" font-family="monospace" font-size="14" letter-spacing="3">GITHUB CONTRIBUTION TELEMETRY · LIVE SYNC</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+ <g transform="translate(180 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#8B5CF6" stroke-opacity=".55"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{total}</text><text x="125" y="93" fill="#C4B5FD" font-size="14" letter-spacing="1.5">CONTRIBUTIONS · 12 MO.</text></g>
+ <g transform="translate(465 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#38BDF8" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{current}</text><text x="125" y="93" fill="#7DD3FC" font-size="14" letter-spacing="1.5">CURRENT STREAK</text></g>
+ <g transform="translate(750 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#C084FC" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{longest}</text><text x="125" y="93" fill="#D8B4FE" font-size="14" letter-spacing="1.5">LONGEST STREAK</text></g>
+</g>
+<text x="1015" y="230" text-anchor="end" fill="#94A3B8" font-family="monospace" font-size="11">UPDATED {stamp} · SOURCE: GITHUB CONTRIBUTION CALENDAR</text>
+</svg>
+"""
+Path("github-live-stats.svg").write_text(dashboard, encoding="utf-8")
+print(f"Synced {USERNAME}: {total} contributions, current streak {current}, longest streak {longest} ({stamp}).")
