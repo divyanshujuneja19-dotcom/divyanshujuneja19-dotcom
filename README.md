@@ -205,12 +205,15 @@ Side projects are where I explore ideas, learn unfamiliar concepts and turn smal
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=60A5FA&text_color=FFFFFF&rank_icon=github" alt="GitHub statistics"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0D1117&title_color=38BDF8&text_color=FFFFFF" alt="Most used languages"/>
+<img src="./github-live-stats.svg" width="100%" alt="Live GitHub contributions, current streak and longest streak"/>
 
-<img src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0D1117&ring=3B82F6&fire=38BDF8&currStreakLabel=E0F2FE&currStreakNum=FFFFFF&sideLabels=93C5FD&sideNums=FFFFFF&dates=FFFFFF" alt="GitHub streak"/>
+<p>
+  <img src="https://img.shields.io/github/followers/divyanshujuneja19-dotcom?label=Followers&style=for-the-badge&logo=github&color=7C3AED" alt="GitHub followers"/>
+  <img src="https://img.shields.io/github/repos/divyanshujuneja19-dotcom?label=Public%20Repositories&style=for-the-badge&logo=github&color=0EA5E9" alt="Public repositories"/>
+  <img src="https://img.shields.io/github/last-commit/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom?label=Profile%20Updated&style=for-the-badge&logo=github&color=10B981" alt="Profile repository last commit"/>
+</p>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=divyanshujuneja19-dotcom&bg_color=0D1117&color=C4B5FD&line=8B5CF6&point=FFFFFF&area=true&area_color=7C3AED&hide_border=true" width="96%" alt="GitHub activity graph"/>
+<sub>Contribution totals and streaks are refreshed automatically by GitHub Actions from GitHub's contribution calendar. Badges read public GitHub data directly.</sub>
 
 </div>
 
