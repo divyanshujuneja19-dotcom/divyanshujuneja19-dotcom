@@ -133,10 +133,10 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 <div align="center">
 
 <a href="https://leetcode.com/u/MR-JUNEJA/">
-  <img src="https://leetcard.jacoblin.cool/MR-JUNEJA?theme=dark&font=Fira%20Code&ext=heatmap&border=0&radius=12&cache=0" width="75%" alt="LeetCode problem-solving statistics and activity heatmap"/>
+  <img src="./leetcode-heatmap.svg" width="100%" alt="LeetCode daily submission activity heatmap generated from the public LeetCode calendar"/>
 </a>
 
-<sub>Live activity is fetched from LeetCode by a third-party card service. Cache is disabled to request fresh data; an empty calendar means the source returned no activity for the displayed 52-week period.</sub>
+<sub>Automatically refreshed daily by GitHub Actions using the public LeetCode submission calendar.</sub>
 
 </div>
 
