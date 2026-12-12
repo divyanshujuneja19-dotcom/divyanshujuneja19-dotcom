@@ -5,8 +5,9 @@ on:
     paths:
       - '.github/workflows/profile-sync.yml'
       - 'scripts/sync_profile_stats.py'
+      - 'unified_3d_github_profile.svg'
   schedule:
-    - cron: "23 18 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -38,11 +39,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add unified_3d_github_profile.svg github-live-stats.svg
+          git add unified_3d_github_profile.svg 3d_animated_contribution_space_invaders.svg github-live-stats.svg
           if git diff --cached --quiet; then
             echo "Profile SVGs are already up to date."
           else
-            git commit -m "chore: sync live GitHub profile stats"
+            git commit -m "chore: sync live GitHub profile stats and 3D matrix"
             git pull --rebase origin main
             git push
           fi
