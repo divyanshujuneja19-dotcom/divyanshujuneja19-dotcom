@@ -144,7 +144,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <div align="center">
 
-<img src="./github-live-stats.svg" width="100%" alt="Classic dark GitHub stats dashboard showing stars, year-to-date commits, pull requests, issues, public repositories, language breakdown, total contributions, current streak and longest streak. Updated every 30 minutes."/>
+<img src="./classic-github-stats.svg" width="100%" alt="Classic dark GitHub stats dashboard showing stars, year-to-date commits, pull requests, issues, public repositories, language breakdown, total contributions, current streak and longest streak. Updated every 30 minutes."/>
 
 </div>
 
