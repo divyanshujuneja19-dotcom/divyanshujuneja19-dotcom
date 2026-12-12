@@ -6,7 +6,7 @@ on:
       - '.github/workflows/profile-sync.yml'
       - 'scripts/sync_profile_stats.py'
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 concurrency:
