@@ -28,7 +28,7 @@
 
 I'm a developer who enjoys turning ideas into practical digital experiences. I explore full-stack development, build product-focused projects, and strengthen my problem-solving skills through consistent hands-on practice.
 
-- 🔭 **Building:** TrustNest — an India-focused real-estate marketplace
+- 🔭 **Building:** [TrustNest](https://trustnest.divyanshujuneja.workers.dev/) — an India-focused real-estate marketplace
 - 🧩 **Exploring:** browser extensions, full-stack applications, and cloud deployment
 - 🧠 **Practising:** data structures and algorithms with C++
 - 🛠️ **Enjoy:** turning requirements into usable interfaces and maintainable code
@@ -42,7 +42,7 @@ I'm a developer who enjoys turning ideas into practical digital experiences. I e
 <tr>
 <td width="50%" valign="top">
 
-### 🏡 TrustNest
+### 🏡 [TrustNest](https://trustnest.divyanshujuneja.workers.dev/)
 **Real estate · Full-stack product**
 
 An India-focused property marketplace concept for buyers, tenants, owners, and agents, designed around clearer discovery and trust-oriented workflows.
