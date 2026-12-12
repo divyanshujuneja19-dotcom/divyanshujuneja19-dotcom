@@ -1,69 +1,76 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg" width="100%" alt="Divyanshu Juneja — animated 3D developer profile"/>
+<img src="./unified_3d_github_profile.svg" width="100%" alt="Divyanshu Juneja — original animated 3D developer profile"/>
 
 <h1>Hi, I'm Divyanshu Juneja 👋</h1>
 
-<h3>Developer · Problem Solver · Product Builder</h3>
+<a href="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Developer+%7C+Problem+Solver+%7C+Builder;Full-stack+development+%7C+C%2B%2B+%7C+Product+thinking;Turning+ideas+into+useful+digital+experiences"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Developer+%7C+Problem+Solver+%7C+Builder;Full-stack+development+%7C+C%2B%2B+%7C+Product+thinking;Turning+ideas+into+useful+digital+experiences" alt="Animated developer introduction"/></a>
 
-<p><b>Building useful products, learning by shipping, and solving problems one commit at a time.</b></p>
+<p><b>Learning by building. Improving through problem-solving. Shipping one iteration at a time.</b></p>
 
-<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/LeetCode-MR--JUNEJA-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
-<a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories"><img src="https://img.shields.io/badge/Explore%20Repositories-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repositories"/></a>
+<img src="https://komarev.com/ghpvc/?username=divyanshujuneja19-dotcom&style=flat-square&color=06B6D4&label=PROFILE+VIEWS" alt="Profile views"/>
+
+<br/>
+
+<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0891B2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/LeetCode-MR--JUNEJA-0891B2?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
+<a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories"><img src="https://img.shields.io/badge/Explore_Projects-GitHub-0891B2?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repositories"/></a>
 
 </div>
 
 ---
 
-## ✦ About Me
+## <img src="https://img.shields.io/badge/01-ABOUT_ME-0891B2?style=flat-square" alt="01 About me"/>
 
 <div align="center">
-  <img src="./about-3d-animation.svg" width="100%" alt="Animated holographic artwork — Build, Solve, Create"/>
+  <img src="./about-3d-animation.svg" width="100%" alt="Original animated 3D holographic artwork — Build, Solve, Create"/>
 </div>
 
-I'm a developer who enjoys turning ideas into practical digital experiences. I like exploring full-stack development, building products, learning new tools, and strengthening my problem-solving skills through hands-on work.
+I'm a developer who enjoys turning ideas into practical digital experiences. I explore full-stack development, build product-focused projects, and strengthen my problem-solving skills through consistent hands-on practice.
 
 - 🔭 **Building:** TrustNest — an India-focused real-estate marketplace
 - 🧩 **Exploring:** browser extensions, full-stack applications, and cloud deployment
 - 🧠 **Practising:** data structures and algorithms with C++
-- 🎯 **Focused on:** writing maintainable code, shipping useful features, and learning in public
+- 🛠️ **Enjoy:** turning requirements into usable interfaces and maintainable code
+- 🎯 **Current focus:** stronger fundamentals, better project documentation, and reliable deployment
 
-> *Think beyond the obvious. Build beyond the expected.*
+> *Think clearly. Build thoughtfully. Keep improving.*
 
-## 🚀 Featured Projects
+## <img src="https://img.shields.io/badge/02-FEATURED_WORK-0891B2?style=flat-square" alt="02 Featured work"/>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 ### 🏡 TrustNest
-**Real estate · Full-stack · Product development**
+**Real estate · Full-stack product**
 
-An India-focused property marketplace concept for buyers, tenants, owners, and agents, with an emphasis on clearer discovery and trust-oriented workflows.
+An India-focused property marketplace concept for buyers, tenants, owners, and agents, designed around clearer discovery and trust-oriented workflows.
 
 - Property discovery and listing experiences
 - Buyer, tenant, owner, and agent journeys
-- Backend and cloud deployment work in progress
+- Cloud backend migration is in progress
 
-**Stack:** React, TypeScript, Node.js, Express, SQLite  
-[Open repository](https://github.com/divyanshujuneja19-dotcom/TrustNest) · [View live demo](https://rajgahoi.github.io/trustnest/)
+**Stack:** React · TypeScript · Node.js · Express · SQLite · Cloudflare (migration)
+
+[![Repository](https://img.shields.io/badge/Source_Code-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom/TrustNest)
+[![Frontend demo](https://img.shields.io/badge/Frontend_Demo-0E7490?style=flat-square&logo=cloudflare&logoColor=white)](https://trustnest.divyanshujuneja19.workers.dev/)
+
+<sub>Demo note: this is the deployed frontend; backend/API migration is still underway.</sub>
 
 </td>
 <td width="50%" valign="top">
 
-### 🌌 StudyVerse
-**Browser extension · Productivity**
+### 🌈 Rang Travels
+**Travel · Web experience**
 
-A study-focused Chrome extension concept designed to help users make browsing sessions more intentional.
+A travel-focused project exploring a colourful brand identity and engaging promotional presentation.
 
-- Study missions and focus tracking
-- Website classification and distraction insights
-- Study planning and progress features
+- Travel brand and visual storytelling
+- Promotional design and motion-led creative work
+- Project source and assets on GitHub
 
-**Stack:** JavaScript, HTML, CSS, Chrome Extension APIs
-
-[Explore my repositories](https://github.com/divyanshujuneja19-dotcom?tab=repositories)
+[![Repository](https://img.shields.io/badge/Explore_Project-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom/rang-travel)
 
 </td>
 </tr>
@@ -73,88 +80,111 @@ A study-focused Chrome extension concept designed to help users make browsing se
 ### 🧠 LeetCode Solutions
 **Algorithms · C++**
 
-A collection of coding-practice solutions and problem-solving exercises.
+A growing collection of coding-practice solutions focused on problem-solving and algorithmic thinking.
 
 - Data structures and algorithms
 - C++ implementations
 - Practice across common problem patterns
 
-[Open repository](https://github.com/divyanshujuneja19-dotcom/LeetCode-Solutions) · [LeetCode profile](https://leetcode.com/u/MR-JUNEJA/)
+[![Repository](https://img.shields.io/badge/View_Solutions-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom/LeetCode-Solutions)
+[![LeetCode](https://img.shields.io/badge/LeetCode_Profile-0E7490?style=flat-square&logo=leetcode&logoColor=white)](https://leetcode.com/u/MR-JUNEJA/)
 
 </td>
 <td width="50%" valign="top">
 
-### ✨ Experiments & Learning
-**Continuous improvement**
+### 🌌 StudyVerse & Experiments
+**Learning · Browser productivity · Prototyping**
 
-I use smaller builds to explore unfamiliar tools, test ideas, and improve my development workflow.
+I also explore study-focused browser tools, productivity ideas, UI experiments, and smaller builds that help me learn new technologies.
 
-- New technologies and frameworks
-- UI experiments and automation
-- Open-source learning and collaboration
+- Study missions and focus-oriented concepts
+- Frontend experiments and automation
+- Learning through iterative prototypes
 
-[Browse all repositories](https://github.com/divyanshujuneja19-dotcom?tab=repositories)
+[![Browse repositories](https://img.shields.io/badge/Browse_All_Repositories-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom?tab=repositories)
 
 </td>
 </tr>
 </table>
 
-## 🧰 Technologies
+## <img src="https://img.shields.io/badge/03-TECH_STACK-0891B2?style=flat-square" alt="03 Tech stack"/>
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,express,python,cpp,git,github,vscode&theme=dark&perline=6" alt="Technologies"/>
+**Languages & core**
+
+<img src="https://skillicons.dev/icons?i=cpp,python,js,ts,html,css&theme=dark" alt="C++, Python, JavaScript, TypeScript, HTML and CSS"/>
+
+**Development & tools**
+
+<img src="https://skillicons.dev/icons?i=react,nodejs,express,git,github,vscode,cloudflare&theme=dark" alt="React, Node.js, Express, Git, GitHub, VS Code and Cloudflare"/>
 
 </div>
 
 **Currently exploring:** Cloudflare Workers, D1, R2, deployment workflows, and scalable application architecture.
 
-## 📊 GitHub Activity
+## <img src="https://img.shields.io/badge/04-LEETCODE-0891B2?style=flat-square" alt="04 LeetCode"/>
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="GitHub statistics"/>
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&theme=tokyonight&hide_border=true" alt="Most used languages"/>
+<a href="https://leetcode.com/u/MR-JUNEJA/">
+  <img src="https://leetcard.jacoblin.cool/MR-JUNEJA?theme=dark&font=Fira%20Code&ext=heatmap&border=0&radius=12" width="75%" alt="LeetCode problem-solving statistics and activity heatmap"/>
+</a>
+
+<sub>Live card provided by a third-party service; availability and refresh timing may vary.</sub>
+
+</div>
+
+## <img src="https://img.shields.io/badge/05-GITHUB_ACTIVITY-0891B2?style=flat-square" alt="05 GitHub activity"/>
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0D1117&title_color=22D3EE&icon_color=06B6D4&text_color=C9D1D9&rank_icon=github" width="49%" alt="GitHub profile statistics"/>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=C9D1D9" width="49%" alt="Most used programming languages"/>
 
 <br/>
 
-<img width="70%" src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&theme=tokyonight&hide_border=true" alt="GitHub contribution streak"/>
+<img src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0D1117&ring=22D3EE&fire=06B6D4&currStreakLabel=22D3EE&sideLabels=C9D1D9&dates=8B949E" width="70%" alt="GitHub contribution streak"/>
+
+<br/>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=divyanshujuneja19-dotcom&bg_color=0D1117&color=22D3EE&line=06B6D4&point=67E8F9&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph"/>
 
 </div>
 
-<sub>These cards are provided by external stats services and may occasionally be unavailable or delayed. They are not manually entered contribution totals.</sub>
+<sub>Statistics and activity graphics are generated by external services. They can be delayed or temporarily unavailable and should be treated as visual summaries, not manually verified totals.</sub>
 
-## 🐍 Contribution Activity
+## <img src="https://img.shields.io/badge/06-CONTRIBUTION_ART-0891B2?style=flat-square" alt="06 Contribution art"/>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub contribution snake"/>
+
+<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated contribution snake"/>
+
+<img src="./3d_animated_contribution_space_invaders.svg" width="100%" alt="Original animated 3D contribution space invaders artwork"/>
+
 </div>
 
-<div align="center">
-  <img src="./3d_animated_contribution_space_invaders.svg" width="100%" alt="Animated 3D contribution space invaders artwork"/>
-</div>
+## <img src="https://img.shields.io/badge/07-CURRENT_GOALS-0891B2?style=flat-square" alt="07 Current goals"/>
 
-## 🎯 Current Goals
-
-- [ ] Keep improving and shipping TrustNest
-- [ ] Develop and document StudyVerse
-- [ ] Strengthen data structures and algorithms
-- [ ] Build practical projects with clear documentation and tests
+- [ ] Keep improving TrustNest and complete its backend migration
+- [ ] Develop and document study/productivity experiments
+- [ ] Strengthen data structures and algorithms with C++
+- [ ] Build practical projects with clear documentation and testing
 - [ ] Learn through collaboration and open-source contributions
 
-## 🤝 Let's Connect
+## <img src="https://img.shields.io/badge/08-LET'S_CONNECT-0891B2?style=flat-square" alt="08 Let's connect"/>
 
 <div align="center">
 
-I'm always interested in learning, exchanging ideas, and collaborating on meaningful projects.
+I'm interested in learning, exchanging ideas, and collaborating on meaningful projects.
 
-<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/LeetCode-Practise-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/></a>
+<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0891B2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GitHub-Follow-0E7490?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/LeetCode-Practise-0891B2?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
 
 <br/><br/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:38BDF8,50:7C3AED,100:080011&height=120&section=footer" width="100%" alt="Animated gradient footer"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:083344,45:0891B2,100:22D3EE&height=140&section=footer" width="100%" alt="Cyan gradient footer"/>
 
 <sub>Designed with curiosity · Built with code · Improved through iteration</sub>
 
