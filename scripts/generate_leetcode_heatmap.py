@@ -99,7 +99,7 @@ parts = [
     f'<text x="18" y="29" font-size="25" font-weight="700" fill="#f5f5f5">{total_submissions}</text>',
     '<text x="105" y="29" font-size="20">submissions in the past one year</text>',
     f'<text x="18" y="65" font-size="16">Total active days: <tspan fill="#f5f5f5" font-weight="600">{active_days}</tspan></text>',
-    f'<text x="205" y="65" font-size="16">Max streak: <tspan fill="#f5f5f5" font-weight="600">{max_streak}</tspan></text>',
+    f'<text x="205" y="65" font-size="16">Longest streak (past year): <tspan fill="#f5f5f5" font-weight="600">{max_streak}</tspan></text>',
 ]
 # Month labels sit above the first week that contains each month.
 last_month = None
@@ -109,7 +109,7 @@ for week in range(weeks):
         date = week_start + dt.timedelta(days=offset)
         if date > TODAY:
             continue
-        if date.month != last_month and date.day <= 7:
+        if date.month != last_month:
             x = left + week * step
             parts.append(f'<text x="{x}" y="91" font-size="14">{date.strftime("%b")}</text>')
             last_month = date.month
