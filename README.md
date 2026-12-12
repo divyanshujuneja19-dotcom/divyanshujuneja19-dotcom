@@ -153,7 +153,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/main/leetcode-heatmap.svg" width="100%" alt="LeetCode activity heatmap for MR-JUNEJA"/>
+<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/main/leetcode-activity-map.svg" width="100%" alt="LeetCode activity heatmap for MR-JUNEJA"/>
 
 </div>
 
