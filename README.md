@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg" width="100%" alt="Divyanshu Juneja — original animated 3D developer profile"/>
+<img src="./unified_3d_github_profile.svg?v=1797079955028" width="100%" alt="Divyanshu Juneja — live GitHub contribution dashboard"/>
 
 <h1>Hi, I'm Divyanshu Juneja 👋</h1>
 
