@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="500" viewBox="0 0 1050 500">
+<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0D1020"/><stop offset="1" stop-color="#11152A"/></linearGradient><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+<rect width="1050" height="500" rx="16" fill="#090D19"/>
+<rect x="0" y="0" width="1050" height="208" rx="14" fill="url(#panel)"/>
+<text x="24" y="36" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="19" font-weight="700">Divyanshu Juneja&#39;s GitHub Stats</text>
+<text x="25" y="70" fill="#B9A7FF" font-family="Arial,sans-serif" font-size="18">☆</text>
+<text x="51" y="70" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="14" font-weight="600">Total Stars Earned:</text>
+<text x="260" y="70" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="14" font-weight="700">1</text>
+<text x="25" y="98" fill="#B9A7FF" font-family="Arial,sans-serif" font-size="18">◷</text>
+<text x="51" y="98" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="14" font-weight="600">Total Commits (2026):</text>
+<text x="260" y="98" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="14" font-weight="700">131</text>
+<text x="25" y="126" fill="#B9A7FF" font-family="Arial,sans-serif" font-size="18">⇧</text>
+<text x="51" y="126" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="14" font-weight="600">Total PRs:</text>
+<text x="260" y="126" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="14" font-weight="700">1</text>
+<text x="25" y="154" fill="#B9A7FF" font-family="Arial,sans-serif" font-size="18">ⓘ</text>
+<text x="51" y="154" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="14" font-weight="600">Total Issues:</text>
+<text x="260" y="154" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="14" font-weight="700">0</text>
+<text x="25" y="182" fill="#B9A7FF" font-family="Arial,sans-serif" font-size="18">▣</text>
+<text x="51" y="182" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="14" font-weight="600">Public Repos:</text>
+<text x="260" y="182" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="14" font-weight="700">6</text>
+<circle cx="392" cy="116" r="43" fill="none" stroke="#292D46" stroke-width="7"/>
+<circle cx="392" cy="116" r="43" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="round" stroke-dasharray="48 270" transform="rotate(-90 392 116)"/>
+<text x="392" y="125" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="25" font-weight="700">GH</text>
+<rect x="500" y="0" width="1" height="208" fill="#20263B"/>
+<rect x="540.0" y="26" width="391.1" height="13" fill="#388BFD"/>
+<rect x="931.1" y="26" width="8.1" height="13" fill="#F1E05A"/>
+<rect x="939.2" y="26" width="5.2" height="13" fill="#563D7C"/>
+<rect x="944.4" y="26" width="4.0" height="13" fill="#3572A5"/>
+<rect x="948.4" y="26" width="0.7" height="13" fill="#E34C26"/>
+<rect x="949.1" y="26" width="0.6" height="13" fill="#F34B7D"/>
+<circle cx="548" cy="77" r="8" fill="#388BFD"/>
+<text x="565" y="82" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="15">TypeScript 95.39%</text>
+<circle cx="763" cy="77" r="8" fill="#F1E05A"/>
+<text x="780" y="82" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="15">JavaScript 1.97%</text>
+<circle cx="548" cy="119" r="8" fill="#563D7C"/>
+<text x="565" y="124" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="15">Python 1.27%</text>
+<circle cx="763" cy="119" r="8" fill="#3572A5"/>
+<text x="780" y="124" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="15">CSS 0.97%</text>
+<circle cx="548" cy="161" r="8" fill="#E34C26"/>
+<text x="565" y="166" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="15">HTML 0.18%</text>
+<circle cx="763" cy="161" r="8" fill="#F34B7D"/>
+<text x="780" y="166" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="15">C++ 0.15%</text>
+<text x="1008" y="194" text-anchor="end" fill="#94A3B8" font-family="Arial,sans-serif" font-size="11">LIVE DATA · GITHUB API</text>
+<rect x="140" y="222" width="770" height="260" rx="14" fill="#0D1020"/>
+<text x="175" y="256" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="13">CONTRIBUTION ACTIVITY</text>
+<text x="175" y="318" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="40" font-weight="700">138</text>
+<text x="175" y="354" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="17">Total Contributions</text>
+<text x="175" y="392" fill="#94A3B8" font-family="Arial,sans-serif" font-size="14">Dec 14, 2025 – Present</text>
+<path d="M 390 266 V 450 M 650 266 V 450" stroke="#8B5CF6" stroke-opacity=".55" stroke-width="1.5"/>
+<circle cx="520" cy="335" r="57" fill="none" stroke="#28223F" stroke-width="9"/>
+<circle cx="520" cy="335" r="57" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="358 358" transform="rotate(-90 520 335)"/>
+<text x="520" y="266" text-anchor="middle" fill="#F472B6" font-family="Arial,sans-serif" font-size="22">♨</text>
+<text x="520" y="345" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="34" font-weight="700">4</text>
+<text x="520" y="421" text-anchor="middle" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="18" font-weight="700">Current Streak</text>
+<text x="520" y="452" text-anchor="middle" fill="#94A3B8" font-family="Arial,sans-serif" font-size="14">Dec 09 – Dec 12</text>
+<text x="780" y="318" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="40" font-weight="700">4</text>
+<text x="780" y="354" text-anchor="middle" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="17">Longest Streak</text>
+<text x="780" y="392" text-anchor="middle" fill="#94A3B8" font-family="Arial,sans-serif" font-size="14">12 DEC 2026</text>
+<text x="1020" y="493" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10">AUTO-UPDATED EVERY 30 MIN · 12 DEC 2026</text>
+</svg>
