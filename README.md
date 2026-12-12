@@ -187,24 +187,19 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 - [ ] Build practical projects with clear documentation and testing
 - [ ] Learn through collaboration and open-source contributions
 
-## <img src="https://img.shields.io/badge/09-LET'S_CONNECT-0891B2?style=flat-square" alt="09 Let's connect"/>
+## 🤝 Let's Connect
 
 <div align="center">
-
-<h2>Have an idea? Let's build it.</h2>
-
-<p>I'm always open to thoughtful conversations, learning opportunities, and collaborations on useful products.</p>
 
 <a href="https://trustnest.divyanshujuneja19.workers.dev/"><img src="https://img.shields.io/badge/EXPLORE_TRUSTNEST-0E7490?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Explore TrustNest"/></a>
 <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/CONNECT_ON_LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn"/></a>
 <a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/FOLLOW_ON_GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub"/></a>
 <a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/VIEW_LEETCODE-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="View LeetCode"/></a>
 
-<br/>
+<br/><br/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:071A2B,45:0E7490,100:22D3EE&height=110&section=footer&text=BUILD%20%E2%80%A2%20LEARN%20%E2%80%A2%20SHIP&fontSize=22&fontColor=E0F2FE&fontAlignY=68" width="100%" alt="Build, learn and ship footer banner"/>
+<img src="./animated-3d-connect-footer.svg?v=1" width="100%" alt="Animated 3D scene: Build, Learn, Solve, Repeat"/>
 
-<p><b>Designed with curiosity.</b> Built with code. Improved through iteration.</p>
-<sub>Thanks for visiting — let's make something meaningful.</sub>
+<p><b>Thanks for visiting.</b> Let's create something meaningful.</p>
 
 </div>
