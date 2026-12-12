@@ -83,7 +83,7 @@ def github_get(path):
 repositories = github_get(f"/users/{USERNAME}/repos?per_page=100&type=owner&sort=updated")
 public_repos = len(repositories)
 stars = sum(int(item.get("stargazers_count", 0)) for item in repositories)
-year_commits = int(collection.get("yearToDate", {}).get("totalCommitContributions", 0))
+year_commits = int(user.get("yearToDate", {}).get("totalCommitContributions", 0))
 language_bytes = {}
 for repository in repositories:
     if repository.get("fork") and not repository.get("owner", {}).get("login") == USERNAME:
@@ -298,7 +298,7 @@ parts.extend([
     f'<text x="1020" y="493" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10">AUTO-UPDATED EVERY 30 MIN · {STAMP}</text>',
     '</svg>',
 ])
-Path("github-live-stats.svg").write_text("\\n".join(parts), encoding="utf-8")
+Path("github-live-stats.svg").write_text("\n".join(parts), encoding="utf-8")
 print(f"Synced {USERNAME}: {total} contributions, {year_commits} commits, {pr_total} PRs, {stars} stars, {public_repos} public repos; streak {current}/{longest}.")
 
 
