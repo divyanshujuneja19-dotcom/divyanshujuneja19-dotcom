@@ -24,6 +24,10 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
       totalPullRequestContributions
       totalPullRequestReviewContributions
       totalIssueContributions
+      totalCommitContributions
+      yearToDate: contributionsCollection(from: $yearFrom, to: $to) {
+        totalCommitContributions
+      }
       totalRepositoriesWithContributedPullRequests
       totalRepositoriesWithContributedPullRequestReviews
     }
@@ -36,6 +40,7 @@ payload = {
         "login": USERNAME,
         "from": START.isoformat() + "T00:00:00Z",
         "to": TODAY.isoformat() + "T23:59:59Z",
+        "yearFrom": date(TODAY.year, 1, 1).isoformat() + "T00:00:00Z",
     },
 }
 request = urllib.request.Request(
@@ -61,6 +66,40 @@ review_total = int(collection.get("totalPullRequestReviewContributions", 0))
 issue_total = int(collection.get("totalIssueContributions", 0))
 pr_repos = int(collection.get("totalRepositoriesWithContributedPullRequests", 0))
 review_repos = int(collection.get("totalRepositoriesWithContributedPullRequestReviews", 0))
+
+# Supplement contribution-calendar metrics with public repository metadata.
+def github_get(path):
+    req = urllib.request.Request(
+        "https://api.github.com" + path,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "github-profile-live-sync",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=45) as response:
+        return json.load(response)
+
+repositories = github_get(f"/users/{USERNAME}/repos?per_page=100&type=owner&sort=updated")
+public_repos = len(repositories)
+stars = sum(int(item.get("stargazers_count", 0)) for item in repositories)
+year_commits = int(collection.get("yearToDate", {}).get("totalCommitContributions", 0))
+language_bytes = {}
+for repository in repositories:
+    if repository.get("fork") and not repository.get("owner", {}).get("login") == USERNAME:
+        continue
+    try:
+        language_map = github_get(f"/repos/{USERNAME}/{repository['name']}/languages")
+        for language, byte_count in language_map.items():
+            language_bytes[language] = language_bytes.get(language, 0) + int(byte_count)
+    except Exception as error:
+        print(f"Skipping language data for {repository.get('name')}: {error}")
+language_total = sum(language_bytes.values())
+top_languages = sorted(language_bytes.items(), key=lambda item: item[1], reverse=True)[:6]
+language_rows = [
+    (name, amount, amount * 100 / language_total if language_total else 0)
+    for name, amount in top_languages
+]
 days = {
     date.fromisoformat(day["date"]): int(day["contributionCount"])
     for week in calendar["weeks"]
@@ -193,21 +232,76 @@ parts.extend([
 ])
 Path("3d_animated_contribution_space_invaders.svg").write_text("\\n".join(parts), encoding="utf-8")
 
-# Also keep a compact machine-readable visual for other README placements.
-dashboard = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="250" viewBox="0 0 1050 250">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090D18"/><stop offset="1" stop-color="#21113F"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
-<rect x="2" y="2" width="1046" height="246" rx="22" fill="url(#bg)" stroke="url(#edge)" stroke-width="2"/>
-<text x="35" y="42" fill="#67E8F9" font-family="monospace" font-size="14" letter-spacing="3">GITHUB CONTRIBUTION TELEMETRY · LIVE SYNC</text>
-<g font-family="Arial,sans-serif" text-anchor="middle">
-<g transform="translate(180 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#8B5CF6" stroke-opacity=".55"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{total}</text><text x="125" y="93" fill="#C4B5FD" font-size="14">CONTRIBUTIONS · 12 MO.</text></g>
-<g transform="translate(465 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#38BDF8" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{current}</text><text x="125" y="93" fill="#7DD3FC" font-size="14">CURRENT STREAK</text></g>
-<g transform="translate(750 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#C084FC" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{longest}</text><text x="125" y="93" fill="#D8B4FE" font-size="14">LONGEST STREAK</text></g>
-</g>
-<text x="1015" y="230" text-anchor="end" fill="#94A3B8" font-family="monospace" font-size="11">UPDATED {STAMP} · SOURCE: GITHUB CONTRIBUTION CALENDAR</text>
-</svg>
-"""
-Path("github-live-stats.svg").write_text(dashboard, encoding="utf-8")
-print(f"Synced {USERNAME}: {total} contributions, current streak {current}, longest streak {longest} ({STAMP}).")
+# Generate the classic dark GitHub stats card, with live repository and language metrics.
+LANG_COLORS = ["#388BFD", "#F1E05A", "#563D7C", "#3572A5", "#E34C26", "#F34B7D"]
+W, H = 1050, 500
+parts = [
+    f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+    '<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0D1020"/><stop offset="1" stop-color="#11152A"/></linearGradient><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>',
+    '<rect width="1050" height="500" rx="16" fill="#090D19"/>',
+    '<rect x="0" y="0" width="1050" height="208" rx="14" fill="url(#panel)"/>',
+    '<text x="24" y="36" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="19" font-weight="700">Divyanshu Juneja&#39;s GitHub Stats</text>',
+]
+stat_rows = [
+    ("☆", "Total Stars Earned:", str(stars)),
+    ("◷", f"Total Commits ({TODAY.year}):", str(year_commits)),
+    ("⇧", "Total PRs:", str(pr_total)),
+    ("ⓘ", "Total Issues:", str(issue_total)),
+    ("▣", "Public Repos:", str(public_repos)),
+]
+for i, (symbol, label, value) in enumerate(stat_rows):
+    y = 70 + i * 28
+    parts.append(f'<text x="25" y="{y}" fill="#B9A7FF" font-family="Arial,sans-serif" font-size="18">{symbol}</text>')
+    parts.append(f'<text x="51" y="{y}" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="14" font-weight="600">{escape(label)}</text>')
+    parts.append(f'<text x="260" y="{y}" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="14" font-weight="700">{escape(value)}</text>')
+# Circular profile marker echoes the reference card's badge.
+parts.extend([
+    '<circle cx="392" cy="116" r="43" fill="none" stroke="#292D46" stroke-width="7"/>',
+    '<circle cx="392" cy="116" r="43" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="round" stroke-dasharray="48 270" transform="rotate(-90 392 116)"/>',
+    '<text x="392" y="125" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="25" font-weight="700">GH</text>',
+    '<rect x="500" y="0" width="1" height="208" fill="#20263B"/>',
+])
+if language_total:
+    bar_x, bar_y, bar_w = 540, 26, 410
+    cursor = bar_x
+    for i, (name, amount, pct) in enumerate(language_rows):
+        width = bar_w * pct / 100
+        color = LANG_COLORS[i % len(LANG_COLORS)]
+        parts.append(f'<rect x="{cursor:.1f}" y="{bar_y}" width="{width:.1f}" height="13" fill="{color}"/>')
+        cursor += width
+    for i, (name, amount, pct) in enumerate(language_rows):
+        col = i % 2
+        row = i // 2
+        x = 540 + col * 215
+        y = 82 + row * 42
+        color = LANG_COLORS[i % len(LANG_COLORS)]
+        parts.append(f'<circle cx="{x+8}" cy="{y-5}" r="8" fill="{color}"/>')
+        parts.append(f'<text x="{x+25}" y="{y}" fill="#E2E8F0" font-family="Arial,sans-serif" font-size="15">{escape(name)} {pct:.2f}%</text>')
+else:
+    parts.append('<text x="540" y="95" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="15">Language statistics are not available yet.</text>')
+parts.extend([
+    '<text x="1008" y="194" text-anchor="end" fill="#94A3B8" font-family="Arial,sans-serif" font-size="11">LIVE DATA · GITHUB API</text>',
+    '<rect x="140" y="222" width="770" height="260" rx="14" fill="#0D1020"/>',
+    '<text x="175" y="256" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="13">CONTRIBUTION ACTIVITY</text>',
+    f'<text x="175" y="318" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="40" font-weight="700">{total}</text>',
+    '<text x="175" y="354" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="17">Total Contributions</text>',
+    f'<text x="175" y="392" fill="#94A3B8" font-family="Arial,sans-serif" font-size="14">{(TODAY - timedelta(days=363)).strftime("%b %d, %Y")} – Present</text>',
+    '<path d="M 390 266 V 450 M 650 266 V 450" stroke="#8B5CF6" stroke-opacity=".55" stroke-width="1.5"/>',
+    '<circle cx="520" cy="335" r="57" fill="none" stroke="#28223F" stroke-width="9"/>',
+    f'<circle cx="520" cy="335" r="57" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="{min(358, current*44)} 358" transform="rotate(-90 520 335)"/>',
+    f'<text x="520" y="345" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="34" font-weight="700">{current}</text>',
+    '<text x="520" y="421" text-anchor="middle" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="18" font-weight="700">Current Streak</text>',
+    f'<text x="520" y="452" text-anchor="middle" fill="#94A3B8" font-family="Arial,sans-serif" font-size="14">{(anchor - timedelta(days=current-1)).strftime("%b %d")} – {anchor.strftime("%b %d") if current else "No active streak"}</text>',
+    f'<text x="780" y="318" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="40" font-weight="700">{longest}</text>',
+    '<text x="780" y="354" text-anchor="middle" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="17">Longest Streak</text>',
+    f'<text x="780" y="392" text-anchor="middle" fill="#94A3B8" font-family="Arial,sans-serif" font-size="14">{STAMP}</text>',
+    f'<text x="1020" y="493" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10">AUTO-UPDATED EVERY 30 MIN · {STAMP}</text>',
+    '</svg>',
+])
+Path("github-live-stats.svg").write_text("\\n".join(parts), encoding="utf-8")
+print(f"Synced {USERNAME}: {total} contributions, {year_commits} commits, {pr_total} PRs, {stars} stars, {public_repos} public repos; streak {current}/{longest}.")
+
+
 
 # Dedicated open-source panel: account-wide GitHub contributionCollection metrics.
 # These count qualifying contributions across repositories, not just this profile repo.
