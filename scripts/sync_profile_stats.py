@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Refresh live GitHub contribution telemetry and the 3D contribution matrix."""
+import base64
 import json
 import os
 import urllib.request
@@ -78,6 +79,17 @@ def github_get(path):
     )
     with urllib.request.urlopen(req, timeout=45) as response:
         return json.load(response)
+
+profile_data = github_get(f"/users/{USERNAME}")
+avatar_url = profile_data["avatar_url"]
+avatar_request = urllib.request.Request(
+    avatar_url,
+    headers={"User-Agent": "github-profile-live-sync"},
+)
+with urllib.request.urlopen(avatar_request, timeout=45) as avatar_response:
+    avatar_content_type = avatar_response.headers.get("Content-Type", "image/png").split(";")[0]
+    avatar_bytes = avatar_response.read()
+avatar_data_uri = f"data:{avatar_content_type};base64," + base64.b64encode(avatar_bytes).decode("ascii")
 
 repositories = github_get(f"/users/{USERNAME}/repos?per_page=100&type=owner&sort=updated")
 public_repos = len(repositories)
@@ -256,8 +268,9 @@ for i, (symbol, label, value) in enumerate(stat_rows):
 # Circular profile marker echoes the reference card's badge.
 parts.extend([
     '<circle cx="392" cy="116" r="43" fill="none" stroke="#292D46" stroke-width="7"/>',
+    '<defs><clipPath id="profileAvatarClip"><circle cx="392" cy="116" r="34"/></clipPath></defs>',
+    f'<image href="{avatar_data_uri}" x="358" y="82" width="68" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#profileAvatarClip)"/>',
     '<circle cx="392" cy="116" r="43" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="round" stroke-dasharray="48 270" transform="rotate(-90 392 116)"/>',
-    '<text x="392" y="125" text-anchor="middle" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="25" font-weight="700">GH</text>',
     '<rect x="500" y="0" width="1" height="208" fill="#20263B"/>',
 ])
 if language_total:
