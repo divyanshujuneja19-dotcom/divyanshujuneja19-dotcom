@@ -89,7 +89,7 @@ section = svg[start_at:end_at]
 def replace_text(pattern, value, expected=1):
     import re
     global section
-    section, count = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(2), section, count=expected)
+    section, count = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(3), section, count=expected)
     if count != expected:
         raise RuntimeError(f"Expected {expected} telemetry value(s) for pattern {pattern!r}, found {count}.")
 
@@ -121,7 +121,7 @@ def level(count):
 W, H = 1200, 380
 origin_x, origin_y = 600, 83
 week_vec = (9.5, 1.95)
-day_vec = (-70.0 / 7.0, 14.0 / 7.0)
+day_vec = (-70.0, 14.0)
 parts = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="1200" height="380">',
     '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#05050A"/><stop offset=".52" stop-color="#0F0B1E"/><stop offset="1" stop-color="#190E36"/></linearGradient>',
@@ -145,9 +145,9 @@ for week in range(52):
         y = origin_y + week * week_vec[1] + dow * day_vec[1]
         # Top-face parallelogram.
         p1 = (x, y)
-        p2 = (x + 8.5, y + 1.75)
-        p3 = (x - 8.9, y + 3.55)
-        p4 = (x - 0.4, y + 5.3)
+        p2 = (x + week_vec[0], y + week_vec[1])
+        p3 = (x + day_vec[0], y + day_vec[1])
+        p4 = (x + week_vec[0] + day_vec[0], y + week_vec[1] + day_vec[1])
         color = palette[lvl]
         title = escape(f"{day.isoformat()}: {count} contributions")
         if lvl:
