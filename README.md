@@ -140,7 +140,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/05-GITHUB_ACTIVITY-0891B2?style=flat-square" alt="05 GitHub activity"/>
+## <img src="https://img.shields.io/badge/05-LEETCODE_ACTIVITY-0891B2?style=flat-square" alt="05 LeetCode activity"/>
 
 <div align="center">
 
@@ -153,7 +153,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <br/>
 
-<img src="https://gitshine.com/graph?username=divyanshujuneja19-dotcom&bg_color=0B1020&color=C4B5FD&line=8B5CF6&point=F472B6&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph"/>
+<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/main/leetcode-heatmap.svg" width="100%" alt="LeetCode activity heatmap for MR-JUNEJA"/>
 
 </div>
 
