@@ -39,6 +39,7 @@ I'm a developer who enjoys turning ideas into practical digital experiences. I e
 ## <img src="https://img.shields.io/badge/02-FEATURED_WORK-0891B2?style=flat-square" alt="02 Featured work"/>
 
 <table>
+<tr>
 <td width="50%" valign="top">
 
 ### 🏡 TrustNest
@@ -58,7 +59,25 @@ An India-focused property marketplace concept for buyers, tenants, owners, and a
 <sub>Demo note: this is the deployed frontend; backend/API migration is still underway.</sub>
 
 </td>
+<td width="50%" valign="top">
 
+### ☁️ Cloud Engineering Lab
+**Cloud deployment · Backend architecture**
+
+Hands-on exploration of modern cloud deployment while migrating TrustNest from a traditional Node.js/SQLite setup toward Cloudflare's edge platform.
+
+- Cloudflare Workers for server-side application hosting
+- D1 for managed SQL data storage
+- R2 for object and media storage
+- Environment configuration and deployment workflows
+
+**Focus:** Cloudflare Workers · D1 · R2 · TypeScript
+
+[![Migration work](https://img.shields.io/badge/Explore_Migration-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom/TrustNest/tree/cloudflare-backend-migration)
+
+<sub>Learning and implementation work in progress; not presented as a completed production backend.</sub>
+
+</td>
 </tr>
 <tr>
 <td width="50%" valign="top">
@@ -90,6 +109,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 [![Browse repositories](https://img.shields.io/badge/Browse_All_Repositories-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom?tab=repositories)
 
 </td>
+</tr>
 </table>
 
 ## <img src="https://img.shields.io/badge/03-TECH_STACK-0891B2?style=flat-square" alt="03 Tech stack"/>
