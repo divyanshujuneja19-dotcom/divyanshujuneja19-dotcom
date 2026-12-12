@@ -144,16 +144,16 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0D1117&title_color=22D3EE&icon_color=06B6D4&text_color=C9D1D9&rank_icon=github" width="49%" alt="GitHub profile statistics"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=C9D1D9" width="49%" alt="Most used programming languages"/>
+<img src="https://gitshine.com/api?username=divyanshujuneja19-dotcom&show_icons=true&hide_border=true&bg_color=0B1020&title_color=C4B5FD&icon_color=A78BFA&text_color=E2E8F0&rank_icon=github" width="49%" alt="GitHub profile statistics"/>
+<img src="https://gitshine.com/api/top-langs/?username=divyanshujuneja19-dotcom&layout=compact&hide_border=true&bg_color=0B1020&title_color=C4B5FD&text_color=E2E8F0" width="49%" alt="Most used programming languages"/>
 
 <br/>
 
-<img src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0D1117&ring=22D3EE&fire=06B6D4&currStreakLabel=22D3EE&sideLabels=C9D1D9&dates=8B949E" width="70%" alt="GitHub contribution streak"/>
+<img src="https://streak-stats.demolab.com?user=divyanshujuneja19-dotcom&hide_border=true&background=0B1020&border=1E293B&stroke=8B5CF6&ring=8B5CF6&fire=F472B6&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=C4B5FD&sideLabels=CBD5E1&dates=94A3B8" width="70%" alt="GitHub contribution streak"/>
 
 <br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=divyanshujuneja19-dotcom&bg_color=0D1117&color=22D3EE&line=06B6D4&point=67E8F9&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph"/>
+<img src="https://gitshine.com/graph?username=divyanshujuneja19-dotcom&bg_color=0B1020&color=C4B5FD&line=8B5CF6&point=F472B6&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph"/>
 
 </div>
 
