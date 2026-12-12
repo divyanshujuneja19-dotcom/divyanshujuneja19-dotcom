@@ -152,6 +152,38 @@ parts.extend([
     '</g></svg>'
 ])
 Path("leetcode-heatmap.svg").write_text("\n".join(parts), encoding="utf-8")
+
+# Also publish a map-only SVG for use wherever a contribution graph is shown.
+MAP_W, MAP_H = 1100, 190
+map_cell, map_gap = 13, 4
+map_step = map_cell + map_gap
+map_left, map_top = 18, 35
+map_parts = [
+    f'<svg xmlns="http://www.w3.org/2000/svg" width="{MAP_W}" height="{MAP_H}" viewBox="0 0 {MAP_W} {MAP_H}">',
+    '<rect width="100%" height="100%" rx="10" fill="#0B1020"/>',
+    '<g font-family="Arial, sans-serif" fill="#CBD5E1">',
+    '<text x="18" y="22" font-size="15" font-weight="600">LeetCode activity · Last 52 weeks</text>',
+]
+map_month = None
+for week in range(52):
+    week_start = START + dt.timedelta(days=week * 7)
+    for dow in range(7):
+        date = week_start + dt.timedelta(days=dow)
+        if date <= TODAY and date.month != map_month:
+            map_parts.append(
+                f'<text x="{map_left + week * map_step}" y="31" font-size="10" fill="#94A3B8">{date.strftime("%b")}</text>'
+            )
+            map_month = date.month
+        if date > TODAY:
+            continue
+        count = counts.get(date, 0)
+        x, y = map_left + week * map_step, map_top + dow * map_step
+        map_parts.append(
+            f'<rect x="{x}" y="{y}" width="{map_cell}" height="{map_cell}" rx="3" '
+            f'fill="{colors[level(count)]}"><title>{escape(date.isoformat())}: {count} submission(s)</title></rect>'
+        )
+map_parts.extend(['</g></svg>'])
+Path("leetcode-activity-map.svg").write_text("\n".join(map_parts), encoding="utf-8")
 print(
     f"Generated LeetCode card for {USERNAME}: rank {ranking}, {total_solved} solved "
     f"(Easy {difficulty_counts['Easy']}, Medium {difficulty_counts['Medium']}, "
