@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Sync live GitHub contribution metrics into the profile's SVG assets."""
+"""Refresh live GitHub contribution telemetry and the 3D contribution matrix."""
 import json
 import os
-import re
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "divyanshujuneja19-dotcom")
 TOKEN = os.environ["GITHUB_TOKEN"]
 TODAY = datetime.now(timezone.utc).date()
-START = TODAY - timedelta(days=364)
+START = TODAY - timedelta(days=363)
+STAMP = TODAY.strftime("%d %b %Y").upper()
 
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -41,15 +42,13 @@ request = urllib.request.Request(
         "User-Agent": "github-profile-live-sync",
     },
 )
-with urllib.request.urlopen(request, timeout=30) as response:
+with urllib.request.urlopen(request, timeout=45) as response:
     result = json.load(response)
-
 if result.get("errors"):
     raise RuntimeError("GitHub GraphQL error: " + json.dumps(result["errors"]))
-user = result.get("data", {}).get("user")
+user = (result.get("data") or {}).get("user")
 if not user:
     raise RuntimeError(f"GitHub user {USERNAME!r} was not found.")
-
 calendar = user["contributionsCollection"]["contributionCalendar"]
 days = {
     date.fromisoformat(day["date"]): int(day["contributionCount"])
@@ -57,6 +56,8 @@ days = {
     for day in week["contributionDays"]
 }
 total = int(calendar["totalContributions"])
+
+# Streak is measured from today, or yesterday if today has not had a contribution yet.
 anchor = TODAY if days.get(TODAY, 0) else TODAY - timedelta(days=1)
 current = 0
 cursor = anchor
@@ -64,8 +65,7 @@ while days.get(cursor, 0) > 0:
     current += 1
     cursor -= timedelta(days=1)
 
-longest = 0
-running = 0
+longest = running = 0
 previous = None
 for day in sorted(days):
     if days[day] > 0:
@@ -75,58 +75,122 @@ for day in sorted(days):
         running = 0
     previous = day
 
-stamp = TODAY.strftime("%d %b %Y").upper()
+# Update the telemetry section embedded in the long-form animated profile SVG.
 svg_path = Path("unified_3d_github_profile.svg")
 svg = svg_path.read_text(encoding="utf-8")
+start_marker = "<!-- SECTION 5:"
+end_marker = "<!-- SECTION 6:"
+start_at = svg.find(start_marker)
+end_at = svg.find(end_marker, start_at + 1)
+if start_at < 0 or end_at < 0:
+    raise RuntimeError("Could not locate the GitHub telemetry section in unified profile SVG.")
+section = svg[start_at:end_at]
 
-def replace_once(old, new):
-    global svg
-    count = svg.count(old)
-    if count != 1:
-        raise RuntimeError(f"Expected one SVG marker, found {count}: {old}")
-    svg = svg.replace(old, new, 1)
+def replace_text(pattern, value, expected=1):
+    import re
+    global section
+    section, count = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(2), section, count=expected)
+    if count != expected:
+        raise RuntimeError(f"Expected {expected} telemetry value(s) for pattern {pattern!r}, found {count}.")
 
-replace_once('<text x="172" y="104" text-anchor="middle" class="stat-shadow">31</text>',
-             f'<text x="172" y="104" text-anchor="middle" class="stat-shadow">{total}</text>')
-replace_once('<text x="170" y="100" text-anchor="middle" class="stat-num">31</text>',
-             f'<text x="170" y="100" text-anchor="middle" class="stat-num">{total}</text>')
-replace_once('<text x="170" y="142" text-anchor="middle" class="stat-label">TOTAL CONTRIBUTIONS</text>',
-             '<text x="170" y="142" text-anchor="middle" class="stat-label">CONTRIBUTIONS · LAST 12 MONTHS</text>')
-replace_once('<text x="170" y="168" text-anchor="middle" class="stat-date">Sep 14, 2025 - Present</text>',
-             f'<text x="170" y="168" text-anchor="middle" class="stat-date">AS OF {stamp}</text>')
-replace_once('<text x="2" y="20" text-anchor="middle" class="stat-shadow">2</text>',
-             f'<text x="2" y="20" text-anchor="middle" class="stat-shadow">{current}</text>')
-replace_once('<text x="0" y="16" text-anchor="middle" class="stat-num">2</text>',
-             f'<text x="0" y="16" text-anchor="middle" class="stat-num">{current}</text>')
-replace_once('<text x="190" y="208" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>',
-             f'<text x="190" y="208" text-anchor="middle" class="stat-date">AS OF {stamp}</text>')
-replace_once('<text x="172" y="104" text-anchor="middle" class="stat-shadow">2</text>',
-             f'<text x="172" y="104" text-anchor="middle" class="stat-shadow">{longest}</text>')
-replace_once('<text x="170" y="100" text-anchor="middle" class="stat-num">2</text>',
-             f'<text x="170" y="100" text-anchor="middle" class="stat-num">{longest}</text>')
-replace_once('<text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK</text>',
-             '<text x="170" y="142" text-anchor="middle" class="stat-label">LONGEST STREAK · LAST 12 MONTHS</text>')
-replace_once('<text x="170" y="168" text-anchor="middle" class="stat-date">Dec 9 - Dec 10</text>',
-             f'<text x="170" y="168" text-anchor="middle" class="stat-date">AS OF {stamp}</text>')
-replace_once('<text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED LIVE</text>',
-             f'<text x="1120" y="0" text-anchor="end" class="stat-date">SYNCED {stamp}</text>')
+replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', total)
+replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', total)
+replace_text(r'(<text x="2" y="20" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', current)
+replace_text(r'(<text x="0" y="16" text-anchor="middle" class="stat-num">)(.*?)(</text>)', current)
+replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', longest)
+replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', longest)
+import re
+section, n1 = re.subn(r'(class="stat-date">SYNCED )(.*?)(</text>)', rf'\g<1>{STAMP}\g<3>', section, count=1)
+section, n2 = re.subn(r'(class="stat-date">AS OF )(.*?)(</text>)', rf'\g<1>{STAMP}\g<3>', section)
+if n1 != 1 or n2 < 3:
+    raise RuntimeError(f"Telemetry date fields were not found as expected (synced={n1}, as_of={n2}).")
+svg = svg[:start_at] + section + svg[end_at:]
 svg_path.write_text(svg, encoding="utf-8")
 
-# A compact live card for the Markdown Developer Dashboard.
+# Generate a real 52-week isometric contribution matrix in the same arcade palette.
+# The grid uses the actual daily contribution counts; cubes are taller/brighter on busier days.
+palette = ["#17152B", "#4C1D95", "#0284C7", "#059669", "#22D3EE"]
+positive = sorted(v for d, v in days.items() if START <= d <= TODAY and v > 0)
+
+def level(count):
+    if count <= 0 or not positive:
+        return 0
+    rank = sum(1 for value in positive if value <= count)
+    return min(4, max(1, (rank * 4 + len(positive) - 1) // len(positive)))
+
+W, H = 1200, 380
+origin_x, origin_y = 600, 83
+week_vec = (9.5, 1.95)
+day_vec = (-70.0 / 7.0, 14.0 / 7.0)
+parts = [
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="1200" height="380">',
+    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#05050A"/><stop offset=".52" stop-color="#0F0B1E"/><stop offset="1" stop-color="#190E36"/></linearGradient>',
+    '<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>',
+    '<rect width="1200" height="380" rx="20" fill="url(#bg)"/>',
+    '<rect x="30" y="24" width="1140" height="332" rx="18" fill="#FFFFFF" fill-opacity=".025" stroke="url(#edge)" stroke-opacity=".4"/>',
+    '<circle cx="74" cy="56" r="4" fill="#38BDF8"/>',
+    '<text x="94" y="60" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">CONTRIBUTION MATRIX // LIVE 12-MONTH DATA</text>',
+    f'<text x="1140" y="60" text-anchor="end" fill="#94A3B8" font-family="monospace" font-size="11" letter-spacing="1.2">{total} CONTRIBUTIONS // {STAMP}</text>',
+    '<polygon points="600,83 1094,184 600,285 106,184" fill="#090714" fill-opacity=".82" stroke="#8B5CF6" stroke-opacity=".32" stroke-width="1.2"/>',
+]
+# Grid cells are projected onto the isometric floor. Each active day rises as a small 3D block.
+for week in range(52):
+    for dow in range(7):
+        day = START + timedelta(days=week * 7 + dow)
+        if day > TODAY:
+            continue
+        count = days.get(day, 0)
+        lvl = level(count)
+        x = origin_x + week * week_vec[0] + dow * day_vec[0]
+        y = origin_y + week * week_vec[1] + dow * day_vec[1]
+        # Top-face parallelogram.
+        p1 = (x, y)
+        p2 = (x + 8.5, y + 1.75)
+        p3 = (x - 8.9, y + 3.55)
+        p4 = (x - 0.4, y + 5.3)
+        color = palette[lvl]
+        title = escape(f"{day.isoformat()}: {count} contributions")
+        if lvl:
+            h = 3 + lvl * 3.5
+            # Left and right vertical faces plus the bright top.
+            parts.append(
+                f'<polygon points="{p3[0]:.1f},{p3[1]:.1f} {p4[0]:.1f},{p4[1]:.1f} {p4[0]:.1f},{p4[1]-h:.1f} {p3[0]:.1f},{p3[1]-h:.1f}" fill="{palette[max(1,lvl-1)]}" opacity=".95"/>'
+            )
+            parts.append(
+                f'<polygon points="{p2[0]:.1f},{p2[1]:.1f} {p4[0]:.1f},{p4[1]:.1f} {p4[0]:.1f},{p4[1]-h:.1f} {p2[0]:.1f},{p2[1]-h:.1f}" fill="{palette[lvl]}" opacity=".78"/>'
+            )
+            top_shift = -h
+            top_points = f'{p1[0]:.1f},{p1[1]+top_shift:.1f} {p2[0]:.1f},{p2[1]+top_shift:.1f} {p4[0]:.1f},{p4[1]+top_shift:.1f} {p3[0]:.1f},{p3[1]+top_shift:.1f}'
+            parts.append(f'<polygon points="{top_points}" fill="{palette[lvl]}" stroke="#FFFFFF" stroke-opacity=".12" stroke-width=".45"><title>{title}</title></polygon>')
+        else:
+            points = f'{p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f} {p4[0]:.1f},{p4[1]:.1f} {p3[0]:.1f},{p3[1]:.1f}'
+            parts.append(f'<polygon points="{points}" fill="{color}" stroke="#8B5CF6" stroke-opacity=".10" stroke-width=".35"><title>{title}</title></polygon>')
+
+parts.extend([
+    '<g font-family="monospace" font-size="10" fill="#94A3B8">',
+    '<text x="58" y="336">LESS</text>',
+])
+for i, color in enumerate(palette):
+    parts.append(f'<rect x="{98 + i*18}" y="326" width="13" height="13" rx="3" fill="{color}"/>')
+parts.extend([
+    '<text x="198" y="336">MORE</text>',
+    '<text x="1140" y="336" text-anchor="end">ISOMETRIC 3D // LIVE GITHUB ACTIVITY</text>',
+    '</g></svg>',
+])
+Path("3d_animated_contribution_space_invaders.svg").write_text("\\n".join(parts), encoding="utf-8")
+
+# Also keep a compact machine-readable visual for other README placements.
 dashboard = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="250" viewBox="0 0 1050 250">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090D18"/><stop offset="1" stop-color="#21113F"/></linearGradient>
- <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
-</defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090D18"/><stop offset="1" stop-color="#21113F"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
 <rect x="2" y="2" width="1046" height="246" rx="22" fill="url(#bg)" stroke="url(#edge)" stroke-width="2"/>
 <text x="35" y="42" fill="#67E8F9" font-family="monospace" font-size="14" letter-spacing="3">GITHUB CONTRIBUTION TELEMETRY · LIVE SYNC</text>
 <g font-family="Arial,sans-serif" text-anchor="middle">
- <g transform="translate(180 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#8B5CF6" stroke-opacity=".55"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{total}</text><text x="125" y="93" fill="#C4B5FD" font-size="14" letter-spacing="1.5">CONTRIBUTIONS · 12 MO.</text></g>
- <g transform="translate(465 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#38BDF8" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{current}</text><text x="125" y="93" fill="#7DD3FC" font-size="14" letter-spacing="1.5">CURRENT STREAK</text></g>
- <g transform="translate(750 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#C084FC" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{longest}</text><text x="125" y="93" fill="#D8B4FE" font-size="14" letter-spacing="1.5">LONGEST STREAK</text></g>
+<g transform="translate(180 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#8B5CF6" stroke-opacity=".55"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{total}</text><text x="125" y="93" fill="#C4B5FD" font-size="14">CONTRIBUTIONS · 12 MO.</text></g>
+<g transform="translate(465 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#38BDF8" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{current}</text><text x="125" y="93" fill="#7DD3FC" font-size="14">CURRENT STREAK</text></g>
+<g transform="translate(750 78)"><rect width="250" height="125" rx="16" fill="#FFFFFF" fill-opacity=".06" stroke="#C084FC" stroke-opacity=".65"/><text x="125" y="62" fill="#FFFFFF" font-size="43" font-weight="700">{longest}</text><text x="125" y="93" fill="#D8B4FE" font-size="14">LONGEST STREAK</text></g>
 </g>
-<text x="1015" y="230" text-anchor="end" fill="#94A3B8" font-family="monospace" font-size="11">UPDATED {stamp} · SOURCE: GITHUB CONTRIBUTION CALENDAR</text>
+<text x="1015" y="230" text-anchor="end" fill="#94A3B8" font-family="monospace" font-size="11">UPDATED {STAMP} · SOURCE: GITHUB CONTRIBUTION CALENDAR</text>
 </svg>
 """
 Path("github-live-stats.svg").write_text(dashboard, encoding="utf-8")
-print(f"Synced {USERNAME}: {total} contributions, current streak {current}, longest streak {longest} ({stamp}).")
+print(f"Synced {USERNAME}: {total} contributions, current streak {current}, longest streak {longest} ({STAMP}).")
