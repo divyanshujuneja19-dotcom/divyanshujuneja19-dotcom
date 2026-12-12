@@ -39,7 +39,6 @@ I'm a developer who enjoys turning ideas into practical digital experiences. I e
 ## <img src="https://img.shields.io/badge/02-FEATURED_WORK-0891B2?style=flat-square" alt="02 Featured work"/>
 
 <table>
-<tr>
 <td width="50%" valign="top">
 
 ### 🏡 TrustNest
@@ -59,20 +58,7 @@ An India-focused property marketplace concept for buyers, tenants, owners, and a
 <sub>Demo note: this is the deployed frontend; backend/API migration is still underway.</sub>
 
 </td>
-<td width="50%" valign="top">
 
-### 🌈 Rang Travels
-**Travel · Web experience**
-
-A travel-focused project exploring a colourful brand identity and engaging promotional presentation.
-
-- Travel brand and visual storytelling
-- Promotional design and motion-led creative work
-- Project source and assets on GitHub
-
-[![Repository](https://img.shields.io/badge/Explore_Project-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom/rang-travel)
-
-</td>
 </tr>
 <tr>
 <td width="50%" valign="top">
@@ -104,7 +90,6 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 [![Browse repositories](https://img.shields.io/badge/Browse_All_Repositories-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom?tab=repositories)
 
 </td>
-</tr>
 </table>
 
 ## <img src="https://img.shields.io/badge/03-TECH_STACK-0891B2?style=flat-square" alt="03 Tech stack"/>
