@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a LeetCode-style 52-week activity heatmap from public calendar data."""
+"""Generate a compact LeetCode profile card with live stats and a 52-week heatmap."""
 import datetime as dt
 import json
 import os
@@ -10,17 +10,17 @@ from xml.sax.saxutils import escape
 USERNAME = os.getenv("LEETCODE_USERNAME", "MR-JUNEJA")
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 WINDOW_START = TODAY - dt.timedelta(days=363)
-# Keep exactly 52 Sunday-to-Saturday columns, like LeetCode's contribution calendar.
 START = WINDOW_START - dt.timedelta(days=(WINDOW_START.weekday() + 1) % 7)
-END = START + dt.timedelta(days=363)
 YEARS = range(START.year, TODAY.year + 1)
 
 QUERY = """
-query userCalendar($username: String!, $year: Int!) {
+query userCard($username: String!, $year: Int!) {
   matchedUser(username: $username) {
-    userCalendar(year: $year) {
-      submissionCalendar
+    profile { ranking }
+    submitStatsGlobal {
+      acSubmissionNum { difficulty count submissions }
     }
+    userCalendar(year: $year) { submissionCalendar }
   }
 }
 """
@@ -36,7 +36,7 @@ def fetch_year(year):
         headers={
             "Content-Type": "application/json",
             "Referer": f"https://leetcode.com/{USERNAME}/",
-            "User-Agent": "Mozilla/5.0 (compatible; LeetCodeHeatmap/2.0)"
+            "User-Agent": "Mozilla/5.0 (compatible; LeetCodeProfileCard/3.0)"
         },
         method="POST",
     )
@@ -50,11 +50,22 @@ def fetch_year(year):
     calendar = (user.get("userCalendar") or {}).get("submissionCalendar") or "{}"
     if isinstance(calendar, str):
         calendar = json.loads(calendar)
-    return {int(k): int(v) for k, v in calendar.items()}
+    return user, {int(k): int(v) for k, v in calendar.items()}
 
 activity = {}
+user_stats = None
 for year in YEARS:
-    activity.update(fetch_year(year))
+    user, year_activity = fetch_year(year)
+    user_stats = user
+    activity.update(year_activity)
+
+profile = user_stats.get("profile") or {}
+ranking = profile.get("ranking") or 0
+difficulty_counts = {"Easy": 0, "Medium": 0, "Hard": 0}
+for item in (user_stats.get("submitStatsGlobal") or {}).get("acSubmissionNum") or []:
+    if item.get("difficulty") in difficulty_counts:
+        difficulty_counts[item["difficulty"]] = int(item.get("count") or 0)
+total_solved = sum(difficulty_counts.values())
 
 counts = {}
 for timestamp, count in activity.items():
@@ -62,13 +73,10 @@ for timestamp, count in activity.items():
     if START <= day <= TODAY:
         counts[day] = count
 
-# Use LeetCode-like intensity bands based on the observed positive daily counts.
 positive = sorted(v for v in counts.values() if v > 0)
 def level(count):
     if count <= 0 or not positive:
         return 0
-    if len(positive) < 4:
-        return min(4, 1 + positive.index(count))
     rank = sum(1 for value in positive if value <= count)
     return min(4, max(1, (rank * 4 + len(positive) - 1) // len(positive)))
 
@@ -84,67 +92,69 @@ while day >= TODAY - dt.timedelta(days=364):
         streak = 0
     day -= dt.timedelta(days=1)
 
-# LeetCode-style dark calendar, with month labels and weekday guides.
-colors = ["#3a3a3a", "#0e4429", "#006d32", "#26a641", "#39d353"]
-cell, gap = 14, 4
-step = cell + gap
-left, top = 62, 105
-weeks, rows = 52, 7
-grid_width = weeks * step - gap
-width, height = 1100, 265
+# Card proportions and palette closely follow the reference LeetCode stats card.
+W, H = 600, 390
 parts = [
-    f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
-    '<rect width="100%" height="100%" rx="12" fill="#1f1f1f"/>',
-    '<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" fill="#bdbdbd">',
-    f'<text x="18" y="29" font-size="25" font-weight="700" fill="#f5f5f5">{total_submissions}</text>',
-    '<text x="105" y="29" font-size="20">submissions in the past one year</text>',
-    f'<text x="18" y="65" font-size="16">Total active days: <tspan fill="#f5f5f5" font-weight="600">{active_days}</tspan></text>',
-    f'<text x="205" y="65" font-size="16">Longest streak (past year): <tspan fill="#f5f5f5" font-weight="600">{max_streak}</tspan></text>',
+    f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+    '<rect x="1" y="1" width="598" height="388" rx="7" fill="#101010" stroke="#454545"/>',
+    '<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace" fill="#e8e8e8">',
+    # Simple LeetCode-inspired mark.
+    '<path d="M31 29 L18 43 L31 57 L42 51 L29 44 L40 34" fill="none" stroke="#f5f5f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path d="M31 29 L40 34" fill="none" stroke="#f7a928" stroke-width="4" stroke-linecap="round"/>',
+    f'<text x="68" y="51" font-size="27" font-weight="700">{escape(USERNAME)}</text>',
+    f'<text x="565" y="49" text-anchor="end" font-size="22" font-weight="700">#{ranking:,}</text>',
 ]
-# Month labels sit above the first week that contains each month.
-last_month = None
-for week in range(weeks):
-    week_start = START + dt.timedelta(days=week * 7)
-    for offset in range(7):
-        date = week_start + dt.timedelta(days=offset)
-        if date > TODAY:
-            continue
-        if date.month != last_month:
-            x = left + week * step
-            parts.append(f'<text x="{x}" y="91" font-size="14">{date.strftime("%b")}</text>')
-            last_month = date.month
-
-weekday_labels = {1: "Mon", 3: "Wed", 5: "Fri"}
-for row, label in weekday_labels.items():
-    y = top + row * step + 11
-    parts.append(f'<text x="16" y="{y}" font-size="11" fill="#8b8b8b">{label}</text>')
-
-for week in range(weeks):
-    for dow in range(rows):
+# Total solved circular badge.
+parts += [
+    '<circle cx="91" cy="158" r="49" fill="none" stroke="#414141" stroke-width="7"/>',
+    '<path d="M91 109 A49 49 0 0 1 99 110" fill="none" stroke="#f7a928" stroke-width="7" stroke-linecap="round"/>',
+    f'<text x="91" y="169" text-anchor="middle" font-size="35" font-weight="700">{total_solved}</text>',
+]
+bar_x, bar_w = 230, 335
+for index, (difficulty, color, denominator) in enumerate([
+    ("Easy", "#70b85a", 979),
+    ("Medium", "#f0b34d", 2160),
+    ("Hard", "#e45c62", 999),
+]):
+    y = 116 + index * 57
+    value = difficulty_counts[difficulty]
+    fraction = min(1, value / denominator)
+    parts.extend([
+        f'<text x="{bar_x}" y="{y}" font-size="22" font-weight="700">{difficulty}</text>',
+        f'<text x="{bar_x + bar_w}" y="{y}" text-anchor="end" font-size="21" font-weight="700">{value} / {denominator}</text>',
+        f'<rect x="{bar_x}" y="{y + 9}" width="{bar_w}" height="6" rx="3" fill="#414141"/>',
+        f'<rect x="{bar_x}" y="{y + 9}" width="{bar_w * fraction:.1f}" height="6" rx="3" fill="{color}"/>',
+    ])
+parts += [
+    '<path d="M12 238 H588" stroke="#3e3e3e" stroke-width="1"/>',
+    '<text x="22" y="263" font-size="19">Heatmap (Last 52 Weeks)</text>',
+]
+# Calendar grid: 52 columns x 7 rows, with a 2px gap.
+cell, gap = 9, 2
+step = cell + gap
+left, top = 22, 278
+colors = ["#171d19", "#0e4429", "#006d32", "#26a641", "#39d353"]
+for week in range(52):
+    for dow in range(7):
         day = START + dt.timedelta(days=week * 7 + dow)
         if day > TODAY:
             continue
         count = counts.get(day, 0)
-        x = left + week * step
-        y = top + dow * step
+        x, y = left + week * step, top + dow * step
         title = f"{day.isoformat()}: {count} submission(s)"
         parts.append(
-            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" '
+            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1.5" '
             f'fill="{colors[level(count)]}"><title>{escape(title)}</title></rect>'
         )
-
 parts.extend([
-    f'<text x="{left}" y="245" font-size="12" fill="#a0a0a0">{START.isoformat()}</text>',
-    f'<text x="{left + grid_width}" y="245" text-anchor="end" font-size="12" fill="#a0a0a0">{TODAY.isoformat()}</text>',
-    '<text x="900" y="245" font-size="11" fill="#a0a0a0">Less</text>',
+    f'<text x="{left}" y="375" font-size="10">{START.isoformat()}</text>',
+    f'<text x="578" y="375" text-anchor="end" font-size="10">{TODAY.isoformat()}</text>',
+    '</g></svg>'
 ])
-for index, color in enumerate(colors):
-    parts.append(f'<rect x="{934 + index * 19}" y="232" width="13" height="13" rx="3" fill="{color}"/>')
-parts.append('<text x="1036" y="245" font-size="11" fill="#a0a0a0">More</text>')
-parts.append('</g></svg>')
-
 Path("leetcode-heatmap.svg").write_text("\n".join(parts), encoding="utf-8")
 print(
-    f"Generated heatmap for {USERNAME}: {total_submissions} submissions, "
+    f"Generated LeetCode card for {USERNAME}: rank {ranking}, {total_solved} solved "
+    f"(Easy {difficulty_counts['Easy']}, Medium {difficulty_counts['Medium']}, "
+    f"Hard {difficulty_counts['Hard']}), {total_submissions} submissions, "
     f"{active_days} active days, max streak {max_streak}."
 )
