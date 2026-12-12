@@ -298,7 +298,7 @@ parts.extend([
     f'<text x="1020" y="493" text-anchor="end" fill="#64748B" font-family="monospace" font-size="10">AUTO-UPDATED EVERY 30 MIN · {STAMP}</text>',
     '</svg>',
 ])
-Path("github-live-stats.svg").write_text("\n".join(parts), encoding="utf-8")
+Path("classic-github-stats.svg").write_text("\n".join(parts), encoding="utf-8")
 print(f"Synced {USERNAME}: {total} contributions, {year_commits} commits, {pr_total} PRs, {stars} stars, {public_repos} public repos; streak {current}/{longest}.")
 
 
