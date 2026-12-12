@@ -86,19 +86,22 @@ if start_at < 0 or end_at < 0:
     raise RuntimeError("Could not locate the GitHub telemetry section in unified profile SVG.")
 section = svg[start_at:end_at]
 
-def replace_text(pattern, value, expected=1):
+def replace_text(pattern, value, occurrence=0):
     import re
     global section
-    section, count = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(3), section, count=expected)
-    if count != expected:
-        raise RuntimeError(f"Expected {expected} telemetry value(s) for pattern {pattern!r}, found {count}.")
+    matches = list(re.finditer(pattern, section))
+    if occurrence >= len(matches):
+        raise RuntimeError(f"Expected telemetry occurrence {occurrence} for {pattern!r}; found {len(matches)}.")
+    match = matches[occurrence]
+    replacement = match.group(1) + str(value) + match.group(3)
+    section = section[:match.start()] + replacement + section[match.end():]
 
-replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', total)
-replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', total)
+replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', total, 0)
+replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', total, 0)
 replace_text(r'(<text x="2" y="20" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', current)
 replace_text(r'(<text x="0" y="16" text-anchor="middle" class="stat-num">)(.*?)(</text>)', current)
-replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', longest)
-replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', longest)
+replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', longest, 1)
+replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', longest, 1)
 import re
 section, n1 = re.subn(r'(class="stat-date">SYNCED )(.*?)(</text>)', rf'\g<1>{STAMP}\g<3>', section, count=1)
 section, n2 = re.subn(r'(class="stat-date">AS OF )(.*?)(</text>)', rf'\g<1>{STAMP}\g<3>', section)
