@@ -243,6 +243,7 @@ parts.extend([
 ])
 Path("3d_animated_contribution_space_invaders.svg").write_text("\\n".join(parts), encoding="utf-8")
 
+# Avatar image bytes are embedded in the SVG so GitHub can render the profile photo reliably.
 # Generate the classic dark GitHub stats card, with live repository and language metrics.
 LANG_COLORS = ["#388BFD", "#F1E05A", "#563D7C", "#3572A5", "#E34C26", "#F34B7D"]
 W, H = 1050, 500
