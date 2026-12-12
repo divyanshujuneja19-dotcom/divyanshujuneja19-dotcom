@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: leetcode-profile-card
+  cancel-in-progress: false
+
 jobs:
   update-heatmap:
     runs-on: ubuntu-latest
@@ -35,5 +39,6 @@ jobs:
             echo "Heatmap unchanged."
           else
             git commit -m "Update LeetCode activity heatmap"
+            git pull --rebase origin main
             git push
           fi
