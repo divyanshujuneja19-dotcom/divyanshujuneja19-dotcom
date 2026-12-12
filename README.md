@@ -133,10 +133,10 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 <div align="center">
 
 <a href="https://leetcode.com/u/MR-JUNEJA/">
-  <img src="./leetcode-heatmap.svg" width="100%" alt="LeetCode daily submission activity heatmap generated from the public LeetCode calendar"/>
+  <img src="./leetcode-heatmap.svg" width="600" alt="LeetCode profile card with ranking, solved counts by difficulty, and 52-week submission heatmap"/>
 </a>
 
-<sub>Automatically refreshed daily by GitHub Actions using the public LeetCode submission calendar.</sub>
+<sub>Live LeetCode profile statistics and submission activity, refreshed daily by GitHub Actions.</sub>
 
 </div>
 
