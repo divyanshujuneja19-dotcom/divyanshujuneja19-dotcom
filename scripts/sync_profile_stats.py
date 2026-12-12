@@ -14,7 +14,7 @@ START = TODAY - timedelta(days=363)
 STAMP = TODAY.strftime("%d %b %Y").upper()
 
 QUERY = """
-query($login: String!, $from: DateTime!, $to: DateTime!) {
+query($login: String!, $from: DateTime!, $to: DateTime!, $yearFrom: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
@@ -24,15 +24,14 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
       totalPullRequestContributions
       totalPullRequestReviewContributions
       totalIssueContributions
-      totalCommitContributions
-      yearToDate: contributionsCollection(from: $yearFrom, to: $to) {
-        totalCommitContributions
-      }
       totalRepositoriesWithContributedPullRequests
       totalRepositoriesWithContributedPullRequestReviews
     }
+    yearToDate: contributionsCollection(from: $yearFrom, to: $to) {
+      totalCommitContributions
+    }
   }
-}
+} 
 """
 payload = {
     "query": QUERY,
