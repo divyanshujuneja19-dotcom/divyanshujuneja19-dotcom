@@ -140,21 +140,25 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/05-LEETCODE_ACTIVITY-0891B2?style=flat-square" alt="05 LeetCode activity"/>
+## <img src="https://img.shields.io/badge/05-GITHUB_STATS-0891B2?style=flat-square" alt="05 GitHub stats"/>
 
 <div align="center">
 
-<img src="./github-live-stats.svg" width="100%" alt="Live GitHub contributions, current streak, and longest streak, refreshed every 30 minutes by GitHub Actions"/>
+<img src="./github-live-stats.svg" width="100%" alt="Classic dark GitHub stats dashboard showing stars, year-to-date commits, pull requests, issues, public repositories, language breakdown, total contributions, current streak and longest streak. Updated every 30 minutes."/>
 
-<br/>
+</div>
+
+<sub>Live stats are generated from the GitHub API by this repository's GitHub Actions workflow every 30 minutes. Contribution eligibility and GitHub's own processing delays can affect when new activity appears.</sub>
+
+## <img src="https://img.shields.io/badge/06-LEETCODE_ACTIVITY-0891B2?style=flat-square" alt="06 LeetCode activity"/>
+
+<div align="center">
 
 <img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/main/leetcode-activity-map.svg" width="100%" alt="LeetCode activity heatmap for MR-JUNEJA"/>
 
 </div>
 
-<sub>GitHub contribution totals and streak graphics are generated in this repository by GitHub Actions every 30 minutes. GitHub may take additional time to reflect newly recorded activity.</sub>
-
-## <img src="https://img.shields.io/badge/06-OPEN_SOURCE-0891B2?style=flat-square" alt="06 Open source contributions"/>
+## <img src="https://img.shields.io/badge/07-OPEN_SOURCE-0891B2?style=flat-square" alt="07 Open source contributions"/>
 
 <div align="center">
 
@@ -164,7 +168,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/06-CONTRIBUTION_ART-0891B2?style=flat-square" alt="06 Contribution art"/>
+## <img src="https://img.shields.io/badge/08-CONTRIBUTION_ART-0891B2?style=flat-square" alt="08 Contribution art"/>
 
 <div align="center">
 
@@ -174,7 +178,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/08-CURRENT_GOALS-0891B2?style=flat-square" alt="08 Current goals"/>
+## <img src="https://img.shields.io/badge/09-CURRENT_GOALS-0891B2?style=flat-square" alt="09 Current goals"/>
 
 - [ ] Keep improving TrustNest and complete its backend migration
 - [ ] Develop and document study/productivity experiments
