@@ -128,7 +128,17 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 **Currently exploring:** Cloudflare Workers, D1, R2, deployment workflows, and scalable application architecture.
 
-## <img src="https://img.shields.io/badge/04-LEETCODE-0891B2?style=flat-square" alt="04 LeetCode"/>
+## <img src="https://img.shields.io/badge/04-AI_LEARNING_MAP-8B5CF6?style=flat-square" alt="04 AI Learning Map"/>
+
+<div align="center">
+
+<img src="./ai-learning-map.svg?v=1" width="100%" alt="Animated AI learning roadmap covering programming foundations, data and databases, full-stack engineering, machine learning, deep learning, and generative AI"/>
+
+<sub>My learning roadmap — from strong computer science fundamentals to practical AI-powered applications. Advanced topics are exploration goals, not claims of expertise.</sub>
+
+</div>
+
+## <img src="https://img.shields.io/badge/05-LEETCODE-0891B2?style=flat-square" alt="05 LeetCode"/>
 
 <div align="center">
 
