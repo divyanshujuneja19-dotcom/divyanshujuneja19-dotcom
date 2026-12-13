@@ -4,14 +4,14 @@
 <path d="M31 29 L18 43 L31 57 L42 51 L29 44 L40 34" fill="none" stroke="#f5f5f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M31 29 L40 34" fill="none" stroke="#f7a928" stroke-width="4" stroke-linecap="round"/>
 <text x="68" y="51" font-size="27" font-weight="700">MR-JUNEJA</text>
-<text x="565" y="49" text-anchor="end" font-size="22" font-weight="700">#1,818,220</text>
+<text x="565" y="49" text-anchor="end" font-size="22" font-weight="700">#1,804,567</text>
 <circle cx="91" cy="158" r="49" fill="none" stroke="#414141" stroke-width="7"/>
 <path d="M91 109 A49 49 0 0 1 99 110" fill="none" stroke="#f7a928" stroke-width="7" stroke-linecap="round"/>
-<text x="91" y="169" text-anchor="middle" font-size="35" font-weight="700">96</text>
+<text x="91" y="169" text-anchor="middle" font-size="35" font-weight="700">97</text>
 <text x="230" y="116" font-size="22" font-weight="700">Easy</text>
-<text x="565" y="116" text-anchor="end" font-size="21" font-weight="700">28 / 979</text>
+<text x="565" y="116" text-anchor="end" font-size="21" font-weight="700">29 / 979</text>
 <rect x="230" y="125" width="335" height="6" rx="3" fill="#414141"/>
-<rect x="230" y="125" width="9.6" height="6" rx="3" fill="#70b85a"/>
+<rect x="230" y="125" width="9.9" height="6" rx="3" fill="#70b85a"/>
 <text x="230" y="173" font-size="22" font-weight="700">Medium</text>
 <text x="565" y="173" text-anchor="end" font-size="21" font-weight="700">52 / 2160</text>
 <rect x="230" y="182" width="335" height="6" rx="3" fill="#414141"/>
@@ -363,7 +363,7 @@
 <rect x="550" y="300" width="9" height="9" rx="1.5" fill="#39d353"><title>2026-11-17: 12 submission(s)</title></rect>
 <rect x="550" y="311" width="9" height="9" rx="1.5" fill="#26a641"><title>2026-11-18: 4 submission(s)</title></rect>
 <rect x="550" y="322" width="9" height="9" rx="1.5" fill="#171d19"><title>2026-11-19: 0 submission(s)</title></rect>
-<rect x="550" y="333" width="9" height="9" rx="1.5" fill="#006d32"><title>2026-11-20: 2 submission(s)</title></rect>
+<rect x="550" y="333" width="9" height="9" rx="1.5" fill="#26a641"><title>2026-11-20: 2 submission(s)</title></rect>
 <rect x="550" y="344" width="9" height="9" rx="1.5" fill="#26a641"><title>2026-11-21: 3 submission(s)</title></rect>
 <rect x="561" y="278" width="9" height="9" rx="1.5" fill="#171d19"><title>2026-11-22: 0 submission(s)</title></rect>
 <rect x="561" y="289" width="9" height="9" rx="1.5" fill="#171d19"><title>2026-11-23: 0 submission(s)</title></rect>
@@ -387,5 +387,5 @@
 <rect x="583" y="333" width="9" height="9" rx="1.5" fill="#26a641"><title>2026-12-11: 3 submission(s)</title></rect>
 <rect x="583" y="344" width="9" height="9" rx="1.5" fill="#006d32"><title>2026-12-12: 1 submission(s)</title></rect>
 <text x="22" y="375" font-size="10">2025-12-14</text>
-<text x="578" y="375" text-anchor="end" font-size="10">2026-12-12</text>
+<text x="578" y="375" text-anchor="end" font-size="10">2026-12-13</text>
 </g></svg>
