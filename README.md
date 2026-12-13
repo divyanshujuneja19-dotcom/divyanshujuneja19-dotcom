@@ -150,7 +150,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/05-GITHUB_STATS-0891B2?style=flat-square" alt="05 GitHub stats"/>
+## <img src="https://img.shields.io/badge/06-GITHUB_STATS-0891B2?style=flat-square" alt="06 GitHub stats"/>
 
 <div align="center">
 
@@ -160,7 +160,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <sub>Live stats are generated from the GitHub API by this repository's GitHub Actions workflow every 30 minutes. Contribution eligibility and GitHub's own processing delays can affect when new activity appears.</sub>
 
-## <img src="https://img.shields.io/badge/06-LEETCODE_ACTIVITY-0891B2?style=flat-square" alt="06 LeetCode activity"/>
+## <img src="https://img.shields.io/badge/07-LEETCODE_ACTIVITY-0891B2?style=flat-square" alt="07 LeetCode activity"/>
 
 <div align="center">
 
@@ -168,7 +168,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/07-OPEN_SOURCE-0891B2?style=flat-square" alt="07 Open source contributions"/>
+## <img src="https://img.shields.io/badge/08-OPEN_SOURCE-0891B2?style=flat-square" alt="08 Open source contributions"/>
 
 <div align="center">
 
@@ -178,7 +178,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/08-CONTRIBUTION_ART-0891B2?style=flat-square" alt="08 Contribution art"/>
+## <img src="https://img.shields.io/badge/09-CONTRIBUTION_ART-0891B2?style=flat-square" alt="09 Contribution art"/>
 
 <div align="center">
 
@@ -188,7 +188,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/09-CURRENT_GOALS-0891B2?style=flat-square" alt="09 Current goals"/>
+## <img src="https://img.shields.io/badge/10-CURRENT_GOALS-0891B2?style=flat-square" alt="10 Current goals"/>
 
 - [ ] Keep improving TrustNest and complete its backend migration
 - [ ] Develop and document study/productivity experiments
