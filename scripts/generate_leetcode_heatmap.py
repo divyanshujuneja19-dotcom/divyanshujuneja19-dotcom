@@ -253,8 +253,7 @@ print(
 )
 
 
-# Render the 3D telemetry card as an animated GIF. GitHub README images
-# reliably animate GIFs; CSS animations inside SVGs are not consistently played.
+# Render a genuinely dimensional voxel-style telemetry card as an animated GIF.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math
 
@@ -262,127 +261,148 @@ GW, GH, FRAME_COUNT = 1000, 650, 24
 try:
     FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    f_title = ImageFont.truetype(BOLD, 27)
     f_head = ImageFont.truetype(BOLD, 18)
-    f_body = ImageFont.truetype(FONT, 13)
     f_small = ImageFont.truetype(FONT, 10)
+    f_num = ImageFont.truetype(BOLD, 38)
 except OSError:
-    f_title = f_head = f_body = f_small = ImageFont.load_default()
+    f_head = f_small = f_num = ImageFont.load_default()
 
-# Background gradient and faint technical grid.
+# Deep navy environment with radial cyan/violet illumination.
 background = Image.new("RGB", (GW, GH))
-px = background.load()
+bp = background.load()
 for yy in range(GH):
     for xx in range(GW):
-        glow = max(0, 1-math.sqrt(((xx-180)/600)**2+((yy-160)/430)**2))
-        px[xx, yy] = (int(7+11*glow), int(10+14*glow), int(19+24*glow))
-frames = []
-heat_colors = [(18, 29, 29), (10, 83, 59), (9, 135, 75), (24, 190, 91), (54, 236, 119)]
+        c = max(0, 1-math.sqrt(((xx-190)/620)**2+((yy-180)/450)**2))
+        v = max(0, 1-math.sqrt(((xx-870)/390)**2+((yy-80)/360)**2))
+        bp[xx,yy] = (int(5+10*c+8*v), int(8+15*c+4*v), int(18+32*c+24*v))
 
+def shade(rgb, factor):
+    return tuple(max(0,min(255,int(ch*factor))) for ch in rgb)
+
+frames=[]
+heat_colors=[(23,40,48),(9,105,73),(8,151,84),(26,205,105),(105,255,170)]
 for frame in range(FRAME_COUNT):
-    phase = 2*math.pi*frame/FRAME_COUNT
-    im = background.copy().convert("RGBA")
-    d = ImageDraw.Draw(im, "RGBA")
+    phase=2*math.pi*frame/FRAME_COUNT
+    im=background.copy().convert("RGBA")
+    d=ImageDraw.Draw(im,"RGBA")
 
-    # Subtle perspective grid and floating ambient particles.
-    for x in range(25, GW, 34):
-        d.line((x, 0, x, GH), fill=(130, 160, 210, 9), width=1)
-    for y in range(20, GH, 34):
-        d.line((0, y, GW, y), fill=(130, 160, 210, 9), width=1)
-    for i in range(34):
-        sx, sy = (i*173+51) % GW, (i*97+27) % GH
-        d.ellipse((sx, sy, sx+2, sy+2), fill=(150, 220, 255, 35))
+    # Ambient perspective grid and floating particles.
+    for x in range(25,GW,38): d.line((x,0,x,GH),fill=(110,160,225,10),width=1)
+    for y in range(20,GH,38): d.line((0,y,GW,y),fill=(110,160,225,10),width=1)
+    for i in range(40):
+        x=(i*179+61)%GW; y=(i*97+29)%GH
+        d.ellipse((x,y,x+2,y+2),fill=(155,220,255,38))
 
-    # Main glass enclosure with soft neon edge lighting.
-    d.rounded_rectangle((18, 14, 982, 635), radius=26, fill=(10, 14, 25, 245),
-                        outline=(65, 90, 125, 180), width=2)
-    d.rounded_rectangle((22, 18, 978, 631), radius=23, outline=(104, 82, 170, 70), width=1)
+    # Extruded enclosure: offset dark body, front glass face, bevel highlights.
+    d.rounded_rectangle((27,25,984,638),radius=28,fill=(2,4,12,255),outline=(64,90,139,170),width=3)
+    d.rounded_rectangle((20,17,977,630),radius=27,fill=(10,15,29,248),outline=(89,120,173,210),width=2)
+    d.rounded_rectangle((25,22,972,625),radius=23,outline=(108,87,190,95),width=1)
+    d.line((48,27,330,27),fill=(94,255,235,145),width=2)
+    d.line((675,620,948,620),fill=(177,119,255,130),width=2)
 
-    # Brand row.
-    d.rounded_rectangle((43, 39, 79, 75), radius=11, fill=(27, 25, 14, 255),
-                        outline=(255, 188, 55, 220), width=1)
-    d.text((61, 57), "L", font=f_head, anchor="mm", fill=(255, 193, 61, 255))
-    d.text((94, 43), USERNAME, font=f_head, fill=(242, 246, 255, 255))
-    d.rounded_rectangle((224, 45, 292, 68), radius=11, fill=(10, 48, 37, 255),
-                        outline=(43, 192, 120, 170), width=1)
-    d.ellipse((235, 53, 243, 61), fill=(59, 232, 139, 255))
-    d.text((250, 50), "ACTIVE", font=f_small, fill=(137, 244, 180, 255))
-    d.text((936, 45), f"#{ranking:,}", font=f_head, anchor="ra", fill=(245, 246, 255, 255))
-    d.text((936, 68), "GLOBAL RANK", font=f_small, anchor="ra", fill=(137, 145, 165, 255))
-    d.line((43, 91, 957, 91), fill=(80, 92, 115, 100), width=1)
+    # Header and recessed global rank plate.
+    d.rounded_rectangle((46,38,83,75),radius=11,fill=(38,31,17,255),outline=(255,190,61,255),width=2)
+    d.text((64,56),"L",font=f_head,anchor="mm",fill=(255,205,90,255))
+    d.text((98,42),USERNAME,font=f_head,fill=(242,247,255,255))
+    d.rounded_rectangle((226,45,294,68),radius=11,fill=(8,48,38,255),outline=(47,212,135,190),width=1)
+    d.ellipse((236,53,244,61),fill=(74,255,154,255))
+    d.text((251,50),"ACTIVE",font=f_small,fill=(151,255,195,255))
+    d.rounded_rectangle((779,34,950,81),radius=12,fill=(4,8,18,255),outline=(75,94,142,210),width=2)
+    d.line((790,37,937,37),fill=(159,125,255,100),width=2)
+    d.text((934,41),f"#{ranking:,}",font=f_head,anchor="ra",fill=(255,220,113,255))
+    d.text((934,66),"GLOBAL RANK",font=f_small,anchor="ra",fill=(142,157,188,255))
+    d.line((45,96,952,96),fill=(90,109,145,115),width=1)
 
-    # Solved-count ring, with animated luminous progress marker.
-    cx, cy, radius = 170, 210, 65
-    d.ellipse((cx-radius, cy-radius, cx+radius, cy+radius),
-              outline=(58, 62, 73, 255), width=10)
-    solved_fraction = min(1.0, total_solved/3000)
-    d.arc((cx-radius, cy-radius, cx+radius, cy+radius), -90,
-          -90+360*solved_fraction, fill=(255, 184, 45, 255), width=10)
-    angle = -math.pi/2 + phase
-    dotx, doty = cx + radius*math.cos(angle), cy + radius*math.sin(angle)
-    d.ellipse((dotx-5, doty-5, dotx+5, doty+5), fill=(255, 220, 102, 255))
-    d.text((cx, cy-2), str(total_solved), font=ImageFont.truetype(BOLD, 38),
-           anchor="mm", fill=(245, 248, 255, 255))
-    d.text((cx, cy+31), "SOLVED", font=f_small, anchor="mm", fill=(147, 155, 173, 255))
+    # Solved ring built from multiple concentric bevels and a moving specular marker.
+    cx,cy,radius=170,218,68
+    d.ellipse((cx-radius-5,cy-radius+5,cx+radius+5,cy+radius+15),fill=(3,5,12,255),outline=(3,5,12,255),width=12)
+    d.ellipse((cx-radius,cy-radius,cx+radius,cy+radius),fill=(11,19,36,255),outline=(81,94,121,255),width=13)
+    d.ellipse((cx-radius+8,cy-radius+8,cx+radius-8,cy+radius-8),outline=(29,43,67,255),width=4)
+    solved_fraction=min(1.0,total_solved/3000)
+    d.arc((cx-radius,cy-radius,cx+radius,cy+radius),-90,-90+360*solved_fraction,fill=(255,183,48,255),width=12)
+    d.arc((cx-radius+5,cy-radius+5,cx+radius-5,cy+radius-5),-90,-90+360*solved_fraction,fill=(255,231,140,180),width=3)
+    a=-math.pi/2+phase
+    dot=(cx+radius*math.cos(a),cy+radius*math.sin(a))
+    d.ellipse((dot[0]-10,dot[1]-10,dot[0]+10,dot[1]+10),fill=(255,197,66,70))
+    d.ellipse((dot[0]-5,dot[1]-5,dot[0]+5,dot[1]+5),fill=(255,245,195,255))
+    d.text((cx,cy-5),str(total_solved),font=f_num,anchor="mm",fill=(247,250,255,255))
+    d.text((cx,cy+29),"SOLVED",font=f_small,anchor="mm",fill=(151,211,218,255))
 
-    # Difficulty telemetry bars.
-    difficulty_rows = [
-        ("Easy", difficulty_counts["Easy"], 979, (112, 205, 112, 255)),
-        ("Medium", difficulty_counts["Medium"], 2160, (255, 191, 65, 255)),
-        ("Hard", difficulty_counts["Hard"], 999, (245, 93, 112, 255)),
+    # Raised, bevelled difficulty modules.
+    rows=[
+      ("Easy",difficulty_counts["Easy"],979,(103,232,143)),
+      ("Medium",difficulty_counts["Medium"],2160,(255,195,75)),
+      ("Hard",difficulty_counts["Hard"],999,(255,103,133))
     ]
-    for idx, (label, value, denominator, color) in enumerate(difficulty_rows):
-        y = 128 + idx*65
-        d.text((370, y), label, font=f_head, fill=(235, 240, 250, 255))
-        d.text((936, y+2), f"{value:,} / {denominator:,}", font=f_head,
-               anchor="ra", fill=(235, 240, 250, 255))
-        d.rounded_rectangle((370, y+31, 936, y+39), radius=4, fill=(57, 58, 64, 255))
-        width = max(5, 566*min(1, value/denominator))
-        d.rounded_rectangle((370, y+31, 370+width, y+39), radius=4, fill=color)
-        d.ellipse((364, y+29, 376, y+41), fill=color)
+    for idx,(label,value,denom,color) in enumerate(rows):
+        y=126+idx*68
+        d.rounded_rectangle((365,y+5,951,y+62),radius=15,fill=(2,5,13,255),outline=(3,5,12,255),width=3)
+        d.rounded_rectangle((360,y,946,y+57),radius=14,fill=(19,28,49,255),outline=(78,101,148,190),width=1)
+        d.line((375,y+2,930,y+2),fill=(190,211,255,45),width=1)
+        d.ellipse((380,y+17,391,y+28),fill=(*color,255))
+        d.text((402,y+12),label,font=f_head,fill=(238,245,255,255))
+        d.text((924,y+12),f"{value:,} / {denom:,}",font=f_head,anchor="ra",fill=(237,243,255,255))
+        d.rounded_rectangle((382,y+39,923,y+47),radius=4,fill=(4,7,15,255))
+        d.rounded_rectangle((382,y+38,923,y+43),radius=3,fill=(52,62,83,255))
+        width=max(7,541*min(1,value/denom))
+        d.rounded_rectangle((382,y+38,382+width,y+44),radius=3,fill=(*color,255))
+        d.line((384,y+39,382+width-2,y+39),fill=(255,255,255,80),width=1)
 
-    # Divider and heatmap title with small telemetry pills.
-    d.line((43, 333, 957, 333), fill=(100, 104, 115, 130), width=1)
-    d.text((52, 350), "Heatmap (Last 52 Weeks)", font=f_head, fill=(232, 238, 248, 255))
-    pills = [("3D VIEW", 728, 800), ("30 DAY VIEW", 810, 887), ("TOP DAYS", 897, 957)]
-    for label, x1, x2 in pills:
-        d.rounded_rectangle((x1, 348, x2, 370), radius=9,
-                            fill=(17, 34, 36, 255), outline=(34, 137, 108, 170), width=1)
-        d.text(((x1+x2)//2, 359), label, font=f_small, anchor="mm",
-               fill=(126, 231, 183, 255))
+    d.line((45,341,952,341),fill=(95,111,145,130),width=1)
+    d.text((54,355),"Heatmap (Last 52 Weeks)",font=f_head,fill=(238,244,255,255))
+    d.rounded_rectangle((759,352,850,375),radius=9,fill=(8,39,39,255),outline=(53,195,165,190),width=1)
+    d.text((804,364),"3D VOXEL MAP",font=f_small,anchor="mm",fill=(145,255,218,255))
 
-    # Deep 3D perspective contribution surface: skewed grid cells and moving
-    # luminous scan beam. Cell colors are driven by actual LeetCode calendar data.
-    origin_x, origin_y = 83, 426
-    col_dx, col_dy = 15.1, -1.55
-    row_dx, row_dy = 1.25, 13.2
+    # Actual isometric voxel blocks. Each cell has a top, left wall and right wall,
+    # with a cast shadow and a highlight on its upper edge (not a flat rectangle).
+    base_x,base_y=83,430
+    vx,vy=15.15,-1.50       # weekly isometric axis
+    rx,ry=2.05,9.8          # day axis
+    half_w,half_h=6.0,3.5
     for week in range(52):
         for dow in range(7):
-            day = START + dt.timedelta(days=week*7+dow)
-            if day > TODAY:
-                continue
-            x = origin_x + week*col_dx + dow*row_dx
-            y = origin_y + week*col_dy + dow*row_dy
-            count = counts.get(day, 0)
-            color = heat_colors[level(count)]
-            # A slight animated light sweep gives the surface a dimensional sheen.
-            distance = abs(week - ((frame*2.25) % 52))
-            alpha = 255 if distance < 2.5 and count else 225
-            poly = [(x, y), (x+10.5, y-1.1), (x+10.5+row_dx, y+10.2),
-                    (x+row_dx, y+11.3)]
-            d.polygon(poly, fill=(*color, alpha), outline=(9, 23, 26, 255))
-            if count and distance < 2.5:
-                d.line((x+1, y+1, x+9, y), fill=(166, 255, 197, 210), width=1)
+            day=START+dt.timedelta(days=week*7+dow)
+            if day>TODAY: continue
+            count=counts.get(day,0)
+            lev=level(count)
+            top=heat_colors[lev]
+            x=base_x+week*vx+dow*rx
+            y=base_y+week*vy+dow*ry
+            depth=5+lev*1.2
+            # Shadow below and behind each voxel.
+            shadow=[(x-half_w+2,y+half_h+depth+2),(x+2,y+half_h+depth+2),
+                    (x+half_w+2,y+2*half_h+depth+2),(x+2,y+3*half_h+depth+2)]
+            d.polygon(shadow,fill=(0,0,0,105))
+            # Left and right vertical faces create real cube volume.
+            left_face=[(x-half_w,y),(x,y+half_h),(x,y+half_h+depth),(x-half_w,y+depth)]
+            right_face=[(x,y+half_h),(x+half_w,y),(x+half_w,y+depth),(x,y+half_h+depth)]
+            d.polygon(left_face,fill=(*shade(top,.48),255),outline=(4,22,25,255))
+            d.polygon(right_face,fill=(*shade(top,.68),255),outline=(4,22,25,255))
+            # Diamond top face, brighter and slightly reflective.
+            top_face=[(x-half_w,y),(x,y-half_h),(x+half_w,y),(x,y+half_h)]
+            d.polygon(top_face,fill=(*top,255),outline=(*shade(top,1.35),255))
+            d.line((x-half_w+1,y-1,x,y-half_h+1),fill=(218,255,229,150),width=1)
+            if count and abs(week-((frame*2.2)%52))<2:
+                d.ellipse((x-4,y-3,x+4,y+3),fill=(210,255,230,95))
 
-    # Perspective floor and glow beneath the activity terrain.
-    d.line((65, 528, 930, 438), fill=(68, 193, 145, 45), width=1)
-    d.text((54, 570), START.isoformat(), font=f_small, fill=(193, 202, 218, 255))
-    d.text((946, 570), TODAY.isoformat(), font=f_small, anchor="ra",
-           fill=(193, 202, 218, 255))
-    d.text((500, 605),
-           f"● LIVE PROFILE STATISTICS  ·  {total_submissions:,} SUBMISSIONS  ·  REFRESHED EVERY 30 MIN",
-           font=f_small, anchor="mm", fill=(166, 190, 207, 255))
+    # Floating holographic orbital arcs around the voxel plane.
+    orbit_y=517
+    for k in range(3):
+        offset=phase+k*math.pi/3
+        d.arc((160+k*15,orbit_y-22-k*3,850-k*15,orbit_y+28+k*3),
+              int((offset*180/math.pi)%360),int((offset*180/math.pi)%360)+155,
+              fill=(83,231,210,45+k*15),width=2)
+    # Animated scan light glides over raised cube tops.
+    beam_x=80+(frame*38)%830
+    d.line((beam_x,406,beam_x-20,510),fill=(130,255,228,65),width=3)
+    d.line((beam_x+2,406,beam_x-18,510),fill=(185,255,244,30),width=7)
 
+    d.text((54,568),START.isoformat(),font=f_small,fill=(189,204,225,255))
+    d.text((946,568),TODAY.isoformat(),font=f_small,anchor="ra",fill=(189,204,225,255))
+    d.text((500,606),
+      f"● LIVE LEETCODE DATA  ·  {total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  AUTO-REFRESH 30 MIN",
+      font=f_small,anchor="mm",fill=(160,194,211,255))
     frames.append(im.convert("RGB").quantize(colors=160))
-frames[0].save("leetcode-holographic.gif", save_all=True, append_images=frames[1:],
-               duration=100, loop=0, optimize=True)
+
+frames[0].save("leetcode-holographic.gif",save_all=True,append_images=frames[1:],
+               duration=100,loop=0,optimize=True)
