@@ -36,7 +36,17 @@ I'm a developer who enjoys turning ideas into practical digital experiences. I e
 
 > *Think clearly. Build thoughtfully. Keep improving.*
 
-## <img src="https://img.shields.io/badge/02-FEATURED_WORK-0891B2?style=flat-square" alt="02 Featured work"/>
+## <img src="https://img.shields.io/badge/02-ENGINEERING_SNAPSHOT-8B5CF6?style=flat-square" alt="02 Engineering snapshot"/>
+
+<div align="center">
+
+<img src="./engineering-snapshot.svg?v=1" width="100%" alt="Premium animated engineering snapshot showing verified LeetCode and GitHub metrics, TrustNest project architecture, and development skills"/>
+
+<sub>Profile metrics are based on current GitHub and LeetCode profile data. Counts can change as the platforms update.</sub>
+
+</div>
+
+## <img src="https://img.shields.io/badge/03-FEATURED_WORK-0891B2?style=flat-square" alt="03 Featured work"/>
 
 <table>
 <tr>
@@ -112,7 +122,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 </tr>
 </table>
 
-## <img src="https://img.shields.io/badge/03-TECH_STACK-0891B2?style=flat-square" alt="03 Tech stack"/>
+## <img src="https://img.shields.io/badge/04-TECH_STACK-0891B2?style=flat-square" alt="04 Tech stack"/>
 
 <div align="center">
 
@@ -128,7 +138,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 **Currently exploring:** Cloudflare Workers, D1, R2, deployment workflows, and scalable application architecture.
 
-## <img src="https://img.shields.io/badge/04-AI_LEARNING_MAP-8B5CF6?style=flat-square" alt="04 AI Learning Map"/>
+## <img src="https://img.shields.io/badge/05-AI_LEARNING_MAP-8B5CF6?style=flat-square" alt="05 AI Learning Map"/>
 
 <div align="center">
 
@@ -138,7 +148,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/05-LEETCODE-0891B2?style=flat-square" alt="05 LeetCode"/>
+## <img src="https://img.shields.io/badge/06-LEETCODE-0891B2?style=flat-square" alt="06 LeetCode"/>
 
 <div align="center">
 
@@ -150,7 +160,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/06-GITHUB_STATS-0891B2?style=flat-square" alt="06 GitHub stats"/>
+## <img src="https://img.shields.io/badge/07-GITHUB_STATS-0891B2?style=flat-square" alt="07 GitHub stats"/>
 
 <div align="center">
 
@@ -160,7 +170,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <sub>Live stats are generated from the GitHub API by this repository's GitHub Actions workflow every 30 minutes. Contribution eligibility and GitHub's own processing delays can affect when new activity appears.</sub>
 
-## <img src="https://img.shields.io/badge/07-LEETCODE_ACTIVITY-0891B2?style=flat-square" alt="07 LeetCode activity"/>
+## <img src="https://img.shields.io/badge/08-LEETCODE_ACTIVITY-0891B2?style=flat-square" alt="08 LeetCode activity"/>
 
 <div align="center">
 
@@ -168,7 +178,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/08-OPEN_SOURCE-0891B2?style=flat-square" alt="08 Open source contributions"/>
+## <img src="https://img.shields.io/badge/09-OPEN_SOURCE-0891B2?style=flat-square" alt="09 Open source contributions"/>
 
 <div align="center">
 
@@ -178,7 +188,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/09-CONTRIBUTION_ART-0891B2?style=flat-square" alt="09 Contribution art"/>
+## <img src="https://img.shields.io/badge/10-CONTRIBUTION_ART-0891B2?style=flat-square" alt="10 Contribution art"/>
 
 <div align="center">
 
@@ -188,7 +198,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 </div>
 
-## <img src="https://img.shields.io/badge/10-CURRENT_GOALS-0891B2?style=flat-square" alt="10 Current goals"/>
+## <img src="https://img.shields.io/badge/11-CURRENT_GOALS-0891B2?style=flat-square" alt="11 Current goals"/>
 
 - [ ] Keep improving TrustNest and complete its backend migration
 - [ ] Develop and document study/productivity experiments
