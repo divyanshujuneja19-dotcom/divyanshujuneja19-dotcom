@@ -142,7 +142,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <div align="center">
 
-<img src="./ai-learning-map.svg?v=1" width="100%" alt="Animated AI learning roadmap covering programming foundations, data and databases, full-stack engineering, machine learning, deep learning, and generative AI"/>
+<img src="./ai-learning-map.svg?v=2" width="100%" alt="Premium animated 3D holographic AI learning map with orbiting neural network, dimensional glass panels, and programming, data, full-stack, machine learning, deep learning and generative AI pathways"/>
 
 <sub>My learning roadmap — from strong computer science fundamentals to practical AI-powered applications. Advanced topics are exploration goals, not claims of expertise.</sub>
 
