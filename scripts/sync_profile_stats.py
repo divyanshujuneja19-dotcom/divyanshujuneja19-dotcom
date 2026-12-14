@@ -150,7 +150,7 @@ snapshot_svg = snapshot_path.read_text(encoding="utf-8")
 def replace_snapshot_text(element_id, value):
     import re
     global snapshot_svg
-    pattern = rf'(<text\\b[^>]*\\bid="{re.escape(element_id)}"[^>]*>)(.*?)(</text>)'
+    pattern = rf'(<text\b[^>]*\bid="{re.escape(element_id)}"[^>]*>)(.*?)(</text>)'
     snapshot_svg, count = re.subn(pattern, lambda match: match.group(1) + escape(str(value)) + match.group(3), snapshot_svg, count=1, flags=re.DOTALL)
     if count != 1:
         raise RuntimeError(f"Could not update Engineering Snapshot field {element_id!r}.")
