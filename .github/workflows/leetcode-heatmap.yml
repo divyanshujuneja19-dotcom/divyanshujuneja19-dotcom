@@ -6,7 +6,7 @@ on:
       - "scripts/generate_leetcode_heatmap.py"
       - ".github/workflows/leetcode-heatmap.yml"
   schedule:
-    - cron: "17 2 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
