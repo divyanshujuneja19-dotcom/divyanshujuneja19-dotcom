@@ -184,6 +184,19 @@ for week in range(52):
         )
 map_parts.extend(['</g></svg>'])
 Path("leetcode-activity-map.svg").write_text("\n".join(map_parts), encoding="utf-8")
+Path("leetcode-stats.json").write_text(json.dumps({
+    "username": USERNAME,
+    "ranking": ranking,
+    "total_solved": total_solved,
+    "easy": difficulty_counts["Easy"],
+    "medium": difficulty_counts["Medium"],
+    "hard": difficulty_counts["Hard"],
+    "submissions_12_months": total_submissions,
+    "active_days_12_months": active_days,
+    "max_streak_12_months": max_streak,
+    "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+}, indent=2) + "\\n", encoding="utf-8")
+
 print(
     f"Generated LeetCode card for {USERNAME}: rank {ranking}, {total_solved} solved "
     f"(Easy {difficulty_counts['Easy']}, Medium {difficulty_counts['Medium']}, "
