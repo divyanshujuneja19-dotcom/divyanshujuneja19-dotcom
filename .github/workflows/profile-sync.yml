@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/profile-sync.yml'
       - 'scripts/sync_profile_stats.py'
+      - 'scripts/generate_leetcode_heatmap.py'
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
