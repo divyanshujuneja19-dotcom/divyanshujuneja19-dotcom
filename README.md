@@ -156,7 +156,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
   <img src="./leetcode-heatmap.svg" width="600" alt="LeetCode profile card with ranking, solved counts by difficulty, and 52-week submission heatmap"/>
 </a>
 
-<sub>Live LeetCode profile statistics and submission activity, refreshed hourly by GitHub Actions.</sub>
+<sub>Live LeetCode profile statistics and submission activity, refreshed every 30 minutes by GitHub Actions.</sub>
 
 </div>
 
