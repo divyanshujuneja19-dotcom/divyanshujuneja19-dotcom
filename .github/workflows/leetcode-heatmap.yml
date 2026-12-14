@@ -26,6 +26,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Install GIF renderer
+        run: python -m pip install Pillow
       - name: Generate LeetCode heatmap
         env:
           LEETCODE_USERNAME: MR-JUNEJA
@@ -34,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add leetcode-heatmap.svg
+          git add leetcode-heatmap.svg leetcode-holographic.gif
           if git diff --cached --quiet; then
             echo "Heatmap unchanged."
           else
