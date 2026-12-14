@@ -13,7 +13,7 @@
 <br/>
 
 <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0891B2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="./leetcode-heatmap.svg?v=5" width="280" alt="Live LeetCode profile card for MR-JUNEJA — solved problems, ranking, difficulty breakdown and 52-week activity heatmap"/></a>
+<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="./leetcode-heatmap.svg?v=5" width="380" alt="3D holographic live LeetCode profile for MR-JUNEJA — solved problems, ranking, difficulty breakdown and 52-week activity heatmap"/></a>
 <a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories"><img src="https://img.shields.io/badge/Explore_Projects-GitHub-0891B2?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repositories"/></a>
 
 </div>
