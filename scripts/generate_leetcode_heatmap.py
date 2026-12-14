@@ -253,86 +253,136 @@ print(
 )
 
 
-# GitHub README supports animated GIFs reliably; render real frames rather than
-# depending on CSS animation in an embedded SVG.
+# Render the 3D telemetry card as an animated GIF. GitHub README images
+# reliably animate GIFs; CSS animations inside SVGs are not consistently played.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math
 
-GW, GH, N = 1000, 620, 20
+GW, GH, FRAME_COUNT = 1000, 650, 24
 try:
-    fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
-    fm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 17)
-    fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+    FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    f_title = ImageFont.truetype(BOLD, 27)
+    f_head = ImageFont.truetype(BOLD, 18)
+    f_body = ImageFont.truetype(FONT, 13)
+    f_small = ImageFont.truetype(FONT, 10)
 except OSError:
-    fb = fm = fs = ImageFont.load_default()
+    f_title = f_head = f_body = f_small = ImageFont.load_default()
 
-# Reuse one rendered gradient background for all frames.
+# Background gradient and faint technical grid.
 background = Image.new("RGB", (GW, GH))
-p = background.load()
+px = background.load()
 for yy in range(GH):
     for xx in range(GW):
-        a = max(0, 1-math.sqrt(((xx-230)/470)**2+((yy-250)/390)**2))
-        b = max(0, 1-math.sqrt(((xx-850)/420)**2+((yy-80)/300)**2))
-        p[xx,yy] = (int(7+12*a+10*b), int(12+15*a+4*b), int(27+38*a+25*b))
-frames=[]
-for fi in range(N):
-    phase=2*math.pi*fi/N
-    im=background.copy().convert("RGBA")
-    d=ImageDraw.Draw(im,"RGBA")
-    for x in range(25,GW,40): d.line((x,0,x,GH),fill=(125,155,220,13))
-    for y in range(20,GH,40): d.line((0,y,GW,y),fill=(125,155,220,13))
-    d.rounded_rectangle((8,8,992,612),radius=25,outline=(80,230,222,210),width=2)
-    d.rounded_rectangle((14,14,986,606),radius=22,outline=(150,120,255,100),width=1)
-    d.text((48,35),"MR-JUNEJA  /  LEETCODE PERFORMANCE",font=fs,fill=(115,245,232,255))
-    d.text((48,60),"Algorithm Profile",font=fb,fill=(240,247,255,255))
-    d.rounded_rectangle((755,38,951,77),radius=19,fill=(12,43,52,235),outline=(62,231,208,230))
-    d.ellipse((771,52,782,63),fill=(84,255,220,255))
-    d.text((791,49),"LIVE LEETCODE DATA",font=fs,fill=(179,255,240,255))
-    # Holographic sphere with parallax orbital paths and animated light nodes.
-    cx,cy=235,280
-    glow=Image.new("RGBA",(GW,GH),(0,0,0,0)); gd=ImageDraw.Draw(glow)
-    gd.ellipse((cx-130,cy-130,cx+130,cy+130),fill=(69,100,255,70))
-    glow=glow.filter(ImageFilter.GaussianBlur(35)); im=Image.alpha_composite(im,glow); d=ImageDraw.Draw(im,"RGBA")
-    d.ellipse((cx-91,cy-91,cx+91,cy+91),fill=(25,40,98,245),outline=(104,245,240,220),width=2)
-    d.ellipse((cx-75,cy-77,cx+70,cy+67),fill=(44,65,140,180),outline=(158,151,255,170),width=2)
-    d.ellipse((cx-60,cy-67,cx+20,cy+12),fill=(142,225,255,45))
-    d.ellipse((cx-39,cy-57,cx+2,cy-16),fill=(220,255,255,100))
-    for off,col in [(0,(76,250,225,255)),(1.05,(180,135,255,230)),(2.1,(110,165,255,210))]:
-        ang=phase+off; pts=[]
-        for k in range(121):
-            t=2*math.pi*k/120
-            pts.append((cx+math.cos(t)*138*math.cos(ang)-math.sin(t)*37*math.sin(ang),
-                        cy+math.cos(t)*138*math.sin(ang)*.52+math.sin(t)*37*math.cos(ang)))
-        d.line(pts,fill=col,width=3)
-        q=pts[(fi*6+int(off*12))%120]
-        d.ellipse((q[0]-7,q[1]-7,q[0]+7,q[1]+7),fill=(215,255,250,255),outline=col,width=2)
-    d.text((cx,cy-12),str(total_solved),font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",48),anchor="mm",fill=(248,253,255,255))
-    d.text((cx,cy+29),"SOLVED",font=fs,anchor="mm",fill=(171,255,244,255))
-    d.text((cx,428),"HOLOGRAPHIC CORE",font=fs,anchor="mm",fill=(145,168,220,255))
-    d.rounded_rectangle((55,462,415,560),radius=17,fill=(16,28,53,235),outline=(86,126,190,170))
-    d.text((77,482),"GLOBAL LEETCODE RANK",font=fs,fill=(142,169,213,255))
-    d.text((77,510),f"#{ranking:,}",font=fb,fill=(240,249,255,255))
-    for idx,(label,val,den,col) in enumerate([
-        ("EASY",difficulty_counts["Easy"],979,(84,235,174,255)),
-        ("MEDIUM",difficulty_counts["Medium"],2160,(255,202,103,255)),
-        ("HARD",difficulty_counts["Hard"],999,(255,112,160,255))]):
-        y=135+idx*108
-        d.rounded_rectangle((455,y,949,y+88),radius=16,fill=(17,29,54,235),outline=(95,124,183,165))
-        d.ellipse((477,y+22,487,y+32),fill=col)
-        d.text((501,y+17),label,font=fs,fill=col)
-        d.text((925,y+12),f"{val:,} / {den:,}",font=fm,anchor="ra",fill=(239,246,255,255))
-        d.rounded_rectangle((480,y+57,923,y+65),radius=4,fill=(48,61,87,255))
-        d.rounded_rectangle((480,y+57,480+max(5,443*min(1,val/den)),y+65),radius=4,fill=col)
-    d.text((455,474),"52-WEEK SUBMISSION MATRIX",font=fs,fill=(151,180,222,255))
-    heat=[(24,36,57,255),(7,91,88,255),(8,140,128,255),(37,203,177,255),(160,255,240,255)]
+        glow = max(0, 1-math.sqrt(((xx-180)/600)**2+((yy-160)/430)**2))
+        px[xx, yy] = (int(7+11*glow), int(10+14*glow), int(19+24*glow))
+frames = []
+heat_colors = [(18, 29, 29), (10, 83, 59), (9, 135, 75), (24, 190, 91), (54, 236, 119)]
+
+for frame in range(FRAME_COUNT):
+    phase = 2*math.pi*frame/FRAME_COUNT
+    im = background.copy().convert("RGBA")
+    d = ImageDraw.Draw(im, "RGBA")
+
+    # Subtle perspective grid and floating ambient particles.
+    for x in range(25, GW, 34):
+        d.line((x, 0, x, GH), fill=(130, 160, 210, 9), width=1)
+    for y in range(20, GH, 34):
+        d.line((0, y, GW, y), fill=(130, 160, 210, 9), width=1)
+    for i in range(34):
+        sx, sy = (i*173+51) % GW, (i*97+27) % GH
+        d.ellipse((sx, sy, sx+2, sy+2), fill=(150, 220, 255, 35))
+
+    # Main glass enclosure with soft neon edge lighting.
+    d.rounded_rectangle((18, 14, 982, 635), radius=26, fill=(10, 14, 25, 245),
+                        outline=(65, 90, 125, 180), width=2)
+    d.rounded_rectangle((22, 18, 978, 631), radius=23, outline=(104, 82, 170, 70), width=1)
+
+    # Brand row.
+    d.rounded_rectangle((43, 39, 79, 75), radius=11, fill=(27, 25, 14, 255),
+                        outline=(255, 188, 55, 220), width=1)
+    d.text((61, 57), "L", font=f_head, anchor="mm", fill=(255, 193, 61, 255))
+    d.text((94, 43), USERNAME, font=f_head, fill=(242, 246, 255, 255))
+    d.rounded_rectangle((224, 45, 292, 68), radius=11, fill=(10, 48, 37, 255),
+                        outline=(43, 192, 120, 170), width=1)
+    d.ellipse((235, 53, 243, 61), fill=(59, 232, 139, 255))
+    d.text((250, 50), "ACTIVE", font=f_small, fill=(137, 244, 180, 255))
+    d.text((936, 45), f"#{ranking:,}", font=f_head, anchor="ra", fill=(245, 246, 255, 255))
+    d.text((936, 68), "GLOBAL RANK", font=f_small, anchor="ra", fill=(137, 145, 165, 255))
+    d.line((43, 91, 957, 91), fill=(80, 92, 115, 100), width=1)
+
+    # Solved-count ring, with animated luminous progress marker.
+    cx, cy, radius = 170, 210, 65
+    d.ellipse((cx-radius, cy-radius, cx+radius, cy+radius),
+              outline=(58, 62, 73, 255), width=10)
+    solved_fraction = min(1.0, total_solved/3000)
+    d.arc((cx-radius, cy-radius, cx+radius, cy+radius), -90,
+          -90+360*solved_fraction, fill=(255, 184, 45, 255), width=10)
+    angle = -math.pi/2 + phase
+    dotx, doty = cx + radius*math.cos(angle), cy + radius*math.sin(angle)
+    d.ellipse((dotx-5, doty-5, dotx+5, doty+5), fill=(255, 220, 102, 255))
+    d.text((cx, cy-2), str(total_solved), font=ImageFont.truetype(BOLD, 38),
+           anchor="mm", fill=(245, 248, 255, 255))
+    d.text((cx, cy+31), "SOLVED", font=f_small, anchor="mm", fill=(147, 155, 173, 255))
+
+    # Difficulty telemetry bars.
+    difficulty_rows = [
+        ("Easy", difficulty_counts["Easy"], 979, (112, 205, 112, 255)),
+        ("Medium", difficulty_counts["Medium"], 2160, (255, 191, 65, 255)),
+        ("Hard", difficulty_counts["Hard"], 999, (245, 93, 112, 255)),
+    ]
+    for idx, (label, value, denominator, color) in enumerate(difficulty_rows):
+        y = 128 + idx*65
+        d.text((370, y), label, font=f_head, fill=(235, 240, 250, 255))
+        d.text((936, y+2), f"{value:,} / {denominator:,}", font=f_head,
+               anchor="ra", fill=(235, 240, 250, 255))
+        d.rounded_rectangle((370, y+31, 936, y+39), radius=4, fill=(57, 58, 64, 255))
+        width = max(5, 566*min(1, value/denominator))
+        d.rounded_rectangle((370, y+31, 370+width, y+39), radius=4, fill=color)
+        d.ellipse((364, y+29, 376, y+41), fill=color)
+
+    # Divider and heatmap title with small telemetry pills.
+    d.line((43, 333, 957, 333), fill=(100, 104, 115, 130), width=1)
+    d.text((52, 350), "Heatmap (Last 52 Weeks)", font=f_head, fill=(232, 238, 248, 255))
+    pills = [("3D VIEW", 728, 800), ("30 DAY VIEW", 810, 887), ("TOP DAYS", 897, 957)]
+    for label, x1, x2 in pills:
+        d.rounded_rectangle((x1, 348, x2, 370), radius=9,
+                            fill=(17, 34, 36, 255), outline=(34, 137, 108, 170), width=1)
+        d.text(((x1+x2)//2, 359), label, font=f_small, anchor="mm",
+               fill=(126, 231, 183, 255))
+
+    # Deep 3D perspective contribution surface: skewed grid cells and moving
+    # luminous scan beam. Cell colors are driven by actual LeetCode calendar data.
+    origin_x, origin_y = 83, 426
+    col_dx, col_dy = 15.1, -1.55
+    row_dx, row_dy = 1.25, 13.2
     for week in range(52):
         for dow in range(7):
-            day=START+dt.timedelta(days=week*7+dow)
-            if day<=TODAY:
-                x=458+week*9; y=497+dow*9
-                d.rounded_rectangle((x,y,x+6,y+6),radius=1,fill=heat[level(counts.get(day,0))])
-    beam=70+(fi*47)%860
-    d.line((beam,112,beam,448),fill=(113,255,241,45),width=3)
-    d.text((80,584),f"{total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  {max_streak} DAY BEST STREAK",font=fs,fill=(147,174,216,255))
-    frames.append(im.convert("RGB").quantize(colors=128))
-frames[0].save("leetcode-holographic.gif",save_all=True,append_images=frames[1:],duration=100,loop=0,optimize=True)
+            day = START + dt.timedelta(days=week*7+dow)
+            if day > TODAY:
+                continue
+            x = origin_x + week*col_dx + dow*row_dx
+            y = origin_y + week*col_dy + dow*row_dy
+            count = counts.get(day, 0)
+            color = heat_colors[level(count)]
+            # A slight animated light sweep gives the surface a dimensional sheen.
+            distance = abs(week - ((frame*2.25) % 52))
+            alpha = 255 if distance < 2.5 and count else 225
+            poly = [(x, y), (x+10.5, y-1.1), (x+10.5+row_dx, y+10.2),
+                    (x+row_dx, y+11.3)]
+            d.polygon(poly, fill=(*color, alpha), outline=(9, 23, 26, 255))
+            if count and distance < 2.5:
+                d.line((x+1, y+1, x+9, y), fill=(166, 255, 197, 210), width=1)
+
+    # Perspective floor and glow beneath the activity terrain.
+    d.line((65, 528, 930, 438), fill=(68, 193, 145, 45), width=1)
+    d.text((54, 570), START.isoformat(), font=f_small, fill=(193, 202, 218, 255))
+    d.text((946, 570), TODAY.isoformat(), font=f_small, anchor="ra",
+           fill=(193, 202, 218, 255))
+    d.text((500, 605),
+           f"● LIVE PROFILE STATISTICS  ·  {total_submissions:,} SUBMISSIONS  ·  REFRESHED EVERY 30 MIN",
+           font=f_small, anchor="mm", fill=(166, 190, 207, 255))
+
+    frames.append(im.convert("RGB").quantize(colors=160))
+frames[0].save("leetcode-holographic.gif", save_all=True, append_images=frames[1:],
+               duration=100, loop=0, optimize=True)
