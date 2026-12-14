@@ -152,7 +152,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 <div align="center">
 
 <a href="https://leetcode.com/u/MR-JUNEJA/">
-  <img src="./leetcode-holographic.gif?v=1" width="760" alt="Animated 3D holographic LeetCode dashboard with rotating orbital sphere, live rank, difficulty progress and 52-week submission matrix"/>
+  <img src="./leetcode-holographic.gif?v=2" width="760" alt="3D glass-style LeetCode profile card with animated solved ring, live difficulty bars and a perspective 52-week submission heatmap"/>
 </a>
 
 <sub>Live LeetCode statistics in a 3D holographic dashboard, refreshed every 30 minutes by GitHub Actions.</sub>
