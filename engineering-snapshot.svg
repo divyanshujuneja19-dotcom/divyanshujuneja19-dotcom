@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+<title id="t">Engineering Snapshot — Divyanshu Juneja</title><desc id="d">A premium animated engineering dashboard showing verified LeetCode and GitHub metrics, featured TrustNest project, and technologies used.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070b18"/><stop offset=".48" stop-color="#11142c"/><stop offset="1" stop-color="#081c2c"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eead4"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9a8d4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#8b5cf6" stop-opacity=".25"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#8b9bc9" stroke-opacity=".07"/></pattern>
+ <style>
+ text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#f8fafc}.muted{fill:#9aa9c7}.tiny{font-size:9px;letter-spacing:2.3px;font-weight:700;fill:#8ddfd8}.head{font-size:32px;font-weight:850;letter-spacing:-.8px}.metric{font-size:43px;font-weight:850;letter-spacing:-1px}.cardtitle{font-size:16px;font-weight:800}.body{font-size:12px;fill:#c6d0e4}.micro{font-size:10px;fill:#96a5c4}.panel{fill:#101a30;fill-opacity:.88;stroke:#61749c;stroke-opacity:.25}.line{stroke:#9baed1;stroke-opacity:.18}
+ @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spin{to{transform:rotateY(360deg) rotateX(360deg)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sweep{to{stroke-dashoffset:-100}}
+ .float{animation:float 5s ease-in-out infinite}.float2{animation:float 6s ease-in-out infinite reverse}.pulse{animation:pulse 3s ease-in-out infinite}.orbit{transform-origin:1038px 91px;animation:orbit 16s linear infinite}.dash{stroke-dasharray:8 10;animation:sweep 8s linear infinite}
+ </style>
+</defs>
+<rect width="1200" height="700" rx="28" fill="url(#bg)"/><rect x="1" y="1" width="1198" height="698" rx="27" fill="url(#grid)" stroke="url(#edge)" stroke-opacity=".65"/>
+<circle cx="1060" cy="110" r="220" fill="url(#aura)"/><circle cx="90" cy="610" r="200" fill="url(#aura)"/>
+<path d="M26 76V28H74M1126 28h48v48M26 624v48h48M1126 672h48v-48" fill="none" stroke="url(#edge)" stroke-width="2"/>
+<text x="48" y="60" class="tiny">DIVYANSHU JUNEJA  /  DEVELOPER PROFILE</text>
+<text x="48" y="111" class="head">Engineering Snapshot</text>
+<text x="50" y="137" class="body">Real profile metrics, projects in progress, and the technologies I build with.</text>
+<g class="pulse"><rect x="938" y="48" width="210" height="40" rx="20" fill="#0c2430" stroke="#2dd4bf" stroke-opacity=".8"/><circle cx="961" cy="68" r="6" fill="#2dd4bf" filter="url(#glow)"/><text x="979" y="72" font-size="11" font-weight="800" letter-spacing="1.2">BUILDING &amp; LEARNING</text></g>
+<g class="orbit" fill="none" stroke="#a78bfa" stroke-opacity=".5"><ellipse cx="1038" cy="68" rx="120" ry="28" transform="rotate(-22 1038 68)"/><ellipse cx="1038" cy="68" rx="120" ry="28" transform="rotate(36 1038 68)"/></g>
+<!-- metric tiles -->
+<g class="float">
+ <rect x="48" y="166" width="263" height="138" rx="18" fill="#2dd4bf" opacity=".08" filter="url(#shadow)"/><rect x="48" y="160" width="263" height="138" rx="18" class="panel"/><path d="M68 161H290" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+ <text x="70" y="190" class="tiny">LEETCODE / SOLVED</text><text x="70" y="245" class="metric" fill="#99f6e4">97</text><text x="70" y="270" class="body">Problems solved</text><text x="70" y="286" class="micro">29 EASY  ·  52 MEDIUM  ·  16 HARD</text>
+</g>
+<g class="float2">
+ <rect x="329" y="160" width="263" height="138" rx="18" class="panel"/><path d="M349 161H570" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+ <text x="351" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#fcd34d">GITHUB / 2026</text><text x="351" y="245" class="metric" fill="#fde68a">146</text><text x="351" y="270" class="body">Year-to-date commits</text><text x="351" y="286" class="micro">Contribution commits reported by GitHub</text>
+</g>
+<g class="float">
+ <rect x="610" y="160" width="263" height="138" rx="18" class="panel"/><path d="M630 161H851" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+ <text x="632" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#f9a8d4">GITHUB / COLLABORATION</text><text x="632" y="245" class="metric" fill="#fbcfe8">1</text><text x="632" y="270" class="body">Pull request contribution</text><text x="632" y="286" class="micro">Account contribution metric</text>
+</g>
+<g class="float2">
+ <rect x="891" y="160" width="261" height="138" rx="18" class="panel"/><path d="M911 161H1130" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+ <text x="913" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#c4b5fd">GITHUB / PORTFOLIO</text><text x="913" y="245" class="metric" fill="#ddd6fe">6</text><text x="913" y="270" class="body">Public repositories</text><text x="913" y="286" class="micro">Projects, experiments &amp; practice</text>
+</g>
+<!-- lower panels -->
+<g class="float2">
+ <rect x="48" y="322" width="526" height="242" rx="20" class="panel"/><path d="M70 323H550" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+ <text x="72" y="353" font-size="9" letter-spacing="2.5" font-weight="700" fill="#fcd34d">FEATURED PROJECT / IN PROGRESS</text>
+ <text x="72" y="384" class="cardtitle">TrustNest</text><text x="72" y="407" class="body">India-focused real-estate marketplace concept</text>
+ <text x="72" y="435" class="micro">PROPERTY DISCOVERY  ·  LISTINGS  ·  USER JOURNEYS</text>
+ <rect x="72" y="458" width="130" height="48" rx="12" fill="#18233b" stroke="#5eead4" stroke-opacity=".6"/><text x="137" y="478" text-anchor="middle" class="tiny">FRONTEND</text><text x="137" y="494" text-anchor="middle" class="micro">React · TypeScript</text>
+ <path d="M208 482H229" stroke="#a78bfa" stroke-width="2" class="dash"/>
+ <rect x="235" y="458" width="130" height="48" rx="12" fill="#18233b" stroke="#a78bfa" stroke-opacity=".7"/><text x="300" y="478" text-anchor="middle" class="tiny">SERVER</text><text x="300" y="494" text-anchor="middle" class="micro">Node · Express</text>
+ <path d="M371 482H392" stroke="#a78bfa" stroke-width="2" class="dash"/>
+ <rect x="398" y="458" width="150" height="48" rx="12" fill="#18233b" stroke="#f0abfc" stroke-opacity=".7"/><text x="473" y="478" text-anchor="middle" class="tiny">CLOUD MIGRATION</text><text x="473" y="494" text-anchor="middle" class="micro">Workers · D1 · R2</text>
+ <text x="72" y="538" class="micro">Live frontend demo  ·  Backend migration work is ongoing</text>
+</g>
+<g class="float">
+ <rect x="596" y="322" width="556" height="242" rx="20" class="panel"/><path d="M618 323H1128" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+ <text x="620" y="353" class="tiny">SKILLS IN ACTION</text><text x="620" y="377" class="body">Tools and technologies I use while learning and building</text>
+ <text x="620" y="415" font-size="9" letter-spacing="2" fill="#5eead4" font-weight="700">LANGUAGES</text>
+ <g font-size="11" font-weight="700"><rect x="738" y="395" width="68" height="28" rx="14" fill="#12333b" stroke="#2dd4bf"/><text x="772" y="413" text-anchor="middle">C++</text><rect x="814" y="395" width="80" height="28" rx="14" fill="#12333b" stroke="#2dd4bf"/><text x="854" y="413" text-anchor="middle">Python</text><rect x="902" y="395" width="112" height="28" rx="14" fill="#12333b" stroke="#2dd4bf"/><text x="958" y="413" text-anchor="middle">JavaScript</text></g>
+ <text x="620" y="457" font-size="9" letter-spacing="2" fill="#fcd34d" font-weight="700">WEB</text>
+ <g font-size="11" font-weight="700"><rect x="738" y="437" width="63" height="28" rx="14" fill="#302a1d" stroke="#fbbf24"/><text x="769" y="455" text-anchor="middle">HTML</text><rect x="809" y="437" width="55" height="28" rx="14" fill="#302a1d" stroke="#fbbf24"/><text x="836" y="455" text-anchor="middle">CSS</text><rect x="872" y="437" width="74" height="28" rx="14" fill="#302a1d" stroke="#fbbf24"/><text x="909" y="455" text-anchor="middle">React</text><rect x="954" y="437" width="103" height="28" rx="14" fill="#302a1d" stroke="#fbbf24"/><text x="1005" y="455" text-anchor="middle">TypeScript</text></g>
+ <text x="620" y="499" font-size="9" letter-spacing="2" fill="#f9a8d4" font-weight="700">BACKEND &amp; DATA</text>
+ <g font-size="11" font-weight="700"><rect x="738" y="479" width="84" height="28" rx="14" fill="#302039" stroke="#f472b6"/><text x="780" y="497" text-anchor="middle">Node.js</text><rect x="830" y="479" width="87" height="28" rx="14" fill="#302039" stroke="#f472b6"/><text x="873" y="497" text-anchor="middle">Express</text><rect x="925" y="479" width="65" height="28" rx="14" fill="#302039" stroke="#f472b6"/><text x="957" y="497" text-anchor="middle">SQL</text><rect x="998" y="479" width="70" height="28" rx="14" fill="#302039" stroke="#f472b6"/><text x="1033" y="497" text-anchor="middle">DBMS</text></g>
+ <text x="620" y="541" font-size="9" letter-spacing="2" fill="#c4b5fd" font-weight="700">TOOLS</text>
+ <g font-size="11" font-weight="700"><rect x="738" y="521" width="54" height="28" rx="14" fill="#222443" stroke="#a78bfa"/><text x="765" y="539" text-anchor="middle">Git</text><rect x="800" y="521" width="73" height="28" rx="14" fill="#222443" stroke="#a78bfa"/><text x="836" y="539" text-anchor="middle">GitHub</text><rect x="881" y="521" width="83" height="28" rx="14" fill="#222443" stroke="#a78bfa"/><text x="922" y="539" text-anchor="middle">VS Code</text><rect x="972" y="521" width="90" height="28" rx="14" fill="#222443" stroke="#a78bfa"/><text x="1017" y="539" text-anchor="middle">Cloudflare</text></g>
+</g>
+<!-- footer -->
+<rect x="48" y="584" width="1104" height="82" rx="18" fill="#0d192b" stroke="url(#edge)" stroke-width="1.6"/>
+<text x="76" y="613" class="tiny">CURRENT FOCUS</text><text x="76" y="642" font-size="20" font-weight="800">Full-stack engineering  ·  DSA  ·  Cloud deployment</text>
+<path d="M840 600V650" stroke="#7183a9" stroke-opacity=".3"/>
+<text x="868" y="613" class="tiny">LET'S CONNECT</text><text x="868" y="637" class="body">GitHub  /  LinkedIn  /  LeetCode</text><text x="868" y="653" class="micro">Updated 14 DEC 2026  ·  Metrics from profile sources</text>
+</svg>
