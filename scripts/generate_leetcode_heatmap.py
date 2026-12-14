@@ -93,7 +93,7 @@ while day >= TODAY - dt.timedelta(days=364):
     day -= dt.timedelta(days=1)
 
 # Premium holographic LeetCode dashboard. All displayed metrics remain live API data.
-W, H = 1000, 600
+W, H = 1000, 700
 parts = [
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
     """<defs>
@@ -172,7 +172,7 @@ for index, (difficulty, color, gradient, denominator) in enumerate([
     ])
 # Heatmap panel.
 parts.extend([
-    '<rect x="62" y="520" width="888" height="54" rx="13" fill="#0b1429" stroke="#7792c0" stroke-opacity=".3"/>',
+    '<rect x="62" y="520" width="888" height="160" rx="13" fill="#0b1429" stroke="#7792c0" stroke-opacity=".3"/>',
     '<text x="80" y="542" class="micro muted">52-WEEK SUBMISSION MATRIX</text>',
     f'<text x="930" y="542" text-anchor="end" font-size="12" fill="#8ea5c8">{total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  {max_streak} DAY BEST STREAK</text>',
 ])
@@ -194,7 +194,7 @@ for week in range(52):
             f'fill="{colors[level(count)]}"><title>{escape(title)}</title></rect>'
         )
 parts.extend([
-    '<text x="80" y="592" font-size="10" class="muted">' + START.isoformat() + '</text>',
+    '<text x="80" y="675" font-size="10" class="muted">' + START.isoformat() + '</text>',
     '<text x="930" y="592" text-anchor="end" font-size="10" class="muted">' + TODAY.isoformat() + '</text>',
     '<path class="scan" d="M50 160H950" stroke="#8fffee" stroke-opacity=".12" stroke-width="2"/>',
     '</svg>'
