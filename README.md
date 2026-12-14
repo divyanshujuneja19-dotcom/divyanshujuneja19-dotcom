@@ -40,7 +40,7 @@ I'm a developer who enjoys turning ideas into practical digital experiences. I e
 
 <div align="center">
 
-<img src="./engineering-snapshot.svg?v=2" width="100%" alt="Premium animated engineering snapshot showing verified LeetCode and GitHub metrics, TrustNest project architecture, and development skills"/>
+<img src="./engineering-snapshot.svg?v=3" width="100%" alt="Premium animated engineering snapshot showing verified LeetCode and GitHub metrics, TrustNest project architecture, and development skills"/>
 
 <sub>Profile metrics are based on current GitHub and LeetCode profile data. Counts can change as the platforms update.</sub>
 
