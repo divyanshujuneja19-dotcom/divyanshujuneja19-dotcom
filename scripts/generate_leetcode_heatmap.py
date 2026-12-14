@@ -195,7 +195,7 @@ Path("leetcode-stats.json").write_text(json.dumps({
     "active_days_12_months": active_days,
     "max_streak_12_months": max_streak,
     "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-}, indent=2) + "\\n", encoding="utf-8")
+}, indent=2) + "\n", encoding="utf-8")
 
 print(
     f"Generated LeetCode card for {USERNAME}: rank {ranking}, {total_solved} solved "
