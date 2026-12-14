@@ -136,6 +136,32 @@ for day in sorted(days):
         running = 0
     previous = day
 
+# Read the fresh LeetCode metrics generated earlier in this workflow.
+leetcode_stats_path = Path("leetcode-stats.json")
+if not leetcode_stats_path.exists():
+    raise RuntimeError("LeetCode metrics file is missing; run scripts/generate_leetcode_heatmap.py first.")
+leetcode_stats = json.loads(leetcode_stats_path.read_text(encoding="utf-8"))
+leetcode_solved = int(leetcode_stats["total_solved"])
+
+# Refresh the premium Engineering Snapshot with current platform values.
+snapshot_path = Path("engineering-snapshot.svg")
+snapshot_svg = snapshot_path.read_text(encoding="utf-8")
+
+def replace_snapshot_text(element_id, value):
+    import re
+    global snapshot_svg
+    pattern = rf'(<text\\b[^>]*\\bid="{re.escape(element_id)}"[^>]*>)(.*?)(</text>)'
+    snapshot_svg, count = re.subn(pattern, lambda match: match.group(1) + escape(str(value)) + match.group(3), snapshot_svg, count=1, flags=re.DOTALL)
+    if count != 1:
+        raise RuntimeError(f"Could not update Engineering Snapshot field {element_id!r}.")
+
+replace_snapshot_text("metric-leetcode-solved", leetcode_solved)
+replace_snapshot_text("metric-github-commits", year_commits)
+replace_snapshot_text("metric-github-prs", pr_total)
+replace_snapshot_text("metric-github-repos", public_repos)
+replace_snapshot_text("snapshot-updated", f"Updated {STAMP}  ·  Metrics from GitHub & LeetCode")
+snapshot_path.write_text(snapshot_svg, encoding="utf-8")
+
 # Update the telemetry section embedded in the long-form animated profile SVG.
 svg_path = Path("unified_3d_github_profile.svg")
 svg = svg_path.read_text(encoding="utf-8")
