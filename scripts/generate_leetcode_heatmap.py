@@ -92,48 +92,95 @@ while day >= TODAY - dt.timedelta(days=364):
         streak = 0
     day -= dt.timedelta(days=1)
 
-# Card proportions and palette closely follow the reference LeetCode stats card.
-W, H = 600, 390
+# Premium holographic LeetCode dashboard. All displayed metrics remain live API data.
+W, H = 1000, 600
 parts = [
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-    '<rect x="1" y="1" width="598" height="388" rx="7" fill="#101010" stroke="#454545"/>',
-    '<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace" fill="#e8e8e8">',
-    # Simple LeetCode-inspired mark.
-    '<path d="M31 29 L18 43 L31 57 L42 51 L29 44 L40 34" fill="none" stroke="#f5f5f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
-    '<path d="M31 29 L40 34" fill="none" stroke="#f7a928" stroke-width="4" stroke-linecap="round"/>',
-    f'<text x="68" y="51" font-size="27" font-weight="700">{escape(USERNAME)}</text>',
-    f'<text x="565" y="49" text-anchor="end" font-size="22" font-weight="700">#{ranking:,}</text>',
+    """<defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070d1d"/><stop offset=".52" stop-color="#10152f"/><stop offset="1" stop-color="#17102e"/></linearGradient>
+      <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54f4e8"/><stop offset=".48" stop-color="#7c83ff"/><stop offset="1" stop-color="#ed7bff"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#172747" stop-opacity=".94"/><stop offset="1" stop-color="#0b1328" stop-opacity=".94"/></linearGradient>
+      <radialGradient id="aura"><stop stop-color="#2ce4ec" stop-opacity=".34"/><stop offset=".55" stop-color="#7567ff" stop-opacity=".14"/><stop offset="1" stop-color="#7567ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="orb"><stop stop-color="#e6ffff"/><stop offset=".12" stop-color="#70f7f0"/><stop offset=".42" stop-color="#6678ff"/><stop offset=".76" stop-color="#282e70"/><stop offset="1" stop-color="#11172f"/></radialGradient>
+      <linearGradient id="easy" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#39e6b0"/><stop offset="1" stop-color="#8bffbb"/></linearGradient>
+      <linearGradient id="medium" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffc45d"/><stop offset="1" stop-color="#fff0a3"/></linearGradient>
+      <linearGradient id="hard" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff668e"/><stop offset="1" stop-color="#ffb0d0"/></linearGradient>
+      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+      <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#8ea9ff" stroke-opacity=".075" stroke-width="1"/></pattern>
+      <style>
+        @keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+        @keyframes orbit {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes counter {from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+        @keyframes pulse {0%,100%{opacity:.45}50%{opacity:1}}
+        @keyframes scan {0%{transform:translateY(-180px)}100%{transform:translateY(220px)}}
+        .float{animation:float 6s ease-in-out infinite}.orbit{transform-origin:205px 245px;animation:orbit 28s linear infinite}.counter{transform-origin:205px 245px;animation:counter 19s linear infinite}.pulse{animation:pulse 3.4s ease-in-out infinite}.scan{animation:scan 8s linear infinite}
+        text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf6ff}
+        .muted{fill:#91a4c8}.micro{font-size:11px;letter-spacing:2.4px;font-weight:700}.label{font-size:14px;letter-spacing:1.6px;font-weight:700}.number{font-size:30px;font-weight:800}.panel{fill:url(#glass);stroke:#6d8bb8;stroke-opacity:.3;stroke-width:1.2}
+      </style>
+    </defs>""",
+    '<rect width="1000" height="600" rx="28" fill="url(#bg)"/>',
+    '<rect width="1000" height="600" rx="28" fill="url(#grid)"/>',
+    '<ellipse cx="215" cy="240" rx="240" ry="230" fill="url(#aura)"/>',
+    '<ellipse cx="810" cy="90" rx="230" ry="160" fill="#7b55ff" opacity=".12" filter="url(#soft)"/>',
+    '<rect x="8" y="8" width="984" height="584" rx="24" fill="none" stroke="url(#edge)" stroke-width="2" opacity=".9"/>',
+    '<path d="M34 70V34H70 M930 34H966V70 M34 530V566H70 M930 566H966V530" fill="none" stroke="url(#edge)" stroke-width="2.5" opacity=".9"/>',
+    '<g opacity=".25" stroke="#93baff" fill="none"><path d="M0 120H1000M0 395H1000"/></g>',
+    '<text x="54" y="54" class="micro" fill="#79f5e8">LIVE ALGORITHM PROFILE / 01</text>',
+    f'<text x="54" y="103" font-size="35" font-weight="800">{escape(USERNAME)}</text>',
+    '<text x="56" y="128" class="micro muted">PROBLEM SOLVING · CONSISTENCY · GROWTH</text>',
+    '<g transform="translate(745 48)"><rect width="205" height="38" rx="19" fill="#102e38" stroke="#43e8d1" stroke-opacity=".8"/><circle cx="21" cy="19" r="5" fill="#53f4d5" filter="url(#glow)"/><text x="38" y="24" font-size="12" font-weight="700" letter-spacing="1.4" fill="#a8fff0">LIVE LEETCODE DATA</text></g>',
+    # Floating holographic orb with multiple orbital planes.
+    '<g class="float">',
+    '<circle cx="205" cy="245" r="150" fill="none" stroke="#7e9cff" stroke-opacity=".16"/>',
+    '<circle cx="205" cy="245" r="126" fill="url(#aura)" opacity=".7"/>',
+    '<circle cx="205" cy="245" r="81" fill="url(#orb)" opacity=".92" stroke="#8ef8f0" stroke-opacity=".65" stroke-width="1.5"/>',
+    '<circle cx="205" cy="245" r="68" fill="none" stroke="#d4ffff" stroke-opacity=".26"/>',
+    '<g class="orbit"><ellipse cx="205" cy="245" rx="132" ry="48" fill="none" stroke="#5df5e6" stroke-width="2" opacity=".75"/><circle cx="337" cy="245" r="5" fill="#a7fff4" filter="url(#glow)"/></g>',
+    '<g class="counter"><ellipse cx="205" cy="245" rx="54" ry="139" fill="none" stroke="#b38cff" stroke-width="1.8" opacity=".8"/><circle cx="205" cy="106" r="4" fill="#e9b7ff" filter="url(#glow)"/></g>',
+    '<ellipse cx="205" cy="245" rx="114" ry="114" fill="none" stroke="#8da5ff" stroke-opacity=".3" stroke-dasharray="3 8"/>',
+    '<path d="M91 245H319M205 131V359" stroke="#a9e9ff" stroke-opacity=".18" stroke-dasharray="3 7"/>',
+    '<text x="205" y="239" text-anchor="middle" font-size="54" font-weight="800" filter="url(#glow)">' + str(total_solved) + '</text>',
+    '<text x="205" y="264" text-anchor="middle" class="micro" fill="#c4fff7">SOLVED</text>',
+    '<text x="205" y="390" text-anchor="middle" class="micro muted">HOLOGRAPHIC PERFORMANCE CORE</text>',
+    '</g>',
+    # Rank panel.
+    '<g class="float" style="animation-delay:-2s"><rect x="62" y="418" width="286" height="88" rx="16" class="panel"/>',
+    '<text x="84" y="446" class="micro muted">GLOBAL LEETCODE RANK</text>',
+    f'<text x="84" y="482" font-size="29" font-weight="800" fill="#e8f7ff">#{ranking:,}</text>',
+    '<path d="M270 466l12-12 12 7 17-23 13 8" fill="none" stroke="#62eee0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle cx="324" cy="446" r="4" fill="#a3fff4" filter="url(#glow)"/></g>',
 ]
-# Total solved circular badge.
-parts += [
-    '<circle cx="91" cy="158" r="49" fill="none" stroke="#414141" stroke-width="7"/>',
-    '<path d="M91 109 A49 49 0 0 1 99 110" fill="none" stroke="#f7a928" stroke-width="7" stroke-linecap="round"/>',
-    f'<text x="91" y="169" text-anchor="middle" font-size="35" font-weight="700">{total_solved}</text>',
-]
-bar_x, bar_w = 230, 335
-for index, (difficulty, color, denominator) in enumerate([
-    ("Easy", "#70b85a", 979),
-    ("Medium", "#f0b34d", 2160),
-    ("Hard", "#e45c62", 999),
+# Difficulty panels with live accepted-solution counts and proportional progress bars.
+for index, (difficulty, color, gradient, denominator) in enumerate([
+    ("EASY", "#73efb9", "easy", 979),
+    ("MEDIUM", "#ffd27a", "medium", 2160),
+    ("HARD", "#ff8caf", "hard", 999),
 ]):
-    y = 116 + index * 57
-    value = difficulty_counts[difficulty]
+    y = 150 + index * 94
+    value = difficulty_counts[difficulty.title()]
     fraction = min(1, value / denominator)
     parts.extend([
-        f'<text x="{bar_x}" y="{y}" font-size="22" font-weight="700">{difficulty}</text>',
-        f'<text x="{bar_x + bar_w}" y="{y}" text-anchor="end" font-size="21" font-weight="700">{value} / {denominator}</text>',
-        f'<rect x="{bar_x}" y="{y + 9}" width="{bar_w}" height="6" rx="3" fill="#414141"/>',
-        f'<rect x="{bar_x}" y="{y + 9}" width="{bar_w * fraction:.1f}" height="6" rx="3" fill="{color}"/>',
+        f'<g class="float" style="animation-delay:-{index * 1.2}s">',
+        f'<rect x="405" y="{y}" width="545" height="76" rx="16" class="panel"/>',
+        f'<circle cx="435" cy="{y+27}" r="5" fill="{color}" filter="url(#glow)"/>',
+        f'<text x="455" y="{y+32}" class="label" fill="{color}">{difficulty}</text>',
+        f'<text x="920" y="{y+34}" text-anchor="end" font-size="25" font-weight="800">{value:,} <tspan class="muted" font-size="17">/ {denominator:,}</tspan></text>',
+        f'<rect x="430" y="{y+52}" width="490" height="7" rx="3.5" fill="#293653"/>',
+        f'<rect x="430" y="{y+52}" width="{490*fraction:.1f}" height="7" rx="3.5" fill="url(#{gradient})"/>',
+        '</g>',
     ])
-parts += [
-    '<path d="M12 238 H588" stroke="#3e3e3e" stroke-width="1"/>',
-    '<text x="22" y="263" font-size="19">Heatmap (Last 52 Weeks)</text>',
-]
-# Calendar grid: 52 columns x 7 rows, with a 2px gap.
-cell, gap = 9, 2
+# Heatmap panel.
+parts.extend([
+    '<rect x="62" y="520" width="888" height="54" rx="13" fill="#0b1429" stroke="#7792c0" stroke-opacity=".3"/>',
+    '<text x="80" y="542" class="micro muted">52-WEEK SUBMISSION MATRIX</text>',
+    f'<text x="930" y="542" text-anchor="end" font-size="12" fill="#8ea5c8">{total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  {max_streak} DAY BEST STREAK</text>',
+])
+# Dense 52-week calendar across the lower panel; each cell is date-addressable.
+cell, gap = 11, 4
 step = cell + gap
-left, top = 22, 278
-colors = ["#171d19", "#0e4429", "#006d32", "#26a641", "#39d353"]
+left, top = 80, 550
+colors = ["#19243a", "#075b58", "#078c80", "#25cbb1", "#a0fff0"]
 for week in range(52):
     for dow in range(7):
         day = START + dt.timedelta(days=week * 7 + dow)
@@ -143,13 +190,14 @@ for week in range(52):
         x, y = left + week * step, top + dow * step
         title = f"{day.isoformat()}: {count} submission(s)"
         parts.append(
-            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1.5" '
+            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" '
             f'fill="{colors[level(count)]}"><title>{escape(title)}</title></rect>'
         )
 parts.extend([
-    f'<text x="{left}" y="375" font-size="10">{START.isoformat()}</text>',
-    f'<text x="578" y="375" text-anchor="end" font-size="10">{TODAY.isoformat()}</text>',
-    '</g></svg>'
+    '<text x="80" y="592" font-size="10" class="muted">' + START.isoformat() + '</text>',
+    '<text x="930" y="592" text-anchor="end" font-size="10" class="muted">' + TODAY.isoformat() + '</text>',
+    '<path class="scan" d="M50 160H950" stroke="#8fffee" stroke-opacity=".12" stroke-width="2"/>',
+    '</svg>'
 ])
 Path("leetcode-heatmap.svg").write_text("\n".join(parts), encoding="utf-8")
 
