@@ -1,0 +1,19 @@
+{
+  "featured": [
+    "C++",
+    "Python",
+    "JavaScript",
+    "React",
+    "Node.js"
+  ],
+  "manual": [
+    "TypeScript",
+    "Express",
+    "Cloudflare Workers",
+    "D1",
+    "R2",
+    "Git",
+    "SQL"
+  ],
+  "maxSkills": 14
+}
