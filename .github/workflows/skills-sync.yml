@@ -1,0 +1,51 @@
+name: Sync Live Skill Carousel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'skills.json'
+      - 'scripts/sync_skills.mjs'
+      - '.github/workflows/skills-sync.yml'
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-skill-carousel
+  cancel-in-progress: false
+
+jobs:
+  sync-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Detect repository languages and update animated banner
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/sync_skills.mjs
+
+      - name: Commit updated banner
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add unified_3d_github_profile.svg
+          if git diff --cached --quiet; then
+            echo "Skill carousel is already up to date."
+          else
+            git commit -m "chore: refresh live animated skill carousel"
+            git pull --rebase origin main
+            git push
+          fi
