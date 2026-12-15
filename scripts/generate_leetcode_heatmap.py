@@ -274,6 +274,9 @@ except OSError:
 def rounded(draw, box, radius, fill, outline=None, width=1):
     draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
 
+def shade(rgb, factor):
+    return tuple(max(0, min(255, int(ch * factor))) for ch in rgb)
+
 def panel(draw, box, radius=17):
     x1,y1,x2,y2=box
     rounded(draw,(x1+3,y1+7,x2+3,y2+8),radius,(0,0,0,145))
