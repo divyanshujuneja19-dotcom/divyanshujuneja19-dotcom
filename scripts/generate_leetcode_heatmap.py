@@ -353,12 +353,20 @@ for frame in range(FRAME_COUNT):
     d.rounded_rectangle((759,352,850,375),radius=9,fill=(8,39,39,255),outline=(53,195,165,190),width=1)
     d.text((804,364),"3D VOXEL MAP",font=f_small,anchor="mm",fill=(145,255,218,255))
 
-    # Actual isometric voxel blocks. Each cell has a top, left wall and right wall,
-    # with a cast shadow and a highlight on its upper edge (not a flat rectangle).
-    base_x,base_y=83,430
-    vx,vy=15.15,-1.50       # weekly isometric axis
-    rx,ry=2.05,9.8          # day axis
-    half_w,half_h=6.0,3.5
+    # Isometric contribution platform: a balanced, readable 3D matrix.
+    # The weekly axis is almost horizontal, avoiding the overly steep ribbon look.
+    base_x,base_y=91,411
+    vx,vy=15.0,-0.62        # weekly axis: 52 weeks across the panel
+    rx,ry=1.15,12.0         # weekday axis: seven clearly separated rows
+    half_w,half_h=6.1,4.0
+    plane=[(base_x-13,base_y-5),(base_x+51*vx+13,base_y+51*vy-5),
+           (base_x+51*vx+7*rx+13,base_y+51*vy+7*ry+5),
+           (base_x+7*rx-13,base_y+7*ry+5)]
+    d.polygon([(x+4,y+15) for x,y in plane],fill=(0,0,0,125))
+    d.polygon([(x,y+9) for x,y in plane],fill=(5,17,32,255),outline=(27,191,190,150))
+    d.polygon(plane,fill=(9,21,39,220),outline=(69,211,210,125))
+    d.line((plane[0][0],plane[0][1],plane[1][0],plane[1][1]),
+           fill=(114,255,236,165),width=2)
     for week in range(52):
         for dow in range(7):
             day=START+dt.timedelta(days=week*7+dow)
@@ -385,23 +393,21 @@ for frame in range(FRAME_COUNT):
             if count and abs(week-((frame*2.2)%52))<2:
                 d.ellipse((x-4,y-3,x+4,y+3),fill=(210,255,230,95))
 
-    # Floating holographic orbital arcs around the voxel plane.
-    orbit_y=517
-    for k in range(3):
-        offset=phase+k*math.pi/3
-        d.arc((160+k*15,orbit_y-22-k*3,850-k*15,orbit_y+28+k*3),
-              int((offset*180/math.pi)%360),int((offset*180/math.pi)%360)+155,
-              fill=(83,231,210,45+k*15),width=2)
-    # Animated scan light glides over raised cube tops.
-    beam_x=80+(frame*38)%830
-    d.line((beam_x,406,beam_x-20,510),fill=(130,255,228,65),width=3)
-    d.line((beam_x+2,406,beam_x-18,510),fill=(185,255,244,30),width=7)
+    # Restrained holographic base rings and a scanning beam above the platform.
+    d.arc((205,452,820,535),8,170,fill=(71,236,220,125),width=2)
+    d.arc((230,458,795,526),190,345,fill=(142,111,255,105),width=2)
+    beam_x=91+(frame*34)%790
+    d.line((beam_x,365,beam_x-12,474),fill=(130,255,228,105),width=2)
+    d.line((beam_x+2,365,beam_x-10,474),fill=(185,255,244,40),width=6)
 
-    d.text((54,568),START.isoformat(),font=f_small,fill=(189,204,225,255))
-    d.text((946,568),TODAY.isoformat(),font=f_small,anchor="ra",fill=(189,204,225,255))
-    d.text((500,606),
-      f"● LIVE LEETCODE DATA  ·  {total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  AUTO-REFRESH 30 MIN",
-      font=f_small,anchor="mm",fill=(160,194,211,255))
+    d.text((54,550),START.isoformat(),font=f_small,fill=(189,204,225,255))
+    d.text((946,550),TODAY.isoformat(),font=f_small,anchor="ra",fill=(189,204,225,255))
+    d.rounded_rectangle((220,574,780,612),radius=16,fill=(7,17,34,235),outline=(70,188,190,115),width=1)
+    d.ellipse((241,589,249,597),fill=(81,245,192,255))
+    d.text((260,583),f"{total_submissions:,} SUBMISSIONS",font=f_small,fill=(210,230,249,255))
+    d.text((430,583),f"{active_days} ACTIVE DAYS",font=f_small,fill=(210,230,249,255))
+    d.text((580,583),f"{max_streak} DAY BEST STREAK",font=f_small,fill=(210,230,249,255))
+    d.text((500,601),"AUTO-SYNC EVERY 30 MIN",font=f_small,anchor="mm",fill=(116,230,221,255))
     frames.append(im.convert("RGB").quantize(colors=160))
 
 frames[0].save("leetcode-holographic.gif",save_all=True,append_images=frames[1:],
