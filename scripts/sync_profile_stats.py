@@ -269,6 +269,100 @@ parts.extend([
 ])
 Path("3d_animated_contribution_space_invaders.svg").write_text("\\n".join(parts), encoding="utf-8")
 
+# Premium contribution calendar: familiar GitHub weekly grid, rendered as raised
+# beveled tiles with side walls, soft shadows, glass panels and live summary metrics.
+CW, CH = 1100, 430
+cell, gap = 13, 4
+grid_x, grid_y = 76, 154
+grid_w = 53 * (cell + gap) - gap
+best_day = max(days.items(), key=lambda item: (item[1], item[0])) if days else (TODAY, 0)
+best_date, best_count = best_day
+contrib_months = []
+last_month = None
+for week in range(53):
+    first = START + timedelta(days=week * 7)
+    if first > TODAY:
+        break
+    if first.month != last_month:
+        contrib_months.append((week, first.strftime("%b")))
+        last_month = first.month
+
+def hex_rgb(value):
+    value = value.lstrip("#")
+    return tuple(int(value[i:i+2], 16) for i in (0, 2, 4))
+
+def hex_shade(value, factor):
+    rgb = hex_rgb(value)
+    return "#%02X%02X%02X" % tuple(max(0, min(255, int(c * factor))) for c in rgb)
+
+heat = ["#17152B", "#5420A6", "#7C3AED", "#A855F7", "#F472B6"]
+contrib_parts = [
+    f'<svg xmlns="http://www.w3.org/2000/svg" width="{CW}" height="{CH}" viewBox="0 0 {CW} {CH}">',
+    '<defs>',
+    '<linearGradient id="ca-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080817"/><stop offset=".52" stop-color="#160D2B"/><stop offset="1" stop-color="#071C2C"/></linearGradient>',
+    '<linearGradient id="ca-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F472B6"/><stop offset=".52" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>',
+    '<linearGradient id="ca-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".105"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".018"/></linearGradient>',
+    '<filter id="ca-shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="3"/></filter>',
+    '</defs>',
+    '<rect width="1100" height="430" rx="26" fill="url(#ca-bg)"/>',
+    '<rect x="8" y="8" width="1084" height="414" rx="24" fill="url(#ca-glass)" stroke="url(#ca-edge)" stroke-width="1.8"/>',
+    '<path d="M34 54 Q550 -30 1066 54" fill="none" stroke="#B794F6" stroke-opacity=".13" stroke-width="1"/>',
+    '<text x="42" y="57" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="27" font-weight="700">Contribution Activity</text>',
+    f'<text x="43" y="84" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="14">{total:,} contributions in the last year</text>',
+    '<text x="825" y="57" fill="#A78BFA" font-family="monospace" font-size="10" letter-spacing="1.5">LIVE GITHUB TELEMETRY</text>',
+    '<g font-family="monospace" font-size="10" fill="#A5A0C6"><text x="842" y="91">LESS</text>',
+]
+for i, color in enumerate(heat):
+    contrib_parts.append(f'<rect x="{884+i*21}" y="78" width="15" height="15" rx="4" fill="{color}" stroke="#FFFFFF" stroke-opacity=".13"/>')
+contrib_parts.append('<text x="997" y="91">MORE</text></g>')
+for week, month in contrib_months:
+    x = grid_x + week * (cell + gap)
+    contrib_parts.append(f'<text x="{x}" y="128" fill="#A7A0C9" font-family="monospace" font-size="11">{month}</text>')
+for row, label in [(0, "Mon"), (2, "Wed"), (4, "Fri")]:
+    y = grid_y + row * (cell + gap) + 10
+    contrib_parts.append(f'<text x="43" y="{y}" fill="#9189B8" font-family="monospace" font-size="10">{label}</text>')
+for week in range(53):
+    for dow in range(7):
+        day = START + timedelta(days=week * 7 + dow)
+        if day > TODAY:
+            continue
+        count = days.get(day, 0)
+        lvl = level(count)
+        x = grid_x + week * (cell + gap)
+        y = grid_y + dow * (cell + gap)
+        h = 2 + lvl * 2.1
+        top = heat[lvl]
+        title = escape(f"{day.isoformat()} · {count} contributions")
+        contrib_parts.append(f'<rect x="{x+1}" y="{y+3}" width="{cell}" height="{cell}" rx="3" fill="#000000" opacity=".52" filter="url(#ca-shadow)"/>')
+        if lvl:
+            contrib_parts.append(f'<path d="M{x} {y+3} l{cell} 0 l0 {h} l-{cell} 0 Z" fill="{hex_shade(top,.42)}"/>')
+            contrib_parts.append(f'<path d="M{x+cell} {y} l3 2 l0 {cell} l-3 {h+1} Z" fill="{hex_shade(top,.66)}"/>')
+            contrib_parts.append(f'<rect x="{x}" y="{y-h}" width="{cell}" height="{cell}" rx="3" fill="{top}" stroke="{hex_shade(top,1.35)}" stroke-width=".8"><title>{title}</title></rect>')
+            contrib_parts.append(f'<path d="M{x+2} {y-h+2} h{cell-4}" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="1"/>')
+            if lvl >= 3:
+                contrib_parts.append(f'<rect x="{x+2}" y="{y-h+2}" width="{cell-4}" height="2" rx="1" fill="#FFFFFF" opacity=".20"/>')
+        else:
+            contrib_parts.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{top}" stroke="#8B5CF6" stroke-opacity=".10" stroke-width=".5"><title>{title}</title></rect>')
+contrib_parts.append(f'<path d="M{grid_x-4} 287 H{grid_x+grid_w+5}" stroke="url(#ca-edge)" stroke-opacity=".25"/>')
+metrics = [
+    (44, "#F472B6", f"{total:,}", "TOTAL CONTRIBUTIONS", "Last 12 months"),
+    (310, "#C084FC", str(best_count), "BEST DAY", best_date.strftime("%b %d")),
+    (575, "#22D3EE", f"{longest} days", "LONGEST STREAK", "Consecutive active days"),
+    (840, "#FBBF24", f"{current} days", "CURRENT STREAK", "As of " + TODAY.strftime("%b %d")),
+]
+for x, color, value, label, note in metrics:
+    contrib_parts.append(f'<text x="{x}" y="337" fill="{color}" font-family="Arial,sans-serif" font-size="29" font-weight="700">{escape(value)}</text>')
+    contrib_parts.append(f'<text x="{x+1}" y="360" fill="#C4B5FD" font-family="monospace" font-size="10" letter-spacing="1.3">{label}</text>')
+    contrib_parts.append(f'<text x="{x+1}" y="380" fill="#8E8AAE" font-family="Arial,sans-serif" font-size="10">{escape(note)}</text>')
+contrib_parts.extend([
+    f'<text x="43" y="407" fill="#777493" font-family="monospace" font-size="9">{START.isoformat()}</text>',
+    f'<text x="1055" y="407" text-anchor="end" fill="#777493" font-family="monospace" font-size="9">{TODAY.isoformat()}</text>',
+    '<path d="M35 393 H1065" stroke="#A78BFA" stroke-opacity=".12"/>',
+    '<text x="550" y="407" text-anchor="middle" fill="#9B95BC" font-family="monospace" font-size="9" letter-spacing="1">GITHUB CONTRIBUTION GRAPH · AUTO-SYNC EVERY 30 MIN</text>',
+    '</svg>',
+])
+Path("contribution-activity-3d.svg").write_text("\n".join(contrib_parts), encoding="utf-8")
+
 # Avatar image bytes are embedded in the SVG so GitHub can render the profile photo reliably.
 # Generate the classic dark GitHub stats card, with live repository and language metrics.
 LANG_COLORS = ["#388BFD", "#F1E05A", "#563D7C", "#3572A5", "#E34C26", "#F34B7D"]
