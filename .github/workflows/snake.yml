@@ -25,7 +25,7 @@ jobs:
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
       - name: Add premium 3D finish to the animated snake
-        run: node .github/scripts/enhance-snake.mjs dist/github-contribution-grid-snake-dark.svg
+        run: sudo node .github/scripts/enhance-snake.mjs dist/github-contribution-grid-snake-dark.svg
 
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
