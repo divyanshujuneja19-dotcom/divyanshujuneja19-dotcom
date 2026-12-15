@@ -77,7 +77,7 @@ const replacement = '<!-- LIVE SKILL CAROUSEL: GitHub repository languages + ski
 svg = svg.slice(0,start) + replacement + svg.slice(end + endMarker.length);
 const keyframes = '@keyframes skill-marquee{from{transform:translateX(0)}to{transform:translateX(-' + trackWidth + 'px)}}';
 if (svg.includes("@keyframes skill-marquee{")) {
-  svg = svg.replace(/@keyframes skill-marquee\{[^}]*\}/, keyframes);
+  svg = svg.replace(/@keyframes skill-marquee[^\n]*/, keyframes);
 } else {
   svg = svg.replace("</style>", '.skill-track{animation:skill-marquee 30s linear infinite;will-change:transform}\n' + keyframes + '\n@media(prefers-reduced-motion:reduce){.skill-track{animation:none}}\n</style>');
 }
