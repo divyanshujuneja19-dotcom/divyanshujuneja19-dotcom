@@ -353,22 +353,25 @@ for frame in range(FRAME_COUNT):
     d.rounded_rectangle((759,352,850,375),radius=9,fill=(8,39,39,255),outline=(53,195,165,190),width=1)
     d.text((804,364),"3D VOXEL MAP",font=f_small,anchor="mm",fill=(145,255,218,255))
 
-    # Isometric contribution platform: a balanced, readable 3D matrix.
-    # The weekly axis is almost horizontal, avoiding the overly steep ribbon look.
-    base_x,base_y=91,411
-    vx,vy=15.0,-0.62        # weekly axis: 52 weeks across the panel
-    rx,ry=1.15,12.0         # weekday axis: seven clearly separated rows
-    half_w,half_h=6.1,4.0
-    plane=[(base_x-13,base_y-5),(base_x+51*vx+13,base_y+51*vy-5),
-           (base_x+51*vx+7*rx+13,base_y+51*vy+7*ry+5),
-           (base_x+7*rx-13,base_y+7*ry+5)]
-    d.polygon([(x+4,y+15) for x,y in plane],fill=(0,0,0,125))
-    d.polygon([(x,y+9) for x,y in plane],fill=(5,17,32,255),outline=(27,191,190,150))
-    d.polygon(plane,fill=(9,21,39,220),outline=(69,211,210,125))
+    # Wide floating isometric calendar: broad readable rows, deep cube sides,
+    # a solid glass plinth and no distracting orbital loop beneath the data.
+    base_x,base_y=100,397
+    vx,vy=14.9,-0.28
+    rx,ry=1.0,15.0
+    half_w,half_h=6.0,5.0
+    plane=[(base_x-18,base_y-7),(base_x+51*vx+18,base_y+51*vy-7),
+           (base_x+51*vx+7*rx+18,base_y+51*vy+7*ry+10),
+           (base_x+7*rx-18,base_y+7*ry+10)]
+    d.polygon([(x+5,y+19) for x,y in plane],fill=(0,0,0,155))
+    d.polygon([(x,y+12) for x,y in plane],fill=(3,9,22,255),outline=(35,205,190,190))
+    d.polygon(plane,fill=(8,20,38,255),outline=(86,231,218,180))
     d.line((plane[0][0],plane[0][1],plane[1][0],plane[1][1]),
-           fill=(114,255,236,165),width=2)
-    for week in range(52):
-        for dow in range(7):
+           fill=(151,255,239,210),width=2)
+    d.line((plane[1][0],plane[1][1],plane[2][0],plane[2][1]),
+           fill=(128,104,255,150),width=2)
+    # Draw back rows first so front voxel faces naturally overlap in perspective.
+    for dow in range(7):
+        for week in range(52):
             day=START+dt.timedelta(days=week*7+dow)
             if day>TODAY: continue
             count=counts.get(day,0)
@@ -376,38 +379,34 @@ for frame in range(FRAME_COUNT):
             top=heat_colors[lev]
             x=base_x+week*vx+dow*rx
             y=base_y+week*vy+dow*ry
-            depth=5+lev*1.2
-            # Shadow below and behind each voxel.
-            shadow=[(x-half_w+2,y+half_h+depth+2),(x+2,y+half_h+depth+2),
-                    (x+half_w+2,y+2*half_h+depth+2),(x+2,y+3*half_h+depth+2)]
-            d.polygon(shadow,fill=(0,0,0,105))
-            # Left and right vertical faces create real cube volume.
+            depth=8+lev*1.8
+            shadow=[(x-half_w+2,y+half_h+depth+3),(x+2,y+half_h+depth+3),
+                    (x+half_w+2,y+2*half_h+depth+3),(x+2,y+3*half_h+depth+3)]
+            d.polygon(shadow,fill=(0,0,0,135))
             left_face=[(x-half_w,y),(x,y+half_h),(x,y+half_h+depth),(x-half_w,y+depth)]
             right_face=[(x,y+half_h),(x+half_w,y),(x+half_w,y+depth),(x,y+half_h+depth)]
-            d.polygon(left_face,fill=(*shade(top,.48),255),outline=(4,22,25,255))
-            d.polygon(right_face,fill=(*shade(top,.68),255),outline=(4,22,25,255))
-            # Diamond top face, brighter and slightly reflective.
+            d.polygon(left_face,fill=(*shade(top,.38),255),outline=(3,18,29,255))
+            d.polygon(right_face,fill=(*shade(top,.58),255),outline=(3,18,29,255))
             top_face=[(x-half_w,y),(x,y-half_h),(x+half_w,y),(x,y+half_h)]
-            d.polygon(top_face,fill=(*top,255),outline=(*shade(top,1.35),255))
-            d.line((x-half_w+1,y-1,x,y-half_h+1),fill=(218,255,229,150),width=1)
+            d.polygon(top_face,fill=(*top,255),outline=(*shade(top,1.65),255))
+            d.line((x-half_w+1,y-1,x,y-half_h+1),fill=(230,255,249,190),width=1)
+            d.line((x,y-half_h+1,x+half_w-1,y-1),fill=(*shade(top,1.35),180),width=1)
             if count and abs(week-((frame*2.2)%52))<2:
-                d.ellipse((x-4,y-3,x+4,y+3),fill=(210,255,230,95))
+                d.ellipse((x-3,y-2,x+3,y+2),fill=(220,255,239,125))
 
-    # Restrained holographic base rings and a scanning beam above the platform.
-    d.arc((205,452,820,535),8,170,fill=(71,236,220,125),width=2)
-    d.arc((230,458,795,526),190,345,fill=(142,111,255,105),width=2)
-    beam_x=91+(frame*34)%790
-    d.line((beam_x,365,beam_x-12,474),fill=(130,255,228,105),width=2)
-    d.line((beam_x+2,365,beam_x-10,474),fill=(185,255,244,40),width=6)
+    # A narrow animated scan bar crosses the actual data plane, not empty space.
+    beam_x=100+(frame*33)%790
+    d.line((beam_x,366,beam_x-8,481),fill=(130,255,228,135),width=2)
+    d.line((beam_x+2,366,beam_x-6,481),fill=(185,255,244,48),width=7)
 
-    d.text((54,550),START.isoformat(),font=f_small,fill=(189,204,225,255))
-    d.text((946,550),TODAY.isoformat(),font=f_small,anchor="ra",fill=(189,204,225,255))
-    d.rounded_rectangle((220,574,780,612),radius=16,fill=(7,17,34,235),outline=(70,188,190,115),width=1)
-    d.ellipse((241,589,249,597),fill=(81,245,192,255))
-    d.text((260,583),f"{total_submissions:,} SUBMISSIONS",font=f_small,fill=(210,230,249,255))
-    d.text((430,583),f"{active_days} ACTIVE DAYS",font=f_small,fill=(210,230,249,255))
-    d.text((580,583),f"{max_streak} DAY BEST STREAK",font=f_small,fill=(210,230,249,255))
-    d.text((500,601),"AUTO-SYNC EVERY 30 MIN",font=f_small,anchor="mm",fill=(116,230,221,255))
+    d.text((54,548),START.isoformat(),font=f_small,fill=(189,204,225,255))
+    d.text((946,548),TODAY.isoformat(),font=f_small,anchor="ra",fill=(189,204,225,255))
+    d.rounded_rectangle((200,574,800,614),radius=17,fill=(7,17,34,245),outline=(70,188,190,150),width=1)
+    d.ellipse((220,589,229,598),fill=(81,245,192,255))
+    d.text((240,583),f"{total_submissions:,} SUBMISSIONS",font=f_small,fill=(210,230,249,255))
+    d.text((420,583),f"{active_days} ACTIVE DAYS",font=f_small,fill=(210,230,249,255))
+    d.text((575,583),f"{max_streak} DAY BEST STREAK",font=f_small,fill=(210,230,249,255))
+    d.text((500,602),"LIVE TELEMETRY  /  AUTO-SYNC EVERY 30 MIN",font=f_small,anchor="mm",fill=(116,230,221,255))
     frames.append(im.convert("RGB").quantize(colors=160))
 
 frames[0].save("leetcode-holographic.gif",save_all=True,append_images=frames[1:],
