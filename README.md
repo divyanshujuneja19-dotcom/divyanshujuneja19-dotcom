@@ -10,6 +10,7 @@
 
 <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0891B2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories"><img src="https://img.shields.io/badge/Explore_Projects-GitHub-0891B2?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repositories"/></a>
+<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/LeetCode-View_Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode profile"/></a>
 
 </div>
 
