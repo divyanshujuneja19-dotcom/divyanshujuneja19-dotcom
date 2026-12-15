@@ -162,40 +162,9 @@ replace_snapshot_text("metric-github-repos", public_repos)
 replace_snapshot_text("snapshot-updated", f"Updated {STAMP}  ·  Metrics from GitHub & LeetCode")
 snapshot_path.write_text(snapshot_svg, encoding="utf-8")
 
-# Update the telemetry section embedded in the long-form animated profile SVG.
-svg_path = Path("unified_3d_github_profile.svg")
-svg = svg_path.read_text(encoding="utf-8")
-start_marker = "<!-- SECTION 5:"
-end_marker = "<!-- SECTION 6:"
-start_at = svg.find(start_marker)
-end_at = svg.find(end_marker, start_at + 1)
-if start_at < 0 or end_at < 0:
-    raise RuntimeError("Could not locate the GitHub telemetry section in unified profile SVG.")
-section = svg[start_at:end_at]
-
-def replace_text(pattern, value, occurrence=0):
-    import re
-    global section
-    matches = list(re.finditer(pattern, section))
-    if occurrence >= len(matches):
-        raise RuntimeError(f"Expected telemetry occurrence {occurrence} for {pattern!r}; found {len(matches)}.")
-    match = matches[occurrence]
-    replacement = match.group(1) + str(value) + match.group(3)
-    section = section[:match.start()] + replacement + section[match.end():]
-
-replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', total, 0)
-replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', total, 0)
-replace_text(r'(<text x="2" y="20" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', current)
-replace_text(r'(<text x="0" y="16" text-anchor="middle" class="stat-num">)(.*?)(</text>)', current)
-replace_text(r'(<text x="172" y="104" text-anchor="middle" class="stat-shadow">)(.*?)(</text>)', longest, 1)
-replace_text(r'(<text x="170" y="100" text-anchor="middle" class="stat-num">)(.*?)(</text>)', longest, 1)
-import re
-section, n1 = re.subn(r'(class="stat-date">SYNCED )(.*?)(</text>)', rf'\g<1>{STAMP}\g<3>', section, count=1)
-section, n2 = re.subn(r'(class="stat-date">AS OF )(.*?)(</text>)', rf'\g<1>{STAMP}\g<3>', section)
-if n1 != 1 or n2 < 3:
-    raise RuntimeError(f"Telemetry date fields were not found as expected (synced={n1}, as_of={n2}).")
-svg = svg[:start_at] + section + svg[end_at:]
-svg_path.write_text(svg, encoding="utf-8")
+# The current unified_3d_github_profile.svg is the hero banner and does not contain
+# the legacy SECTION 5/SECTION 6 telemetry block. Live numeric metrics are written
+# to engineering-snapshot.svg and the dedicated contribution/stat SVGs below.
 
 # Generate a real 52-week isometric contribution matrix in the same arcade palette.
 # The grid uses the actual daily contribution counts; cubes are taller/brighter on busier days.
