@@ -53,7 +53,7 @@ const polish = `
 `;
 
 if (!svg.includes('id="snake-shell"')) {
-  svg = svg.replace(/(<svg\\b[^>]*>)/, `$1${defs}`);
+  svg = svg.replace(/(<svg[^>]*>)/, `$1${defs}`);
   svg = svg.replace("</style>", `</style><style>${polish}</style>`);
   await writeFile(file, svg, "utf8");
 }
