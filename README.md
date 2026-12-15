@@ -23,7 +23,7 @@
 
 I'm a developer who enjoys turning ideas into practical digital experiences. I explore full-stack development, build product-focused projects, and strengthen my problem-solving skills through consistent hands-on practice.
 
-- 🔭 **Building:** [TrustNest](https://trustnest.divyanshujuneja19.workers.dev/) — an India-focused real-estate marketplace
+- 🔭 **Building:** [TrustNest](https://trustnest-production.up.railway.app/) — an India-focused real-estate marketplace
 - 🧩 **Exploring:** browser extensions, full-stack applications, and cloud deployment
 - 🧠 **Practising:** data structures and algorithms with C++
 - 🛠️ **Enjoy:** turning requirements into usable interfaces and maintainable code
@@ -47,7 +47,7 @@ I'm a developer who enjoys turning ideas into practical digital experiences. I e
 <tr>
 <td width="50%" valign="top">
 
-### 🏡 [TrustNest](https://trustnest.divyanshujuneja19.workers.dev/)
+### 🏡 [TrustNest](https://trustnest-production.up.railway.app/)
 **Real estate · Full-stack product**
 
 An India-focused property marketplace concept for buyers, tenants, owners, and agents, designed around clearer discovery and trust-oriented workflows.
@@ -59,7 +59,7 @@ An India-focused property marketplace concept for buyers, tenants, owners, and a
 **Stack:** React · TypeScript · Node.js · Express · SQLite · Cloudflare (migration)
 
 [![Repository](https://img.shields.io/badge/Source_Code-0891B2?style=flat-square&logo=github&logoColor=white)](https://github.com/divyanshujuneja19-dotcom/TrustNest)
-[![Frontend demo](https://img.shields.io/badge/Frontend_Demo-0E7490?style=flat-square&logo=cloudflare&logoColor=white)](https://trustnest.divyanshujuneja19.workers.dev/)
+[![Frontend demo](https://img.shields.io/badge/Frontend_Demo-0E7490?style=flat-square&logo=cloudflare&logoColor=white)](https://trustnest-production.up.railway.app/)
 
 <sub>Demo note: this is the deployed frontend; backend/API migration is still underway.</sub>
 
@@ -209,7 +209,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <div align="center">
 
-<a href="https://trustnest.divyanshujuneja19.workers.dev/"><img src="https://img.shields.io/badge/EXPLORE_TRUSTNEST-0E7490?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Explore TrustNest"/></a>
+<a href="https://trustnest-production.up.railway.app/"><img src="https://img.shields.io/badge/EXPLORE_TRUSTNEST-0E7490?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Explore TrustNest"/></a>
 <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/CONNECT_ON_LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn"/></a>
 <a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/FOLLOW_ON_GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub"/></a>
 <a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/VIEW_LEETCODE-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="View LeetCode"/></a>
