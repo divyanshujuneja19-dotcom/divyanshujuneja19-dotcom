@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add leetcode-holographic.gif engineering-snapshot.svg leetcode-heatmap.svg leetcode-activity-map.svg unified_3d_github_profile.svg 3d_animated_contribution_space_invaders.svg classic-github-stats.svg open-source-contributions.svg
+          git add leetcode-holographic.gif engineering-snapshot.svg leetcode-heatmap.svg leetcode-activity-map.svg unified_3d_github_profile.svg 3d_animated_contribution_space_invaders.svg classic-github-stats.svg open-source-contributions.svg contribution-activity-3d.svg
           if git diff --cached --quiet; then
             echo "Profile SVGs are already up to date."
           else
