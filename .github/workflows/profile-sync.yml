@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: profile-stats-${{ github.ref }}
+  group: profile-repository-sync
   cancel-in-progress: false
 
 permissions:
