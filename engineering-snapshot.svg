@@ -31,7 +31,7 @@
 </g>
 <g class="float2">
  <rect x="329" y="160" width="263" height="138" rx="18" class="panel"/><path d="M349 161H570" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
- <text x="351" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#fcd34d">GITHUB / 2026</text><text x="351" y="245" id="metric-github-commits" class="metric" fill="#fde68a">202</text><text x="351" y="270" class="body">Year-to-date commits</text><text x="351" y="286" class="micro">Contribution commits reported by GitHub</text>
+ <text x="351" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#fcd34d">GITHUB / 2026</text><text x="351" y="245" id="metric-github-commits" class="metric" fill="#fde68a">220</text><text x="351" y="270" class="body">Year-to-date commits</text><text x="351" y="286" class="micro">Contribution commits reported by GitHub</text>
 </g>
 <g class="float">
  <rect x="610" y="160" width="263" height="138" rx="18" class="panel"/><path d="M630 161H851" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
@@ -39,7 +39,7 @@
 </g>
 <g class="float2">
  <rect x="891" y="160" width="261" height="138" rx="18" class="panel"/><path d="M911 161H1130" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
- <text x="913" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#c4b5fd">GITHUB / PORTFOLIO</text><text x="913" y="245" id="metric-github-repos" class="metric" fill="#ddd6fe">6</text><text x="913" y="270" class="body">Public repositories</text><text x="913" y="286" class="micro">Projects, experiments &amp; practice</text>
+ <text x="913" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#c4b5fd">GITHUB / PORTFOLIO</text><text x="913" y="245" id="metric-github-repos" class="metric" fill="#ddd6fe">7</text><text x="913" y="270" class="body">Public repositories</text><text x="913" y="286" class="micro">Projects, experiments &amp; practice</text>
 </g>
 <!-- lower panels -->
 <g class="float2">
