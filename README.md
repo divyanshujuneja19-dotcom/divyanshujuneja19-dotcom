@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg?v=20261215-hero2" width="100%" alt="Divyanshu Juneja — premium animated holographic developer introduction"/>
+<img src="./unified_3d_github_profile.svg?v=live-skills-1" width="100%" alt="Divyanshu Juneja — premium animated holographic developer introduction"/>
 
 <p><b>Learning by building. Improving through problem-solving. Shipping one iteration at a time.</b></p>
 
