@@ -163,6 +163,10 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <div align="center">
 
+<img src="./contribution-activity-3d.svg?v=1" width="100%" alt="Premium 3D GitHub contribution activity calendar with raised beveled tiles, live yearly total, best day, longest streak and current streak"/>
+
+<sub>Contribution counts and streaks are generated from your live GitHub contribution calendar.</sub>
+
 <img src="./classic-github-stats.svg?v=31942ba" width="100%" alt="Classic dark GitHub stats dashboard showing stars, year-to-date commits, pull requests, issues, public repositories, language breakdown, total contributions, current streak and longest streak. Updated every 30 minutes."/>
 
 </div>
