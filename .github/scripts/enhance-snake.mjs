@@ -1,4 +1,4 @@
-import { chmod, readFile, writeFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 
 const file = process.argv[2] ?? "dist/github-contribution-grid-snake-dark.svg";
 let svg = await readFile(file, "utf8");
@@ -55,6 +55,7 @@ const polish = `
 if (!svg.includes('id="snake-shell"')) {
   svg = svg.replace(/(<svg[^>]*>)/, `$1${defs}`);
   svg = svg.replace("</style>", `</style><style>${polish}</style>`);
-  await chmod(file, 0o644);
-  await writeFile(file, svg, "utf8");
+  const tempFile = `${file}.enhanced.tmp`;
+  await writeFile(tempFile, svg, "utf8");
+  await rename(tempFile, file);
 }
