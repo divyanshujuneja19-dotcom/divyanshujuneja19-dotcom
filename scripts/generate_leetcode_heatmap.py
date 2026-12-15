@@ -377,80 +377,59 @@ for frame in range(FRAME_COUNT):
         rounded(d,(414,y+43,414+bar,y+49),3,(*color,255))
         d.line((416,y+44,414+bar-2,y+44),fill=(255,255,255,80),width=1)
 
-    # Floating isometric voxel matrix: each day is a raised 3D tile on a
-    # perspective glass plane, rather than a flat calendar or diagonal ribbon.
+    # Premium 2D contribution calendar: clean, flat, legible and aligned.
     panel(d,(63,438,944,610),18)
-    d.text((83,451),"HOLOGRAPHIC ACTIVITY MATRIX",font=f_micro,fill=(181,215,246,255))
-    d.text((924,451),f"{total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  {max_streak} DAY BEST STREAK",font=f_micro,anchor="ra",fill=(151,190,218,255))
-    d.rounded_rectangle((806,458,923,477),radius=9,fill=(8,49,52,230),outline=(65,231,208,190),width=1)
-    d.text((864,463),"3D VOXEL GRID",font=f_micro,anchor="mm",fill=(126,255,230,255))
+    d.text((83,451),"CONTRIBUTION ACTIVITY",font=f_micro,fill=(188,207,237,255))
+    d.text((924,451),f"{total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  {max_streak} DAY BEST STREAK",font=f_micro,anchor="ra",fill=(151,177,210,255))
 
-    # A perspective glass platform beneath the contribution voxels.
-    plane=[(82,482),(913,459),(936,579),(102,603)]
-    d.polygon(plane,fill=(7,18,35,220),outline=(60,221,213,180))
-    d.line((102,603,936,579),fill=(54,235,217,220),width=2)
-    d.line((82,482,913,459),fill=(149,139,255,180),width=2)
-    # Subtle perspective guide lines on the platform.
-    for k in range(1,8):
-        yy=482+k*14
-        xx1=82+k*2.5
-        xx2=913+k*2.5
-        d.line((xx1,yy,xx2,yy-23),fill=(88,139,185,28),width=1)
-    for k in range(1,13):
-        xx=82+k*64
-        d.line((xx,482-(xx-82)*.027,xx+20,603-(xx-82)*.027),fill=(88,139,185,24),width=1)
-
-    # Month labels follow the 52-week timeline.
+    # Month markers sit above the 52-week grid.
     previous_month=None
     for week in range(52):
         first_day=matrix[week][0][0]
         if first_day.month!=previous_month:
-            mx=88+week*15.85
-            my=476-week*.43
-            d.text((mx,my),first_day.strftime("%b").upper(),font=f_micro,fill=(122,157,199,255))
+            mx=86+week*15.85
+            d.text((mx,478),first_day.strftime("%b").upper(),font=f_micro,fill=(139,158,195,255))
             previous_month=first_day.month
 
-    # Isometric diamonds with dark extruded sides, bevel highlights and
-    # data-driven emerald/cyan luminosity. Perspective gently recedes left.
-    tile_top=486
+    # A restrained 2D matrix: uniform rounded cells, no perspective,
+    # extrusion, scan beam or decorative orbit crossing the data.
+    grid_x=86
+    grid_y=496
+    cell_w=11
+    cell_h=8
+    step_x=15.85
+    step_y=10.4
     for week in range(52):
         for dow in range(7):
             day,count=matrix[week][dow]
             if count is None:
                 continue
             lev=level(count)
-            base=heat_colors[lev]
-            x=86+week*15.85+dow*2.0
-            y=tile_top+week*.43+dow*12.7
-            # Slightly darker inactive cells still catch the holographic edge light.
-            top=base if lev else (23,39,57)
-            front=shade(top,.43)
-            side=shade(top,.30)
-            p0=(x,y); p1=(x+7,y-3.4); p2=(x+14,y); p3=(x+7,y+3.4)
-            # Extruded front and right walls create visible thickness.
-            d.polygon([p0,p3,(x+7,y+8.2),(x,y+4.8)],fill=(*shade(front,.82),255))
-            d.polygon([p3,p2,(x+14,y+4.8),(x+7,y+8.2)],fill=(*side,255))
-            d.polygon([p0,p1,p2,p3],fill=(*top,255),outline=(*shade(top,1.65),220))
-            # Fine upper bevel catches light on every tile; active cells glow.
-            d.line((x+1,y-.2,x+7,y-3.0,x+13,y-.2),fill=(211,255,249,105 if lev else 42),width=1)
-            if lev:
-                d.line((x+2,y+.5,x+7,y-2.0),fill=(232,255,249,150),width=1)
-                if lev>=3:
-                    d.ellipse((x+4,y-2,x+10,y+3),outline=(84,255,219,80),width=1)
+            x=grid_x+week*step_x
+            y=grid_y+dow*step_y
+            if lev==0:
+                fill=(24,32,51,255)
+                outline=(35,45,66,255)
+            else:
+                base=heat_colors[lev]
+                # Flat, carefully stepped palette with a fine luminous edge.
+                fill=(*base,255)
+                outline=(*shade(base,1.20),255)
+            d.rounded_rectangle((x,y,x+cell_w,y+cell_h),radius=2,
+                                fill=fill,outline=outline,width=1)
+            if lev>=3:
+                d.line((x+2,y+1,x+cell_w-2,y+1),
+                       fill=(255,255,255,72),width=1)
 
-    # A slim scanning beam and orbit arc reinforce the holographic depth
-    # without crossing or obscuring the contribution values.
-    beam_x=96+((frame*37)%(52*15))
-    d.line((beam_x,477,beam_x+8,585),fill=(91,255,232,100),width=2)
-    d.line((beam_x+3,477,beam_x+11,585),fill=(179,255,247,38),width=5)
-    phase=2*math.pi*frame/FRAME_COUNT
-    arc_box=(250,555,760,624)
-    d.arc(arc_box,190,350,fill=(69,236,218,125),width=2)
-    d.arc((270,560,740,615),int(190+phase*8),int(290+phase*8),fill=(170,126,255,100),width=2)
+    # Small weekday guides improve scanning without cluttering the matrix.
+    for dow,label in ((0,"M"),(2,"W"),(4,"F")):
+        d.text((72,grid_y+dow*step_y-1),label,font=f_micro,anchor="ra",
+               fill=(105,128,164,255))
 
-    d.text((83,597),START.isoformat(),font=f_micro,fill=(139,169,202,255))
-    d.text((924,597),TODAY.isoformat(),font=f_micro,anchor="ra",fill=(139,169,202,255))
-    d.text((500,630),f"● LIVE LEETCODE TELEMETRY   ·   {total_submissions:,} SUBMISSIONS   ·   AUTO-SYNC 30 MIN",font=f_micro,anchor="mm",fill=(144,225,220,255))
+    # Compact date range and legend-style activity summary.
+    d.text((83,578),START.isoformat(),font=f_micro,fill=(139,169,202,255))
+    d.text((924,578),TODAY.isoformat(),font=f_micro,anchor="ra",fill=(139,169,202,255))
+    d.text((500,600),f"● LIVE LEETCODE DATA   ·   {total_submissions:,} SUBMISSIONS   ·   AUTO-SYNC EVERY 30 MIN",font=f_micro,anchor="mm",fill=(133,211,204,255))
     frames.append(im.convert("RGB").quantize(colors=192))
 
 frames[0].save("leetcode-holographic.gif",save_all=True,append_images=frames[1:],
