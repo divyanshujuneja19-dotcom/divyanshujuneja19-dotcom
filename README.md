@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg?v=1797079955028" width="100%" alt="Divyanshu Juneja — live GitHub contribution dashboard"/>
-
-<h1>Hi, I'm Divyanshu Juneja 👋</h1>
-
-<a href="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Developer+%7C+Problem+Solver+%7C+Builder;Full-stack+development+%7C+C%2B%2B+%7C+Product+thinking;Turning+ideas+into+useful+digital+experiences"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Developer+%7C+Problem+Solver+%7C+Builder;Full-stack+development+%7C+C%2B%2B+%7C+Product+thinking;Turning+ideas+into+useful+digital+experiences" alt="Animated developer introduction"/></a>
+<img src="./unified_3d_github_profile.svg?v=20261215-hero2" width="100%" alt="Divyanshu Juneja — premium animated holographic developer introduction"/>
 
 <p><b>Learning by building. Improving through problem-solving. Shipping one iteration at a time.</b></p>
 
