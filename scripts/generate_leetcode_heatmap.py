@@ -253,7 +253,8 @@ print(
 )
 
 
-# Render a genuinely dimensional voxel-style telemetry card as an animated GIF.
+# Render a premium holographic dashboard with a readable, near-horizontal
+# 52-week matrix. The contribution cells stay date-accurate and data-driven.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math
 
@@ -261,153 +262,159 @@ GW, GH, FRAME_COUNT = 1000, 650, 24
 try:
     FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    f_head = ImageFont.truetype(BOLD, 18)
-    f_small = ImageFont.truetype(FONT, 10)
-    f_num = ImageFont.truetype(BOLD, 38)
+    f_micro = ImageFont.truetype(BOLD, 10)
+    f_small = ImageFont.truetype(FONT, 11)
+    f_label = ImageFont.truetype(BOLD, 15)
+    f_head = ImageFont.truetype(BOLD, 19)
+    f_num = ImageFont.truetype(BOLD, 43)
+    f_rank = ImageFont.truetype(BOLD, 28)
 except OSError:
-    f_head = f_small = f_num = ImageFont.load_default()
+    f_micro = f_small = f_label = f_head = f_num = f_rank = ImageFont.load_default()
 
-# Deep navy environment with radial cyan/violet illumination.
-background = Image.new("RGB", (GW, GH))
-bp = background.load()
-for yy in range(GH):
-    for xx in range(GW):
-        c = max(0, 1-math.sqrt(((xx-190)/620)**2+((yy-180)/450)**2))
-        v = max(0, 1-math.sqrt(((xx-870)/390)**2+((yy-80)/360)**2))
-        bp[xx,yy] = (int(5+10*c+8*v), int(8+15*c+4*v), int(18+32*c+24*v))
+def rounded(draw, box, radius, fill, outline=None, width=1):
+    draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
 
-def shade(rgb, factor):
-    return tuple(max(0,min(255,int(ch*factor))) for ch in rgb)
+def panel(draw, box, radius=17):
+    x1,y1,x2,y2=box
+    rounded(draw,(x1+3,y1+7,x2+3,y2+8),radius,(0,0,0,145))
+    rounded(draw,box,radius,(15,25,47,250),(83,111,159,190),1)
+    draw.line((x1+14,y1+2,x2-14,y1+2),fill=(180,213,255,45),width=1)
 
-frames=[]
-heat_colors=[(23,40,48),(9,105,73),(8,151,84),(26,205,105),(105,255,170)]
-for frame in range(FRAME_COUNT):
+def draw_orb(draw, frame):
+    cx,cy=205,205
+    # Soft radial halo, layered glass rings and a bright central core.
+    for r,alpha in [(112,18),(94,22),(77,26)]:
+        draw.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(48,110,207,alpha))
+    draw.ellipse((cx-73,cy-73,cx+73,cy+73),fill=(13,25,57,255),outline=(94,132,209,220),width=2)
+    draw.ellipse((cx-62,cy-62,cx+62,cy+62),fill=(27,43,91,255),outline=(82,225,222,145),width=2)
+    draw.ellipse((cx-50,cy-50,cx+50,cy+50),fill=(43,69,139,255),outline=(173,152,255,150),width=2)
+    # Animated elliptical orbital paths, restrained so they frame rather than obscure the score.
     phase=2*math.pi*frame/FRAME_COUNT
-    im=background.copy().convert("RGBA")
+    draw.ellipse((cx-103,cy-38,cx+103,cy+38),outline=(83,239,223,170),width=2)
+    draw.arc((cx-111,cy-51,cx+111,cy+51),int(phase*180/math.pi),int(phase*180/math.pi)+205,fill=(187,137,255,220),width=2)
+    draw.arc((cx-86,cy-94,cx+86,cy+94),int(-phase*180/math.pi),int(-phase*180/math.pi)+190,fill=(98,164,255,160),width=2)
+    for a,rr,col in [(phase,103,(142,255,240,255)),(phase+2.1,105,(221,169,255,255)),(phase+4.2,94,(121,177,255,255))]:
+        x=cx+rr*math.cos(a); y=cy+37*math.sin(a)
+        draw.ellipse((x-5,y-5,x+5,y+5),fill=col)
+        draw.ellipse((x-9,y-9,x+9,y+9),outline=(*col[:3],85),width=2)
+    draw.ellipse((cx-37,cy-37,cx+37,cy+37),fill=(91,124,231,255),outline=(173,248,255,255),width=2)
+    draw.text((cx,cy-6),str(total_solved),font=f_num,anchor="mm",fill=(255,255,255,255),stroke_width=1,stroke_fill=(119,183,255,170))
+    draw.text((cx,cy+25),"SOLVED",font=f_micro,anchor="mm",fill=(199,245,255,255))
+
+# Precompute the 52 x 7 matrix in chronological order.
+matrix=[]
+for week in range(52):
+    col=[]
+    for dow in range(7):
+        day=START+dt.timedelta(days=week*7+dow)
+        col.append((day,counts.get(day,0)) if day<=TODAY else (day,None))
+    matrix.append(col)
+
+heat_colors=[(22,34,54),(12,75,77),(12,133,116),(31,192,158),(128,255,220)]
+difficulty_rows=[
+    ("EASY",difficulty_counts["Easy"],979,(91,238,178)),
+    ("MEDIUM",difficulty_counts["Medium"],2160,(255,202,105)),
+    ("HARD",difficulty_counts["Hard"],999,(255,121,161))
+]
+frames=[]
+for frame in range(FRAME_COUNT):
+    # Premium midnight gradient background.
+    im=Image.new("RGB",(GW,GH))
+    px=im.load()
+    for yy in range(GH):
+        for xx in range(GW):
+            a=max(0,1-math.sqrt(((xx-170)/660)**2+((yy-180)/520)**2))
+            b=max(0,1-math.sqrt(((xx-900)/420)**2+((yy-40)/390)**2))
+            px[xx,yy]=(int(5+9*a+10*b),int(9+17*a+5*b),int(20+31*a+25*b))
+    im=im.convert("RGBA")
     d=ImageDraw.Draw(im,"RGBA")
 
-    # Ambient perspective grid and floating particles.
-    for x in range(25,GW,38): d.line((x,0,x,GH),fill=(110,160,225,10),width=1)
-    for y in range(20,GH,38): d.line((0,y,GW,y),fill=(110,160,225,10),width=1)
-    for i in range(40):
-        x=(i*179+61)%GW; y=(i*97+29)%GH
-        d.ellipse((x,y,x+2,y+2),fill=(155,220,255,38))
+    # Fine technical grid and ambient specks.
+    for x in range(28,GW,40): d.line((x,0,x,GH),fill=(112,155,225,8),width=1)
+    for y in range(22,GH,40): d.line((0,y,GW,y),fill=(112,155,225,8),width=1)
+    for i in range(34):
+        x=(i*193+47)%GW; y=(i*107+31)%GH
+        d.ellipse((x,y,x+2,y+2),fill=(163,220,255,35))
 
-    # Extruded enclosure: offset dark body, front glass face, bevel highlights.
-    d.rounded_rectangle((27,25,984,638),radius=28,fill=(2,4,12,255),outline=(64,90,139,170),width=3)
-    d.rounded_rectangle((20,17,977,630),radius=27,fill=(10,15,29,248),outline=(89,120,173,210),width=2)
-    d.rounded_rectangle((25,22,972,625),radius=23,outline=(108,87,190,95),width=1)
-    d.line((48,27,330,27),fill=(94,255,235,145),width=2)
-    d.line((675,620,948,620),fill=(177,119,255,130),width=2)
+    # Layered outer chassis with cyan-to-violet rails.
+    rounded(d,(23,22,980,630),30,(1,4,13,255),(79,101,151,210),3)
+    rounded(d,(17,16,974,624),28,(8,14,30,255),(116,130,194,225),2)
+    rounded(d,(24,23,967,617),23,(10,18,37,255),(61,221,209,95),1)
+    d.line((48,26,350,26),fill=(76,245,226,220),width=2)
+    d.line((650,614,944,614),fill=(184,116,255,205),width=2)
+    d.line((45,104,950,104),fill=(93,119,165,105),width=1)
 
-    # Header and recessed global rank plate.
-    d.rounded_rectangle((46,38,83,75),radius=11,fill=(38,31,17,255),outline=(255,190,61,255),width=2)
-    d.text((64,56),"L",font=f_head,anchor="mm",fill=(255,205,90,255))
-    d.text((98,42),USERNAME,font=f_head,fill=(242,247,255,255))
-    d.rounded_rectangle((226,45,294,68),radius=11,fill=(8,48,38,255),outline=(47,212,135,190),width=1)
-    d.ellipse((236,53,244,61),fill=(74,255,154,255))
-    d.text((251,50),"ACTIVE",font=f_small,fill=(151,255,195,255))
-    d.rounded_rectangle((779,34,950,81),radius=12,fill=(4,8,18,255),outline=(75,94,142,210),width=2)
-    d.line((790,37,937,37),fill=(159,125,255,100),width=2)
-    d.text((934,41),f"#{ranking:,}",font=f_head,anchor="ra",fill=(255,220,113,255))
-    d.text((934,66),"GLOBAL RANK",font=f_small,anchor="ra",fill=(142,157,188,255))
-    d.line((45,96,952,96),fill=(90,109,145,115),width=1)
+    # Header identity and live status.
+    d.text((53,43),"LIVE ALGORITHM PROFILE  /  01",font=f_micro,fill=(117,237,231,255))
+    d.text((53,62),USERNAME,font=f_head,fill=(246,249,255,255))
+    d.text((55,87),"PROBLEM SOLVING  ·  CONSISTENCY  ·  GROWTH",font=f_micro,fill=(139,162,200,255))
+    rounded(d,(743,43,944,79),18,(8,45,48,255),(57,225,198,220),1)
+    d.ellipse((759,56,768,65),fill=(91,255,211,255))
+    d.text((779,53),"LIVE LEETCODE DATA",font=f_micro,fill=(184,255,238,255))
 
-    # Solved ring built from multiple concentric bevels and a moving specular marker.
-    cx,cy,radius=170,218,68
-    d.ellipse((cx-radius-5,cy-radius+5,cx+radius+5,cy+radius+15),fill=(3,5,12,255),outline=(3,5,12,255),width=12)
-    d.ellipse((cx-radius,cy-radius,cx+radius,cy+radius),fill=(11,19,36,255),outline=(81,94,121,255),width=13)
-    d.ellipse((cx-radius+8,cy-radius+8,cx+radius-8,cy+radius-8),outline=(29,43,67,255),width=4)
-    solved_fraction=min(1.0,total_solved/3000)
-    d.arc((cx-radius,cy-radius,cx+radius,cy+radius),-90,-90+360*solved_fraction,fill=(255,183,48,255),width=12)
-    d.arc((cx-radius+5,cy-radius+5,cx+radius-5,cy+radius-5),-90,-90+360*solved_fraction,fill=(255,231,140,180),width=3)
-    a=-math.pi/2+phase
-    dot=(cx+radius*math.cos(a),cy+radius*math.sin(a))
-    d.ellipse((dot[0]-10,dot[1]-10,dot[0]+10,dot[1]+10),fill=(255,197,66,70))
-    d.ellipse((dot[0]-5,dot[1]-5,dot[0]+5,dot[1]+5),fill=(255,245,195,255))
-    d.text((cx,cy-5),str(total_solved),font=f_num,anchor="mm",fill=(247,250,255,255))
-    d.text((cx,cy+29),"SOLVED",font=f_small,anchor="mm",fill=(151,211,218,255))
+    # Orbital performance core, plus a separate rank glass tile.
+    draw_orb(d,frame)
+    d.text((205,315),"HOLOGRAPHIC PERFORMANCE CORE",font=f_micro,anchor="mm",fill=(142,174,215,255))
+    panel(d,(63,337,347,416),15)
+    d.text((83,355),"GLOBAL LEETCODE RANK",font=f_micro,fill=(145,169,207,255))
+    d.text((83,377),f"#{ranking:,}",font=f_rank,fill=(248,251,255,255))
+    d.line((276,394,292,380,308,386,326,365),fill=(95,239,224,255),width=2)
+    d.ellipse((322,361,330,369),fill=(158,255,240,255))
 
-    # Raised, bevelled difficulty modules.
-    rows=[
-      ("Easy",difficulty_counts["Easy"],979,(103,232,143)),
-      ("Medium",difficulty_counts["Medium"],2160,(255,195,75)),
-      ("Hard",difficulty_counts["Hard"],999,(255,103,133))
-    ]
-    for idx,(label,value,denom,color) in enumerate(rows):
-        y=126+idx*68
-        d.rounded_rectangle((365,y+5,951,y+62),radius=15,fill=(2,5,13,255),outline=(3,5,12,255),width=3)
-        d.rounded_rectangle((360,y,946,y+57),radius=14,fill=(19,28,49,255),outline=(78,101,148,190),width=1)
-        d.line((375,y+2,930,y+2),fill=(190,211,255,45),width=1)
-        d.ellipse((380,y+17,391,y+28),fill=(*color,255))
-        d.text((402,y+12),label,font=f_head,fill=(238,245,255,255))
-        d.text((924,y+12),f"{value:,} / {denom:,}",font=f_head,anchor="ra",fill=(237,243,255,255))
-        d.rounded_rectangle((382,y+39,923,y+47),radius=4,fill=(4,7,15,255))
-        d.rounded_rectangle((382,y+38,923,y+43),radius=3,fill=(52,62,83,255))
-        width=max(7,541*min(1,value/denom))
-        d.rounded_rectangle((382,y+38,382+width,y+44),radius=3,fill=(*color,255))
-        d.line((384,y+39,382+width-2,y+39),fill=(255,255,255,80),width=1)
+    # Recessed difficulty cards with clean bars and live counts.
+    for idx,(label,value,denom,color) in enumerate(difficulty_rows):
+        y=126+idx*77
+        panel(d,(390,y,944,y+65),15)
+        d.ellipse((414,y+20,425,y+31),fill=(*color,255))
+        d.text((440,y+16),label,font=f_label,fill=(*color,255))
+        d.text((918,y+15),f"{value:,} / {denom:,}",font=f_label,anchor="ra",fill=(239,246,255,255))
+        rounded(d,(414,y+44,919,y+52),4,(4,9,20,255))
+        rounded(d,(414,y+43,919,y+48),3,(43,58,82,255))
+        bar=max(8,505*min(1,value/denom))
+        rounded(d,(414,y+43,414+bar,y+49),3,(*color,255))
+        d.line((416,y+44,414+bar-2,y+44),fill=(255,255,255,80),width=1)
 
-    d.line((45,341,952,341),fill=(95,111,145,130),width=1)
-    d.text((54,355),"Heatmap (Last 52 Weeks)",font=f_head,fill=(238,244,255,255))
-    d.rounded_rectangle((759,352,850,375),radius=9,fill=(8,39,39,255),outline=(53,195,165,190),width=1)
-    d.text((804,364),"3D VOXEL MAP",font=f_small,anchor="mm",fill=(145,255,218,255))
-
-    # Wide floating isometric calendar: broad readable rows, deep cube sides,
-    # a solid glass plinth and no distracting orbital loop beneath the data.
-    base_x,base_y=100,397
-    vx,vy=14.9,-0.28
-    rx,ry=1.0,15.0
-    half_w,half_h=6.0,5.0
-    plane=[(base_x-18,base_y-7),(base_x+51*vx+18,base_y+51*vy-7),
-           (base_x+51*vx+7*rx+18,base_y+51*vy+7*ry+10),
-           (base_x+7*rx-18,base_y+7*ry+10)]
-    d.polygon([(x+5,y+19) for x,y in plane],fill=(0,0,0,155))
-    d.polygon([(x,y+12) for x,y in plane],fill=(3,9,22,255),outline=(35,205,190,190))
-    d.polygon(plane,fill=(8,20,38,255),outline=(86,231,218,180))
-    d.line((plane[0][0],plane[0][1],plane[1][0],plane[1][1]),
-           fill=(151,255,239,210),width=2)
-    d.line((plane[1][0],plane[1][1],plane[2][0],plane[2][1]),
-           fill=(128,104,255,150),width=2)
-    # Draw back rows first so front voxel faces naturally overlap in perspective.
-    for dow in range(7):
-        for week in range(52):
-            day=START+dt.timedelta(days=week*7+dow)
-            if day>TODAY: continue
-            count=counts.get(day,0)
+    # Wide, straight contribution matrix: individual raised tiles, no diagonal ribbon.
+    panel(d,(63,438,944,591),17)
+    d.text((83,451),"52-WEEK SUBMISSION MATRIX",font=f_micro,fill=(171,199,235,255))
+    d.text((924,451),f"{total_submissions:,} SUBMISSIONS  ·  {active_days} ACTIVE DAYS  ·  {max_streak} DAY BEST STREAK",font=f_micro,anchor="ra",fill=(151,178,211,255))
+    cell=11
+    step_x=16
+    step_y=17
+    grid_x=86
+    grid_y=478
+    # Month labels are placed at the first week in which each month appears.
+    previous_month=None
+    for week in range(52):
+        first_day=matrix[week][0][0]
+        if first_day.month!=previous_month:
+            d.text((grid_x+week*step_x,469),first_day.strftime("%b").upper(),font=f_micro,fill=(110,139,180,255))
+            previous_month=first_day.month
+    for week in range(52):
+        for dow in range(7):
+            day,count=matrix[week][dow]
+            if count is None: continue
+            x=grid_x+week*step_x
+            y=grid_y+dow*step_y
             lev=level(count)
             top=heat_colors[lev]
-            x=base_x+week*vx+dow*rx
-            y=base_y+week*vy+dow*ry
-            depth=8+lev*1.8
-            shadow=[(x-half_w+2,y+half_h+depth+3),(x+2,y+half_h+depth+3),
-                    (x+half_w+2,y+2*half_h+depth+3),(x+2,y+3*half_h+depth+3)]
-            d.polygon(shadow,fill=(0,0,0,135))
-            left_face=[(x-half_w,y),(x,y+half_h),(x,y+half_h+depth),(x-half_w,y+depth)]
-            right_face=[(x,y+half_h),(x+half_w,y),(x+half_w,y+depth),(x,y+half_h+depth)]
-            d.polygon(left_face,fill=(*shade(top,.38),255),outline=(3,18,29,255))
-            d.polygon(right_face,fill=(*shade(top,.58),255),outline=(3,18,29,255))
-            top_face=[(x-half_w,y),(x,y-half_h),(x+half_w,y),(x,y+half_h)]
-            d.polygon(top_face,fill=(*top,255),outline=(*shade(top,1.65),255))
-            d.line((x-half_w+1,y-1,x,y-half_h+1),fill=(230,255,249,190),width=1)
-            d.line((x,y-half_h+1,x+half_w-1,y-1),fill=(*shade(top,1.35),180),width=1)
-            if count and abs(week-((frame*2.2)%52))<2:
-                d.ellipse((x-3,y-2,x+3,y+2),fill=(220,255,239,125))
+            # Soft cast shadow, extruded lower edge and bevelled luminous top.
+            d.rounded_rectangle((x+2,y+4,x+cell+2,y+cell+5),radius=2,fill=(0,0,0,145))
+            d.polygon([(x,y+cell),(x+cell,y+cell),(x+cell+2,y+cell+4),(x+2,y+cell+4)],fill=(*shade(top,.38),255))
+            d.polygon([(x+cell,y),(x+cell+2,y+2),(x+cell+2,y+cell+4),(x+cell,y+cell)],fill=(*shade(top,.55),255))
+            d.rounded_rectangle((x,y,x+cell,y+cell),radius=2,fill=(*top,255),outline=(*shade(top,1.5),170),width=1)
+            if lev>0:
+                d.line((x+2,y+1,x+cell-2,y+1),fill=(232,255,250,135),width=1)
 
-    # A narrow animated scan bar crosses the actual data plane, not empty space.
-    beam_x=100+(frame*33)%790
-    d.line((beam_x,366,beam_x-8,481),fill=(130,255,228,135),width=2)
-    d.line((beam_x+2,366,beam_x-6,481),fill=(185,255,244,48),width=7)
+    # A narrow luminous scanner sweeps only over the matrix and never hides the data.
+    scan_x=grid_x+((frame*39)%(52*step_x))
+    d.line((scan_x,476,scan_x,grid_y+7*step_y+1),fill=(118,255,231,95),width=2)
+    d.line((scan_x+2,476,scan_x+2,grid_y+7*step_y+1),fill=(180,255,246,28),width=5)
 
-    d.text((54,548),START.isoformat(),font=f_small,fill=(189,204,225,255))
-    d.text((946,548),TODAY.isoformat(),font=f_small,anchor="ra",fill=(189,204,225,255))
-    d.rounded_rectangle((200,574,800,614),radius=17,fill=(7,17,34,245),outline=(70,188,190,150),width=1)
-    d.ellipse((220,589,229,598),fill=(81,245,192,255))
-    d.text((240,583),f"{total_submissions:,} SUBMISSIONS",font=f_small,fill=(210,230,249,255))
-    d.text((420,583),f"{active_days} ACTIVE DAYS",font=f_small,fill=(210,230,249,255))
-    d.text((575,583),f"{max_streak} DAY BEST STREAK",font=f_small,fill=(210,230,249,255))
-    d.text((500,602),"LIVE TELEMETRY  /  AUTO-SYNC EVERY 30 MIN",font=f_small,anchor="mm",fill=(116,230,221,255))
-    frames.append(im.convert("RGB").quantize(colors=160))
+    d.text((83,574),START.isoformat(),font=f_micro,fill=(139,162,197,255))
+    d.text((924,574),TODAY.isoformat(),font=f_micro,anchor="ra",fill=(139,162,197,255))
+    d.text((500,606),f"● LIVE LEETCODE TELEMETRY   ·   {total_submissions:,} SUBMISSIONS   ·   AUTO-REFRESH 30 MIN",font=f_micro,anchor="mm",fill=(144,213,216,255))
+    frames.append(im.convert("RGB").quantize(colors=192))
 
 frames[0].save("leetcode-holographic.gif",save_all=True,append_images=frames[1:],
-               duration=100,loop=0,optimize=True)
+               duration=110,loop=0,optimize=True)
