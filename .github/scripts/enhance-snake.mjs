@@ -3,6 +3,12 @@ import { readFile, rename, writeFile } from "node:fs/promises";
 const file = process.argv[2] ?? "dist/github-contribution-grid-snake-dark.svg";
 let svg = await readFile(file, "utf8");
 
+// Recolor the contribution activity tiles from GitHub green to the cyan/blue profile theme.
+svg = svg.replace(
+  "--c1:#01311f;--c2:#034525;--c3:#0f6d31;--c4:#00c647",
+  "--c1:#063b58;--c2:#075f86;--c3:#0b9fc2;--c4:#36e5ff"
+);
+
 const defs = `
 <defs>
   <linearGradient id="snake-shell" x1="0" y1="0" x2="0" y2="1">
