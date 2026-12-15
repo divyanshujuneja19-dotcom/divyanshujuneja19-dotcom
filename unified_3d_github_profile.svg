@@ -30,7 +30,7 @@
   @keyframes blink{50%{opacity:0}}
 
   .skill-track{animation:skill-marquee 30s linear infinite;will-change:transform}
-  @keyframes skill-marquee{from{transform:translateX(0)}to{transform:translateX(-1388px)}}to{transform:translateX(-1188px)}}
+  @keyframes skill-marquee{from{transform:translateX(0)}to{transform:translateX(-1388px)}}
   @media(prefers-reduced-motion:reduce){.skill-track{animation:none}}
 </style>
 <rect width="1200" height="560" rx="28" fill="#050713"/>
@@ -84,6 +84,7 @@
 <g transform="translate(2604 0)" filter="url(#shadow)"><rect width="74" height="34" rx="17" fill="#34203c" stroke="#f0a0dc" stroke-width="1.2"/><path d="M17 2H57" stroke="#fff" stroke-opacity=".24" stroke-width="1.2" stroke-linecap="round"/><text x="37" y="22" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#e8fbff">R2</text></g>
 <g transform="translate(2690 0)" filter="url(#shadow)"><rect width="74" height="34" rx="17" fill="#123b49" stroke="#67e8f9" stroke-width="1.2"/><path d="M17 2H57" stroke="#fff" stroke-opacity=".24" stroke-width="1.2" stroke-linecap="round"/><text x="37" y="22" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#e8fbff">Git</text></g></g></g>
 <!-- /LIVE SKILL CAROUSEL -->
+
 
 <!-- orbit geometry behind editor -->
 <g class="orbit" fill="none" stroke="#9c82ff" opacity=".48">
