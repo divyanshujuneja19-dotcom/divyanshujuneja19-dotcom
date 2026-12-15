@@ -42,7 +42,7 @@
 <g class="counter"><ellipse cx="205" cy="245" rx="54" ry="139" fill="none" stroke="#b38cff" stroke-width="1.8" opacity=".8"/><circle cx="205" cy="106" r="4" fill="#e9b7ff" filter="url(#glow)"/></g>
 <ellipse cx="205" cy="245" rx="114" ry="114" fill="none" stroke="#8da5ff" stroke-opacity=".3" stroke-dasharray="3 8"/>
 <path d="M91 245H319M205 131V359" stroke="#a9e9ff" stroke-opacity=".18" stroke-dasharray="3 7"/>
-<text x="205" y="239" text-anchor="middle" font-size="54" font-weight="800" filter="url(#glow)">98</text>
+<text x="205" y="239" text-anchor="middle" font-size="54" font-weight="800" filter="url(#glow)">99</text>
 <text x="205" y="264" text-anchor="middle" class="micro" fill="#c4fff7">SOLVED</text>
 <text x="205" y="390" text-anchor="middle" class="micro muted">HOLOGRAPHIC PERFORMANCE CORE</text>
 </g>
@@ -63,9 +63,9 @@
 <rect x="405" y="244" width="545" height="76" rx="16" class="panel"/>
 <circle cx="435" cy="271" r="5" fill="#ffd27a" filter="url(#glow)"/>
 <text x="455" y="276" class="label" fill="#ffd27a">MEDIUM</text>
-<text x="920" y="278" text-anchor="end" font-size="25" font-weight="800">52 <tspan class="muted" font-size="17">/ 2,160</tspan></text>
+<text x="920" y="278" text-anchor="end" font-size="25" font-weight="800">53 <tspan class="muted" font-size="17">/ 2,160</tspan></text>
 <rect x="430" y="296" width="490" height="7" rx="3.5" fill="#293653"/>
-<rect x="430" y="296" width="11.8" height="7" rx="3.5" fill="url(#medium)"/>
+<rect x="430" y="296" width="12.0" height="7" rx="3.5" fill="url(#medium)"/>
 </g>
 <g class="float" style="animation-delay:-2.4s">
 <rect x="405" y="338" width="545" height="76" rx="16" class="panel"/>
@@ -77,7 +77,7 @@
 </g>
 <rect x="62" y="520" width="888" height="160" rx="13" fill="#0b1429" stroke="#7792c0" stroke-opacity=".3"/>
 <text x="80" y="542" class="micro muted">52-WEEK SUBMISSION MATRIX</text>
-<text x="930" y="542" text-anchor="end" font-size="12" fill="#8ea5c8">119 SUBMISSIONS  ·  24 ACTIVE DAYS  ·  8 DAY BEST STREAK</text>
+<text x="930" y="542" text-anchor="end" font-size="12" fill="#8ea5c8">120 SUBMISSIONS  ·  25 ACTIVE DAYS  ·  8 DAY BEST STREAK</text>
 <rect x="80" y="550" width="11" height="11" rx="2" fill="#19243a"><title>2025-12-14: 0 submission(s)</title></rect>
 <rect x="80" y="565" width="11" height="11" rx="2" fill="#19243a"><title>2025-12-15: 0 submission(s)</title></rect>
 <rect x="80" y="580" width="11" height="11" rx="2" fill="#19243a"><title>2025-12-16: 0 submission(s)</title></rect>
@@ -394,14 +394,14 @@
 <rect x="740" y="625" width="11" height="11" rx="2" fill="#19243a"><title>2026-10-23: 0 submission(s)</title></rect>
 <rect x="740" y="640" width="11" height="11" rx="2" fill="#19243a"><title>2026-10-24: 0 submission(s)</title></rect>
 <rect x="755" y="550" width="11" height="11" rx="2" fill="#19243a"><title>2026-10-25: 0 submission(s)</title></rect>
-<rect x="755" y="565" width="11" height="11" rx="2" fill="#078c80"><title>2026-10-26: 1 submission(s)</title></rect>
-<rect x="755" y="580" width="11" height="11" rx="2" fill="#078c80"><title>2026-10-27: 1 submission(s)</title></rect>
-<rect x="755" y="595" width="11" height="11" rx="2" fill="#078c80"><title>2026-10-28: 1 submission(s)</title></rect>
+<rect x="755" y="565" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-10-26: 1 submission(s)</title></rect>
+<rect x="755" y="580" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-10-27: 1 submission(s)</title></rect>
+<rect x="755" y="595" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-10-28: 1 submission(s)</title></rect>
 <rect x="755" y="610" width="11" height="11" rx="2" fill="#a0fff0"><title>2026-10-29: 8 submission(s)</title></rect>
-<rect x="755" y="625" width="11" height="11" rx="2" fill="#078c80"><title>2026-10-30: 1 submission(s)</title></rect>
-<rect x="755" y="640" width="11" height="11" rx="2" fill="#078c80"><title>2026-10-31: 1 submission(s)</title></rect>
-<rect x="770" y="550" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-01: 7 submission(s)</title></rect>
-<rect x="770" y="565" width="11" height="11" rx="2" fill="#078c80"><title>2026-11-02: 1 submission(s)</title></rect>
+<rect x="755" y="625" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-10-30: 1 submission(s)</title></rect>
+<rect x="755" y="640" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-10-31: 1 submission(s)</title></rect>
+<rect x="770" y="550" width="11" height="11" rx="2" fill="#a0fff0"><title>2026-11-01: 7 submission(s)</title></rect>
+<rect x="770" y="565" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-02: 1 submission(s)</title></rect>
 <rect x="770" y="580" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-03: 0 submission(s)</title></rect>
 <rect x="770" y="595" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-04: 0 submission(s)</title></rect>
 <rect x="770" y="610" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-05: 0 submission(s)</title></rect>
@@ -426,8 +426,8 @@
 <rect x="815" y="580" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-24: 0 submission(s)</title></rect>
 <rect x="815" y="595" width="11" height="11" rx="2" fill="#a0fff0"><title>2026-11-25: 13 submission(s)</title></rect>
 <rect x="815" y="610" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-26: 5 submission(s)</title></rect>
-<rect x="815" y="625" width="11" height="11" rx="2" fill="#078c80"><title>2026-11-27: 1 submission(s)</title></rect>
-<rect x="815" y="640" width="11" height="11" rx="2" fill="#078c80"><title>2026-11-28: 1 submission(s)</title></rect>
+<rect x="815" y="625" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-27: 1 submission(s)</title></rect>
+<rect x="815" y="640" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-28: 1 submission(s)</title></rect>
 <rect x="830" y="550" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-29: 0 submission(s)</title></rect>
 <rect x="830" y="565" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-30: 0 submission(s)</title></rect>
 <rect x="830" y="580" width="11" height="11" rx="2" fill="#19243a"><title>2026-12-01: 0 submission(s)</title></rect>
@@ -439,9 +439,9 @@
 <rect x="845" y="565" width="11" height="11" rx="2" fill="#19243a"><title>2026-12-07: 0 submission(s)</title></rect>
 <rect x="845" y="580" width="11" height="11" rx="2" fill="#19243a"><title>2026-12-08: 0 submission(s)</title></rect>
 <rect x="845" y="595" width="11" height="11" rx="2" fill="#a0fff0"><title>2026-12-09: 12 submission(s)</title></rect>
-<rect x="845" y="610" width="11" height="11" rx="2" fill="#078c80"><title>2026-12-10: 1 submission(s)</title></rect>
+<rect x="845" y="610" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-12-10: 1 submission(s)</title></rect>
 <rect x="845" y="625" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-12-11: 3 submission(s)</title></rect>
-<rect x="845" y="640" width="11" height="11" rx="2" fill="#078c80"><title>2026-12-12: 1 submission(s)</title></rect>
+<rect x="845" y="640" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-12-12: 1 submission(s)</title></rect>
 <text x="80" y="675" font-size="10" class="muted">2025-12-14</text>
 <text x="930" y="592" text-anchor="end" font-size="10" class="muted">2026-12-15</text>
 <path class="scan" d="M50 160H950" stroke="#8fffee" stroke-opacity=".12" stroke-width="2"/>
