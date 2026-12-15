@@ -191,7 +191,7 @@ I also explore study-focused browser tools, productivity ideas, UI experiments, 
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg?v=3d-cyan" width="100%" alt="Animated premium 3D cyan contribution snake with glossy beveled segments and neon highlights"/>
+<img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg?v=cyan-theme-2" width="100%" alt="Animated premium 3D cyan contribution snake with glossy beveled segments and neon highlights"/>
 
 <img src="./3d_animated_contribution_space_invaders.svg" width="100%" alt="Original animated 3D contribution space invaders artwork"/>
 
