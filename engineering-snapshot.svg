@@ -27,11 +27,11 @@
 <!-- metric tiles -->
 <g class="float">
  <rect x="48" y="166" width="263" height="138" rx="18" fill="#2dd4bf" opacity=".08" filter="url(#shadow)"/><rect x="48" y="160" width="263" height="138" rx="18" class="panel"/><path d="M68 161H290" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
- <text x="70" y="190" class="tiny">LEETCODE / SOLVED</text><text x="70" y="245" id="metric-leetcode-solved" class="metric" fill="#99f6e4">101</text><text x="70" y="270" class="body">Problems solved</text><text x="70" y="286" class="micro">29 EASY  ·  52 MEDIUM  ·  16 HARD</text>
+ <text x="70" y="190" class="tiny">LEETCODE / SOLVED</text><text x="70" y="245" id="metric-leetcode-solved" class="metric" fill="#99f6e4">102</text><text x="70" y="270" class="body">Problems solved</text><text x="70" y="286" class="micro">29 EASY  ·  52 MEDIUM  ·  16 HARD</text>
 </g>
 <g class="float2">
  <rect x="329" y="160" width="263" height="138" rx="18" class="panel"/><path d="M349 161H570" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
- <text x="351" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#fcd34d">GITHUB / 2026</text><text x="351" y="245" id="metric-github-commits" class="metric" fill="#fde68a">248</text><text x="351" y="270" class="body">Year-to-date commits</text><text x="351" y="286" class="micro">Contribution commits reported by GitHub</text>
+ <text x="351" y="190" font-size="9" letter-spacing="2.3" font-weight="700" fill="#fcd34d">GITHUB / 2026</text><text x="351" y="245" id="metric-github-commits" class="metric" fill="#fde68a">252</text><text x="351" y="270" class="body">Year-to-date commits</text><text x="351" y="286" class="micro">Contribution commits reported by GitHub</text>
 </g>
 <g class="float">
  <rect x="610" y="160" width="263" height="138" rx="18" class="panel"/><path d="M630 161H851" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
