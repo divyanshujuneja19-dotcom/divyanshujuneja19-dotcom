@@ -27,7 +27,7 @@
 <!-- metric tiles -->
 <g class="float">
  <rect x="48" y="166" width="263" height="138" rx="18" fill="#2dd4bf" opacity=".08" filter="url(#shadow)"/><rect x="48" y="160" width="263" height="138" rx="18" class="panel"/><path d="M68 161H290" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
- <text x="70" y="190" class="tiny">LEETCODE / SOLVED</text><text x="70" y="245" id="metric-leetcode-solved" class="metric" fill="#99f6e4">104</text><text x="70" y="270" class="body">Problems solved</text><text x="70" y="286" class="micro">29 EASY  ·  52 MEDIUM  ·  16 HARD</text>
+ <text x="70" y="190" class="tiny">LEETCODE / SOLVED</text><text x="70" y="245" id="metric-leetcode-solved" class="metric" fill="#99f6e4">105</text><text x="70" y="270" class="body">Problems solved</text><text x="70" y="286" class="micro">29 EASY  ·  52 MEDIUM  ·  16 HARD</text>
 </g>
 <g class="float2">
  <rect x="329" y="160" width="263" height="138" rx="18" class="panel"/><path d="M349 161H570" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
@@ -70,5 +70,5 @@
 <rect x="48" y="584" width="1104" height="82" rx="18" fill="#0d192b" stroke="url(#edge)" stroke-width="1.6"/>
 <text x="76" y="613" class="tiny">CURRENT FOCUS</text><text x="76" y="642" font-size="20" font-weight="800">Full-stack engineering  ·  DSA  ·  Cloud deployment</text>
 <path d="M840 600V650" stroke="#7183a9" stroke-opacity=".3"/>
-<text x="868" y="613" class="tiny">LET'S CONNECT</text><text x="868" y="637" class="body">GitHub  /  LinkedIn  /  LeetCode</text><text id="snapshot-updated" x="868" y="653" class="micro">Updated 20 DEC 2026  ·  Metrics from GitHub &amp; LeetCode</text>
+<text x="868" y="613" class="tiny">LET'S CONNECT</text><text x="868" y="637" class="body">GitHub  /  LinkedIn  /  LeetCode</text><text id="snapshot-updated" x="868" y="653" class="micro">Updated 21 DEC 2026  ·  Metrics from GitHub &amp; LeetCode</text>
 </svg>
