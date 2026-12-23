@@ -42,7 +42,7 @@
 <g class="counter"><ellipse cx="205" cy="245" rx="54" ry="139" fill="none" stroke="#b38cff" stroke-width="1.8" opacity=".8"/><circle cx="205" cy="106" r="4" fill="#e9b7ff" filter="url(#glow)"/></g>
 <ellipse cx="205" cy="245" rx="114" ry="114" fill="none" stroke="#8da5ff" stroke-opacity=".3" stroke-dasharray="3 8"/>
 <path d="M91 245H319M205 131V359" stroke="#a9e9ff" stroke-opacity=".18" stroke-dasharray="3 7"/>
-<text x="205" y="239" text-anchor="middle" font-size="54" font-weight="800" filter="url(#glow)">107</text>
+<text x="205" y="239" text-anchor="middle" font-size="54" font-weight="800" filter="url(#glow)">108</text>
 <text x="205" y="264" text-anchor="middle" class="micro" fill="#c4fff7">SOLVED</text>
 <text x="205" y="390" text-anchor="middle" class="micro muted">HOLOGRAPHIC PERFORMANCE CORE</text>
 </g>
@@ -71,13 +71,13 @@
 <rect x="405" y="338" width="545" height="76" rx="16" class="panel"/>
 <circle cx="435" cy="365" r="5" fill="#ff8caf" filter="url(#glow)"/>
 <text x="455" y="370" class="label" fill="#ff8caf">HARD</text>
-<text x="920" y="372" text-anchor="end" font-size="25" font-weight="800">19 <tspan class="muted" font-size="17">/ 999</tspan></text>
+<text x="920" y="372" text-anchor="end" font-size="25" font-weight="800">20 <tspan class="muted" font-size="17">/ 999</tspan></text>
 <rect x="430" y="390" width="490" height="7" rx="3.5" fill="#293653"/>
-<rect x="430" y="390" width="9.3" height="7" rx="3.5" fill="url(#hard)"/>
+<rect x="430" y="390" width="9.8" height="7" rx="3.5" fill="url(#hard)"/>
 </g>
 <rect x="62" y="520" width="888" height="160" rx="13" fill="#0b1429" stroke="#7792c0" stroke-opacity=".3"/>
 <text x="80" y="542" class="micro muted">52-WEEK SUBMISSION MATRIX</text>
-<text x="930" y="542" text-anchor="end" font-size="12" fill="#8ea5c8">128 SUBMISSIONS  ·  32 ACTIVE DAYS  ·  14 DAY BEST STREAK</text>
+<text x="930" y="542" text-anchor="end" font-size="12" fill="#8ea5c8">129 SUBMISSIONS  ·  33 ACTIVE DAYS  ·  15 DAY BEST STREAK</text>
 <rect x="80" y="550" width="11" height="11" rx="2" fill="#19243a"><title>2025-12-21: 0 submission(s)</title></rect>
 <rect x="80" y="565" width="11" height="11" rx="2" fill="#19243a"><title>2025-12-22: 0 submission(s)</title></rect>
 <rect x="80" y="580" width="11" height="11" rx="2" fill="#19243a"><title>2025-12-23: 0 submission(s)</title></rect>
@@ -410,7 +410,7 @@
 <rect x="785" y="550" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-15: 0 submission(s)</title></rect>
 <rect x="785" y="565" width="11" height="11" rx="2" fill="#a0fff0"><title>2026-11-16: 8 submission(s)</title></rect>
 <rect x="785" y="580" width="11" height="11" rx="2" fill="#a0fff0"><title>2026-11-17: 12 submission(s)</title></rect>
-<rect x="785" y="595" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-18: 4 submission(s)</title></rect>
+<rect x="785" y="595" width="11" height="11" rx="2" fill="#a0fff0"><title>2026-11-18: 4 submission(s)</title></rect>
 <rect x="785" y="610" width="11" height="11" rx="2" fill="#19243a"><title>2026-11-19: 0 submission(s)</title></rect>
 <rect x="785" y="625" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-20: 2 submission(s)</title></rect>
 <rect x="785" y="640" width="11" height="11" rx="2" fill="#25cbb1"><title>2026-11-21: 3 submission(s)</title></rect>
