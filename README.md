@@ -161,41 +161,142 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 
 ---
 
-## ✦ Let's connect
+## ✦ Let's Connect
 
 <div align="center">
 
-**Have an idea, feedback, or an interesting project? Let's talk.**
+<table>
+<tr>
+<td width="58%" valign="middle">
+
+<img src="https://img.shields.io/badge/GET%20IN%20TOUCH-8B5CF6?style=flat-square&labelColor=FCE7F3" alt="Get in touch"/>
+
+# Let's work together.
+
+**Divyanshu Juneja**
+
+Software developer focused on DSA, full-stack development, and building useful digital products.
+
+<a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories"><img src="https://img.shields.io/badge/Explore%20my%20projects-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Explore projects"/></a>
+
+</td>
+<td width="42%" valign="middle">
+
+### AT A GLANCE
+
+**FOCUS AREA**  
+Software Engineering, DSA, Full-Stack Development
+
+**TECH STACK**  
+C++, Python, JavaScript, React, TypeScript
+
+**CURRENT BUILDS**  
+TrustNest · StudyVerse
+
+**LOCATION**  
+India
+
+</td>
+</tr>
+</table>
 
 <table>
 <tr>
 <td align="center" width="33%">
 <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/">
-<img src="https://img.shields.io/badge/IN-LINKEDIN-0A66C2?style=for-the-badge&labelColor=10243D" alt="LinkedIn"/>
+<img src="https://img.shields.io/badge/🔗-LINKEDIN-0A66C2?style=for-the-badge&labelColor=10243D" alt="LinkedIn"/>
 <br/><b>LinkedIn</b>
 </a>
-<br/><sub>Professional network</sub>
+<br/><sub>Let's connect professionally</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://github.com/divyanshujuneja19-dotcom">
 <img src="https://img.shields.io/badge/⌘-GITHUB-8B5CF6?style=for-the-badge&labelColor=21163D" alt="GitHub"/>
 <br/><b>GitHub</b>
 </a>
-<br/><sub>Projects and code</sub>
+<br/><sub>Explore my code</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://leetcode.com/u/MR-JUNEJA/">
 <img src="https://img.shields.io/badge/⚡-LEETCODE-F59E0B?style=for-the-badge&labelColor=38250B" alt="LeetCode"/>
 <br/><b>LeetCode</b>
 </a>
-<br/><sub>Problem solving</sub>
+<br/><sub>DSA and problem solving</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="33%">
+<a href="https://rajgahoi.github.io/trustnest/">
+<img src="https://img.shields.io/badge/🏡-TRUSTNEST-0F9D8A?style=for-the-badge&labelColor=102D2B" alt="TrustNest"/>
+<br/><b>TrustNest</b>
+</a>
+<br/><sub>Real-estate product</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories">
+<img src="https://img.shields.io/badge/🚀-PROJECTS-DB2777?style=for-the-badge&labelColor=3B1730" alt="Projects"/>
+<br/><b>All Projects</b>
+</a>
+<br/><sub>See what I'm building</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/divyanshujuneja19-dotcom/LeetCode-Solutions">
+<img src="https://img.shields.io/badge/🧠-DSA%20REPO-2563EB?style=for-the-badge&labelColor=172554" alt="DSA repository"/>
+<br/><b>DSA Repository</b>
+</a>
+<br/><sub>Browse solutions</sub>
 </td>
 </tr>
 </table>
 
-### Thanks for visiting!
+### QUICK FACTS FOR RECRUITERS
 
-*Build · Learn · Solve · Repeat*
+<table>
+<tr>
+<td align="center" width="25%">
+
+**🟢 CURRENT FOCUS**
+
+Software Engineering
+
+<sub>DSA · Full-Stack · AI</sub>
+
+</td>
+<td align="center" width="25%">
+
+**🟠 TECH & DSA**
+
+C++ · Python · React
+
+<sub>JavaScript · TypeScript</sub>
+
+</td>
+<td align="center" width="25%">
+
+**🩷 BUILDING**
+
+TrustNest · StudyVerse
+
+<sub>Product development</sub>
+
+</td>
+<td align="center" width="25%">
+
+**🟣 LOCATION**
+
+India
+
+<sub>Open to learning and collaboration</sub>
+
+</td>
+</tr>
+</table>
+
+</div>
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,45:a855f7,100:6366f1&height=190&section=footer&text=Thanks%20for%20visiting&fontSize=34&fontColor=ffffff&fontAlignY=42&desc=BUILD%20%E2%80%A2%20LEARN%20%E2%80%A2%20SOLVE%20%E2%80%A2%20REPEAT&descAlignY=65&descSize=13" width="100%" alt="Thanks for visiting — Build, Learn, Solve, Repeat"/>
 
 <sub>Made with focus by Divyanshu Juneja</sub>
 
