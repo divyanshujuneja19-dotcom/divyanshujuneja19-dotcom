@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./unified_3d_github_profile.svg?v=layout-2026" width="100%" alt="Divyanshu Juneja — developer profile"/>
+<img src="./genz-heart-banner.svg?v=heartcore-1" width="100%" alt="Divyanshu Juneja — Gen Z heart-core developer banner"/>
 
 ### 💜 Dream in purple. Code with passion. Build with purpose. ✨
 
