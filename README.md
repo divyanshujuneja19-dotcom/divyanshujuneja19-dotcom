@@ -165,17 +165,61 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 
 <div align="center">
 
-**Have an idea, feedback, or an interesting project? Let's connect.**
+**Have an idea, feedback, or an interesting project? Let's talk.**
 
-<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/"><img src="https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://github.com/divyanshujuneja19-dotcom"><img src="https://img.shields.io/badge/GITHUB-Follow-24292F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-<a href="https://leetcode.com/u/MR-JUNEJA/"><img src="https://img.shields.io/badge/LEETCODE-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
-
-<br/><br/>
-<img src="./animated-3d-connect-footer.svg?v=layout-2026" width="100%" alt="Build, learn, solve, repeat — animated footer"/>
+<table>
+<tr>
+<td align="center" width="33%">
+<a href="mailto:pawanshrivastav2005@gmail.com">
+<img src="https://img.shields.io/badge/✉️-EMAIL-EC4899?style=for-the-badge&labelColor=25152D" alt="Email"/>
+<br/><b>Email</b>
+</a>
+<br/><sub>Get in touch</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/">
+<img src="https://img.shields.io/badge/in-LINKEDIN-0A66C2?style=for-the-badge&labelColor=10243D" alt="LinkedIn"/>
+<br/><b>LinkedIn</b>
+</a>
+<br/><sub>Professional network</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/divyanshujuneja19-dotcom">
+<img src="https://img.shields.io/badge/⌘-GITHUB-8B5CF6?style=for-the-badge&labelColor=21163D" alt="GitHub"/>
+<br/><b>GitHub</b>
+</a>
+<br/><sub>Projects and code</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="33%">
+<a href="https://leetcode.com/u/MR-JUNEJA/">
+<img src="https://img.shields.io/badge/⚡-LEETCODE-F59E0B?style=for-the-badge&labelColor=38250B" alt="LeetCode"/>
+<br/><b>LeetCode</b>
+</a>
+<br/><sub>Problem solving</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://x.com/">
+<img src="https://img.shields.io/badge/𝕏-SOCIAL-64748B?style=for-the-badge&labelColor=1E293B" alt="X"/>
+<br/><b>X (Twitter)</b>
+</a>
+<br/><sub>Coming soon</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://www.instagram.com/">
+<img src="https://img.shields.io/badge/◎-INSTAGRAM-DB2777?style=for-the-badge&labelColor=3B1730" alt="Instagram"/>
+<br/><b>Instagram</b>
+</a>
+<br/><sub>Coming soon</sub>
+</td>
+</tr>
+</table>
 
 ### Thanks for visiting!
 
-<sub>Designed with focus · Built with curiosity · Improved one commit at a time</sub>
+*Build · Learn · Solve · Repeat*
+
+<sub>Made with focus by Divyanshu Juneja</sub>
 
 </div>
