@@ -2,9 +2,9 @@
 
 <img src="./unified_3d_github_profile.svg?v=layout-2026" width="100%" alt="Divyanshu Juneja — developer profile"/>
 
-### ✦ Let's build something meaningful.
+### 💜 Dream in purple. Code with passion. Build with purpose. ✨
 
-**Developer · Problem Solver · Product Builder**
+**୨ৎ Developer · Problem Solver · Product Builder ୨ৎ**
 
 I turn ideas into practical digital experiences, explore full-stack technologies, and keep improving through hands-on problem-solving.
 
@@ -17,7 +17,7 @@ I turn ideas into practical digital experiences, explore full-stack technologies
 
 ---
 
-## ✦ Quick facts
+## 💗 ୨ৎ The lore so far
 
 <table>
 <tr>
@@ -28,7 +28,7 @@ I turn ideas into practical digital experiences, explore full-stack technologies
 </tr>
 </table>
 
-## ✦ A little about me
+## 🦋 ୨ৎ A little about me
 
 <div align="center">
 <img src="./about-3d-animation.svg?v=layout-2026" width="100%" alt="Build, solve and create — animated developer artwork"/>
@@ -42,9 +42,9 @@ I'm **Divyanshu Juneja**, a developer driven by curiosity and creative problem-s
 - ☁️ Learning cloud deployment and application architecture.
 - 🎯 Focused on writing maintainable code and shipping useful projects.
 
-> *Think clearly. Build thoughtfully. Keep improving.*
+> 💌 *romanticising the process — one commit at a time.*
 
-## ✦ Featured work
+## 💻 ୨ৎ Things I'm building
 
 <table>
 <tr>
@@ -115,7 +115,7 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 </tr>
 </table>
 
-## ✦ Tech stack
+## 🎀 ୨ৎ My coding wardrobe
 
 <div align="center">
 
@@ -129,7 +129,7 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 
 </div>
 
-## ✦ Developer dashboard
+## 📈 ୨ৎ The stats (main character energy)
 
 <div align="center">
 <img src="./contribution-activity-3d.svg?v=layout-2026" width="100%" alt="Live GitHub contribution activity dashboard"/>
@@ -137,21 +137,21 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 <sub>GitHub activity visuals are generated from profile data and refreshed by the repository's automation workflow.</sub>
 </div>
 
-## ✦ Problem-solving journey
+## 🧠 ୨ৎ The problem-solving era
 
 <div align="center">
 <a href="https://leetcode.com/u/MR-JUNEJA/"><img src="./leetcode-holographic.gif?v=layout-2026" width="92%" alt="LeetCode profile dashboard"/></a>
 <sub>Visit my LeetCode profile for the latest problem-solving activity.</sub>
 </div>
 
-## ✦ Contribution art
+## 🌌 ୨ৎ Contribution magic
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/divyanshujuneja19-dotcom/divyanshujuneja19-dotcom/output/github-contribution-grid-snake-dark.svg?v=layout-2026" width="100%" alt="Animated GitHub contribution snake"/>
 <img src="./3d_animated_contribution_space_invaders.svg?v=layout-2026" width="100%" alt="Animated 3D contribution artwork"/>
 </div>
 
-## ✦ Current goals
+## ✨ ୨ৎ Currently manifesting
 
 - [ ] Keep improving TrustNest and its backend migration
 - [ ] Develop and document study/productivity experiments
@@ -161,143 +161,42 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 
 ---
 
-## ✦ Let's Connect
+## 💌 ୨ৎ Let's connect, cutie
 
 <div align="center">
 
-<table>
-<tr>
-<td width="58%" valign="middle">
-
-<img src="https://img.shields.io/badge/GET%20IN%20TOUCH-8B5CF6?style=flat-square&labelColor=FCE7F3" alt="Get in touch"/>
-
-# Let's work together.
-
-**Divyanshu Juneja**
-
-Software developer focused on DSA, full-stack development, and building useful digital products.
-
-<a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories"><img src="https://img.shields.io/badge/Explore%20my%20projects-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Explore projects"/></a>
-
-</td>
-<td width="42%" valign="middle">
-
-### AT A GLANCE
-
-**FOCUS AREA**  
-Software Engineering, DSA, Full-Stack Development
-
-**TECH STACK**  
-C++, Python, JavaScript, React, TypeScript
-
-**CURRENT BUILDS**  
-TrustNest · StudyVerse
-
-**LOCATION**  
-India
-
-</td>
-</tr>
-</table>
+**💜 Find me around the internet 💜**
 
 <table>
 <tr>
 <td align="center" width="33%">
 <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/">
-<img src="https://img.shields.io/badge/🔗-LINKEDIN-0A66C2?style=for-the-badge&labelColor=10243D" alt="LinkedIn"/>
+<img src="https://img.shields.io/badge/💌-LINKEDIN-ec4899?style=for-the-badge&labelColor=21132f" alt="LinkedIn"/>
 <br/><b>LinkedIn</b>
+<br/><sub>professional bestie energy</sub>
 </a>
-<br/><sub>Let's connect professionally</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://github.com/divyanshujuneja19-dotcom">
-<img src="https://img.shields.io/badge/⌘-GITHUB-8B5CF6?style=for-the-badge&labelColor=21163D" alt="GitHub"/>
+<img src="https://img.shields.io/badge/💜-GITHUB-8b5cf6?style=for-the-badge&labelColor=21132f" alt="GitHub"/>
 <br/><b>GitHub</b>
+<br/><sub>where the magic happens</sub>
 </a>
-<br/><sub>Explore my code</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://leetcode.com/u/MR-JUNEJA/">
-<img src="https://img.shields.io/badge/⚡-LEETCODE-F59E0B?style=for-the-badge&labelColor=38250B" alt="LeetCode"/>
+<img src="https://img.shields.io/badge/⚡-LEETCODE-f59e0b?style=for-the-badge&labelColor=21132f" alt="LeetCode"/>
 <br/><b>LeetCode</b>
+<br/><sub>brain gains only</sub>
 </a>
-<br/><sub>DSA and problem solving</sub>
-</td>
-</tr>
-<tr>
-<td align="center" width="33%">
-<a href="https://rajgahoi.github.io/trustnest/">
-<img src="https://img.shields.io/badge/🏡-TRUSTNEST-0F9D8A?style=for-the-badge&labelColor=102D2B" alt="TrustNest"/>
-<br/><b>TrustNest</b>
-</a>
-<br/><sub>Real-estate product</sub>
-</td>
-<td align="center" width="33%">
-<a href="https://github.com/divyanshujuneja19-dotcom?tab=repositories">
-<img src="https://img.shields.io/badge/🚀-PROJECTS-DB2777?style=for-the-badge&labelColor=3B1730" alt="Projects"/>
-<br/><b>All Projects</b>
-</a>
-<br/><sub>See what I'm building</sub>
-</td>
-<td align="center" width="33%">
-<a href="https://github.com/divyanshujuneja19-dotcom/LeetCode-Solutions">
-<img src="https://img.shields.io/badge/🧠-DSA%20REPO-2563EB?style=for-the-badge&labelColor=172554" alt="DSA repository"/>
-<br/><b>DSA Repository</b>
-</a>
-<br/><sub>Browse solutions</sub>
 </td>
 </tr>
 </table>
 
-### QUICK FACTS FOR RECRUITERS
+### 💗 Thanks for being here!
 
-<table>
-<tr>
-<td align="center" width="25%">
+**DREAM ✦ CODE ✦ BUILD ✦ REPEAT**
 
-**🟢 CURRENT FOCUS**
-
-Software Engineering
-
-<sub>DSA · Full-Stack · AI</sub>
-
-</td>
-<td align="center" width="25%">
-
-**🟠 TECH & DSA**
-
-C++ · Python · React
-
-<sub>JavaScript · TypeScript</sub>
-
-</td>
-<td align="center" width="25%">
-
-**🩷 BUILDING**
-
-TrustNest · StudyVerse
-
-<sub>Product development</sub>
-
-</td>
-<td align="center" width="25%">
-
-**🟣 LOCATION**
-
-India
-
-<sub>Open to learning and collaboration</sub>
-
-</td>
-</tr>
-</table>
-
-</div>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,45:a855f7,100:6366f1&height=190&section=footer&text=Thanks%20for%20visiting&fontSize=34&fontColor=ffffff&fontAlignY=42&desc=BUILD%20%E2%80%A2%20LEARN%20%E2%80%A2%20SOLVE%20%E2%80%A2%20REPEAT&descAlignY=65&descSize=13" width="100%" alt="Thanks for visiting — Build, Learn, Solve, Repeat"/>
-
-<sub>Made with focus by Divyanshu Juneja</sub>
+<sub>made with ♡, caffeine-free determination & lots of commits by Divyanshu Juneja</sub>
 
 </div>
