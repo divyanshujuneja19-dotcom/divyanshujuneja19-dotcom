@@ -170,15 +170,8 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 <table>
 <tr>
 <td align="center" width="33%">
-<a href="mailto:pawanshrivastav2005@gmail.com">
-<img src="https://img.shields.io/badge/✉️-EMAIL-EC4899?style=for-the-badge&labelColor=25152D" alt="Email"/>
-<br/><b>Email</b>
-</a>
-<br/><sub>Get in touch</sub>
-</td>
-<td align="center" width="33%">
 <a href="https://www.linkedin.com/in/divyanshu-juneja-202260385/">
-<img src="https://img.shields.io/badge/in-LINKEDIN-0A66C2?style=for-the-badge&labelColor=10243D" alt="LinkedIn"/>
+<img src="https://img.shields.io/badge/IN-LINKEDIN-0A66C2?style=for-the-badge&labelColor=10243D" alt="LinkedIn"/>
 <br/><b>LinkedIn</b>
 </a>
 <br/><sub>Professional network</sub>
@@ -190,28 +183,12 @@ Hands-on learning around cloud hosting, backend architecture, and product-focuse
 </a>
 <br/><sub>Projects and code</sub>
 </td>
-</tr>
-<tr>
 <td align="center" width="33%">
 <a href="https://leetcode.com/u/MR-JUNEJA/">
 <img src="https://img.shields.io/badge/⚡-LEETCODE-F59E0B?style=for-the-badge&labelColor=38250B" alt="LeetCode"/>
 <br/><b>LeetCode</b>
 </a>
 <br/><sub>Problem solving</sub>
-</td>
-<td align="center" width="33%">
-<a href="https://x.com/">
-<img src="https://img.shields.io/badge/𝕏-SOCIAL-64748B?style=for-the-badge&labelColor=1E293B" alt="X"/>
-<br/><b>X (Twitter)</b>
-</a>
-<br/><sub>Coming soon</sub>
-</td>
-<td align="center" width="33%">
-<a href="https://www.instagram.com/">
-<img src="https://img.shields.io/badge/◎-INSTAGRAM-DB2777?style=for-the-badge&labelColor=3B1730" alt="Instagram"/>
-<br/><b>Instagram</b>
-</a>
-<br/><sub>Coming soon</sub>
 </td>
 </tr>
 </table>
